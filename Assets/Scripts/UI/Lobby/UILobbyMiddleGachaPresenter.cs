@@ -3,15 +3,17 @@ using System.Collections.Generic;
 
 public class UILobbyMiddleGachaPresenter : UILobbyMiddlePresenter<UILobbyMiddleGacha>
 {
+    private GachaCatalog _gachaCatalog;
     private GachaService _gachaService;
     private IPopupService _popupService;
     private IReadOnlyList<Gacha> _gachas;
 
     public UILobbyMiddleGachaPresenter(UILobbyMiddleGacha view, UILobbyPresenter.Deps deps) : base(view, deps)
     {
+        _gachaCatalog = deps.gachaCatalog;
         _gachaService = deps.gachaService;
         _popupService = deps.popupService;
-        _gachas = _gachaService.list;
+        _gachas = _gachaCatalog.list;
     }
 
     protected override void Bind()
@@ -58,7 +60,7 @@ public class UILobbyMiddleGachaPresenter : UILobbyMiddlePresenter<UILobbyMiddleG
                 data: data,
                 dependencies: new UIGachaResultPopupDependencies
                 {
-                    mercenaryService = _deps.mercenaryService,
+                    mercenaryCatalog = _deps.mercenaryCatalog,
                     gachaService = _gachaService
                 });
         }

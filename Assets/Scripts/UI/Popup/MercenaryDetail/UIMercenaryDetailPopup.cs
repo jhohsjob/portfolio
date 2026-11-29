@@ -9,6 +9,7 @@ public class UIMercenaryDetailPopupDependencies : UIPopupDependencies
 {
     public User user;
     public ICurrencyService currencyService;
+    public MercenaryCatalog mercenaryCatalog;
     public MercenaryService mercenaryService;
 }
 

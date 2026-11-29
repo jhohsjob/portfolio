@@ -220,9 +220,9 @@ public class BootLauncher : MonoBehaviour
         ct.ThrowIfCancellationRequested();
 
         _context.User.InitializeServer(response.user);
-        _context.MercenaryService.InitializeServer(response.mercenaries);
+        _context.MercenaryCatalog.InitializeServer(response.mercenaries);
+        _context.GachaCatalog.InitializeServer(response.gachas);
         _context.PurchaseService.InitializeServer(response.products);
-        _context.GachaService.InitializeServer(response.gachas);
 
         progress.Report(1f);
     }

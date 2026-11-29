@@ -11,6 +11,9 @@ public class UILobbyPresenter : IDisposable
         public IDeviceSettings deviceSettings;
         public User user;
         public ICurrencyService currencyService;
+        public MercenaryCatalog mercenaryCatalog;
+        public GachaCatalog gachaCatalog;
+        public StageCatalog stageCatalog;
         public MercenaryService mercenaryService;
         public PurchaseService purchaseService;
         public GachaService gachaService;

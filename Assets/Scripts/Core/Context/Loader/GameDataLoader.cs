@@ -13,13 +13,13 @@ public class GameDataLoader
         public IGameServer gameServer;
         public PurchaseService purchaseService;
         public User user;
-        public MercenaryService mercenaryService;
-        public StageService stageService;
-        public GachaService gachaService;
-
+        public MercenaryCatalog mercenaryCatalog;
         public MonsterCatalog monsterCatalog;
         public ProjectileCatalog projectileCatalog;
         public DropItemCatalog dropItemCatalog;
+        public GachaCatalog gachaCatalog;
+        public StageCatalog stageCatalog;
+        public MercenaryService mercenaryService;
     }
 
 
@@ -53,7 +53,7 @@ public class GameDataLoader
             LoadTableAsync("MercenaryDefinitionTable", asset =>
             {
                 _deps.gameServer.SetupMercenaries(((MercenaryDefinitionTable)asset).table);
-                _deps.mercenaryService.SetupDefinition(((MercenaryDefinitionTable)asset).table);
+                _deps.mercenaryCatalog.Setup(((MercenaryDefinitionTable)asset).table);
             }),
 
             LoadTableAsync("MonsterDefinitionTable", asset => _deps.monsterCatalog.Setup(((MonsterDefinitionTable)asset).table)),
@@ -62,7 +62,7 @@ public class GameDataLoader
 
             LoadTableAsync("DropItemDefinitionTable", asset => _deps.dropItemCatalog.Setup(((DropItemDefinitionTable)asset).table)),
 
-            LoadTableAsync("StageDefinitionTable", asset => _deps.stageService.Init(((StageDefinitionTable)asset).table)),
+            LoadTableAsync("StageDefinitionTable", asset => _deps.stageCatalog.Setup(((StageDefinitionTable)asset).table)),
 
             LoadTableAsync("ShopItemDefinitionTable", asset =>
             {
@@ -73,7 +73,7 @@ public class GameDataLoader
             LoadTableAsync("GachaDefinitionTable", asset =>
             {
                 _deps.gameServer.SetupGacha(((GachaDefinitionTable)asset).table);
-                _deps.gachaService.SetupDefinition(((GachaDefinitionTable)asset).table);
+                _deps.gachaCatalog.Setup(((GachaDefinitionTable)asset).table);
             }),
         };
 

@@ -39,10 +39,13 @@ public class GameContext : IDisposable
     public User User { get; }
     public ICurrencyService CurrencyService { get; }
     public RoleFactory RoleFactory { get; }
-    public MercenaryService MercenaryService { get; }
+    public MercenaryCatalog MercenaryCatalog { get; }
     public MonsterCatalog MonsterCatalog { get; }
     public ProjectileCatalog ProjectileCatalog { get; }
     public DropItemCatalog DropItemCatalog { get; }
+    public GachaCatalog GachaCatalog { get; }
+    public StageCatalog StageCatalog { get; }
+    public MercenaryService MercenaryService { get; }
     public PurchaseService PurchaseService { get; }
     public GachaService GachaService { get; }
     public StageService StageService { get; }
@@ -70,20 +73,26 @@ public class GameContext : IDisposable
         CurrencyService = new CurrencyService(User);
 
         RoleFactory = new RoleFactory();
-
-        MercenaryService = new MercenaryService(new MercenaryService.Deps
-        {
-            factory = RoleFactory,
-            gameServer = GameServer,
-            user = User,
-            currencyService = CurrencyService
-        });
+        
+        MercenaryCatalog = new MercenaryCatalog(RoleFactory);
 
         MonsterCatalog = new MonsterCatalog(RoleFactory);
         
         ProjectileCatalog = new ProjectileCatalog(RoleFactory);
 
         DropItemCatalog = new DropItemCatalog(RoleFactory);
+        
+        GachaCatalog = new GachaCatalog();
+        
+        StageCatalog = new StageCatalog();
+
+        MercenaryService = new MercenaryService(new MercenaryService.Deps
+        {
+            catalog = MercenaryCatalog,
+            gameServer = GameServer,
+            user = User,
+            currencyService = CurrencyService
+        });
 
         PurchaseService = new PurchaseService(new PurchaseService.Deps
         {
@@ -97,10 +106,11 @@ public class GameContext : IDisposable
             gameServer = GameServer,
             user = User,
             currencyService = CurrencyService,
-            mercenaryService = MercenaryService
+            mercenaryCatalog = MercenaryCatalog,
+            gachaCatalog = GachaCatalog,
         });
 
-        StageService = new StageService();
+        StageService = new StageService(StageCatalog);
 
         PopupService = new PopupService(new PopupService.Deps
         {
@@ -117,15 +127,18 @@ public class GameContext : IDisposable
             deviceSettings = DeviceSettings,
             user = User,
             currencyService = CurrencyService,
+            mercenaryCatalog = MercenaryCatalog,
+            monsterCatalog = MonsterCatalog,
+            projectileCatalog = ProjectileCatalog,
+            dropItemCatalog = DropItemCatalog,
+            gachaCatalog = GachaCatalog,
+            stageCatalog = StageCatalog,
             mercenaryService = MercenaryService,
             purchaseService = PurchaseService,
             gachaService = GachaService,
             stageService = StageService,
             popupService = PopupService,
 
-            monsterCatalog = MonsterCatalog,
-            projectileCatalog = ProjectileCatalog,
-            dropItemCatalog = DropItemCatalog,
         });
 
         GameDataLoader = new GameDataLoader(new GameDataLoader.Deps
@@ -133,15 +146,15 @@ public class GameContext : IDisposable
             assetService = AssetService,
             soundService = SoundService,
             gameServer = GameServer,
-            user = User,
-            mercenaryService = MercenaryService,
             purchaseService = PurchaseService,
-            gachaService = GachaService,
-            stageService = StageService,
-
+            user = User,
+            mercenaryCatalog = MercenaryCatalog,
             monsterCatalog = MonsterCatalog,
             projectileCatalog = ProjectileCatalog,
             dropItemCatalog = DropItemCatalog,
+            gachaCatalog = GachaCatalog,
+            stageCatalog = StageCatalog,
+            mercenaryService = MercenaryService,
         });
     }
 

@@ -30,6 +30,9 @@ public class SceneService : ISceneService, IDisposable
         public IDeviceSettings deviceSettings;
         public User user;
         public ICurrencyService currencyService;
+        public MercenaryCatalog mercenaryCatalog;
+        public GachaCatalog gachaCatalog;
+        public StageCatalog stageCatalog;
         public MercenaryService mercenaryService;
         public PurchaseService purchaseService;
         public GachaService gachaService;
@@ -149,6 +152,9 @@ public class SceneService : ISceneService, IDisposable
             deviceSettings = _deps.deviceSettings,
             user = _deps.user,
             currencyService = _deps.currencyService,
+            mercenaryCatalog = _deps.mercenaryCatalog,
+            gachaCatalog = _deps.gachaCatalog,
+            stageCatalog = _deps.stageCatalog,
             mercenaryService = _deps.mercenaryService,
             purchaseService = _deps.purchaseService,
             gachaService = _deps.gachaService,

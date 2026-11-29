@@ -12,6 +12,7 @@ public class UIMercenaryDetailPopupPresenter : IDisposable
     private IAssetService _assetService;
     private User _user;
     private ICurrencyService _currencyService;
+    private MercenaryCatalog _mercenaryCatalog;
     private MercenaryService _mercenaryService;
     private IPopupService _popupService;
 
@@ -53,6 +54,7 @@ public class UIMercenaryDetailPopupPresenter : IDisposable
         _assetService = mercenaryDependencies.assetService;
         _user = mercenaryDependencies.user;
         _currencyService = mercenaryDependencies.currencyService;
+        _mercenaryCatalog = mercenaryDependencies.mercenaryCatalog;
         _mercenaryService = mercenaryDependencies.mercenaryService;
         _popupService = mercenaryDependencies.popupService;
     }
@@ -304,12 +306,12 @@ public class UIMercenaryDetailPopupPresenter : IDisposable
 
     private void OnClickLeft()
     {
-        Move(_mercenaryService.GetPrev(_currentMercenary));
+        Move(_mercenaryCatalog.GetPrev(_currentMercenary));
     }
 
     private void OnClickRight()
     {
-        Move(_mercenaryService.GetNext(_currentMercenary));
+        Move(_mercenaryCatalog.GetNext(_currentMercenary));
     }
 
     private void Move(Mercenary target)

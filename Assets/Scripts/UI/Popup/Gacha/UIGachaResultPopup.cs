@@ -6,6 +6,7 @@ using UnityEngine.UI;
 
 public class UIGachaResultPopupDependencies : UIPopupDependencies
 {
+    public MercenaryCatalog mercenaryCatalog;
     public MercenaryService mercenaryService;
     public GachaService gachaService;
 }
@@ -27,12 +28,12 @@ public class UIGachaResultPopup : UIPopup
     private class GachaResultScrollProvider : IScrollDataProvider
     {
         private readonly UIGachaResultPopup _view;
-        private readonly MercenaryService _mercenaryService;
+        private readonly MercenaryCatalog _mercenaryCatalog;
 
-        public GachaResultScrollProvider(UIGachaResultPopup view, MercenaryService mercenaryService)
+        public GachaResultScrollProvider(UIGachaResultPopup view, MercenaryCatalog mercenaryCatalog)
         {
             _view = view;
-            _mercenaryService = mercenaryService;
+            _mercenaryCatalog = mercenaryCatalog;
         }
 
         public int GetItemCount()
@@ -48,7 +49,7 @@ public class UIGachaResultPopup : UIPopup
                 return;
             }
 
-            MercenaryDefinition mercenary = _mercenaryService.GetMercDefinitionById(mercenaryReward.mercenaryId);
+            MercenaryDefinition mercenary = _mercenaryCatalog.GetDefinitionById(mercenaryReward.mercenaryId);
 
             item.SetData(index, mercenary);
         }
@@ -65,6 +66,7 @@ public class UIGachaResultPopup : UIPopup
     public Func<int, RewardBase> onGetReward;
     public Func<int> onGetItemCount;
 
+    private MercenaryCatalog _mercenaryCatalog;
     private MercenaryService _mercenaryService;
 
     public event Action<int> onClickGacha; 
@@ -107,6 +109,7 @@ public class UIGachaResultPopup : UIPopup
 
         if (dependencies is UIGachaResultPopupDependencies gachaDependencies)
         {
+            _mercenaryCatalog = gachaDependencies.mercenaryCatalog;
             _mercenaryService = gachaDependencies.mercenaryService;
 
             _presenter.InitDependencies(gachaDependencies);
@@ -128,7 +131,7 @@ public class UIGachaResultPopup : UIPopup
     public void SetupScroll(GameObject prefab)
     {
         _scroll.Initialize(
-            provider: new GachaResultScrollProvider(this, _mercenaryService),
+            provider: new GachaResultScrollProvider(this, _mercenaryCatalog),
             factory: new ScrollItemFactory(prefab)
         );
     }

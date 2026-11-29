@@ -8,9 +8,9 @@ public class UILobbyMiddleBattlePresenter : UILobbyMiddlePresenter<UILobbyMiddle
 
     public UILobbyMiddleBattlePresenter(UILobbyMiddleBattle view, UILobbyPresenter.Deps deps) : base(view, deps)
     {
-        _mercenaries = new List<Mercenary>(deps.mercenaryService.list);
+        _mercenaries = new List<Mercenary>(deps.mercenaryCatalog.list);
 
-        _stages = new List<Stage>(_deps.stageService.list);
+        _stages = new List<Stage>(_deps.stageCatalog.list);
         _stages.Reverse();
     }
 
@@ -38,7 +38,7 @@ public class UILobbyMiddleBattlePresenter : UILobbyMiddlePresenter<UILobbyMiddle
 
     public override void Initialize()
     {
-        int stageListIndex = _deps.stageService.GetStageIndexById(_deps.user.lastPlayStageId);
+        int stageListIndex = _deps.stageCatalog.GetIndexById(_deps.user.lastPlayStageId);
         _deps.assetService.LoadPrefab("BattleStageScrollItem", prefab =>
         {
             _view.SetupStageScroll(prefab, stageListIndex);

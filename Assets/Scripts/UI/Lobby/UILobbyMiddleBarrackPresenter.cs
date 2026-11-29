@@ -3,13 +3,13 @@ using System.Collections.Generic;
 
 public class UILobbyMiddleBarrackPresenter : UILobbyMiddlePresenter<UILobbyMiddleBarrack>
 {
-    private MercenaryService _mercenaryService;
+    private MercenaryCatalog _mercenaryCatalog;
     private IReadOnlyList<Mercenary> _mercenaries;
 
     public UILobbyMiddleBarrackPresenter(UILobbyMiddleBarrack view, UILobbyPresenter.Deps deps) : base(view, deps)
     {
-        _mercenaryService = deps.mercenaryService;
-        _mercenaries = _mercenaryService.list;
+        _mercenaryCatalog = deps.mercenaryCatalog;
+        _mercenaries = _mercenaryCatalog.list;
     }
 
     protected override void Bind()
@@ -60,7 +60,8 @@ public class UILobbyMiddleBarrackPresenter : UILobbyMiddlePresenter<UILobbyMiddl
             {
                 user = _deps.user,
                 currencyService = _deps.currencyService,
-                mercenaryService = _mercenaryService,
+                mercenaryCatalog = _mercenaryCatalog,
+                mercenaryService = _deps.mercenaryService,
             });
     }
 }
