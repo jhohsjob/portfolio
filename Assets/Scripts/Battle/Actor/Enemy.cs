@@ -18,10 +18,12 @@ public class Enemy : Actor<Monster>
 
     protected override void Update()
     {
+#if DEBUG_MODE
         if (DebugBattleInput.debugEnemyPause == true)
         {
             return;
         }
+#endif
 
         base.Update();
     }

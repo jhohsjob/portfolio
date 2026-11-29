@@ -64,6 +64,10 @@ public sealed class BattleSession : IDisposable
             world = _world,
             projectileCatalog = deps.projectileCatalog,
         });
+
+#if DEBUG_MODE
+        new GameObject("DebugBattleInput").AddComponent<DebugBattleInput>();
+#endif
     }
 
     public void Start() => _flow.Start(token);

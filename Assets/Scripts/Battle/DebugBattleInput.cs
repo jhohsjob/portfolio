@@ -1,3 +1,4 @@
+#if DEBUG_MODE
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -19,3 +20,4 @@ public class DebugBattleInput : MonoBehaviour
         }
     }
 }
+#endif
