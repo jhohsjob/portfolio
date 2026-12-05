@@ -37,6 +37,7 @@ public class SceneService : ISceneService, IDisposable
         public PurchaseService purchaseService;
         public GachaService gachaService;
         public StageService stageService;
+        public ElementCatalog elementCatalog;
         public IPopupService popupService;
 
         public MonsterCatalog monsterCatalog;
@@ -179,13 +180,14 @@ public class SceneService : ISceneService, IDisposable
         {
             assetService = _deps.assetService,
             user = _deps.user,
-            sceneLoader = this,
-            stageService = _deps.stageService,
-            popupService = _deps.popupService,
-
             monsterCatalog = _deps.monsterCatalog,
             projectileCatalog = _deps.projectileCatalog,
             dropItemCatalog = _deps.dropItemCatalog,
+            elementCatalog = _deps.elementCatalog,
+            stageService = _deps.stageService,
+            sceneService = this,
+            popupService = _deps.popupService,
+
             request = _battleRequest,
         });
         battleScene.Initialize();

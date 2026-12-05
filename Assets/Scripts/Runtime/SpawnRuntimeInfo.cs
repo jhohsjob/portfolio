@@ -13,7 +13,7 @@ public class SpawnRuntimeInfo
 
     public SpawnRuntimeInfo(SpawnDefinition.EnemyEntry source)
     {
-        roleId = source.roleId;
+        roleId = source.id;
         spawnRate = source.spawnRate;
 
         dropRateSum = 0;
@@ -22,7 +22,7 @@ public class SpawnRuntimeInfo
         {
             foreach (var item in source.dropItemEntries)
             {
-                dropItemRoleIds.Add(item.roleId);
+                dropItemRoleIds.Add(item.id);
                 dropItemRates.Add(item.spawnRate);
 
                 dropRateSum += item.spawnRate;

@@ -27,6 +27,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-ko
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 46a25828bf95063429be1c6509daad60
+    m_Address: SynergyTable_ko
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ko
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6c1b8d61f7419174a9ea32c831d5165d
     m_Address: ShopTable_ko
     m_ReadOnly: 1

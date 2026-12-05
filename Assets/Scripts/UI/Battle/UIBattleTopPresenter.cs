@@ -15,6 +15,9 @@ public class UIBattleTopPresenter
     private readonly UIBattleTop _view;
     private readonly Deps _deps;
 
+    private readonly List<ElementSynergyDefinition> _activeSynergies = new();
+    private readonly List<string> _nameBuffer = new();
+
     public UIBattleTopPresenter(UIBattleTop view, Deps deps)
     {
         _view = view;
@@ -35,6 +38,7 @@ public class UIBattleTopPresenter
         _deps.battleReward.onGoldChanged += OnGoldChanged;
 
         EventHelper.AddEventListener(EventName.AddElement, OnAddElement);
+        EventHelper.AddEventListener(EventName.SynergyActivated, OnSynergyActivated);
     }
 
     private void Unbind()
@@ -44,11 +48,12 @@ public class UIBattleTopPresenter
         _deps.battleReward.onGoldChanged -= OnGoldChanged;
         
         EventHelper.RemoveEventListener(EventName.AddElement, OnAddElement);
+        EventHelper.RemoveEventListener(EventName.SynergyActivated, OnSynergyActivated);
     }
 
     public void Initialize()
     {
-        _view.SetGold(0);
+        _view.Initialize();
     }
 
     private void OnClickPause()
@@ -82,7 +87,7 @@ public class UIBattleTopPresenter
 
     private void OnAddElement(object sender, object data)
     {
-        if (data is not Dictionary<ElementType, int> elements)
+        if (data is not IReadOnlyDictionary<ElementType, ElementProgress> elements)
         {
             return;
         }
@@ -91,5 +96,32 @@ public class UIBattleTopPresenter
         {
             _view.SetElement(element.Key, element.Value);
         }
+    }
+
+    private void RefreshActiveSynergies()
+    {
+        _nameBuffer.Clear();
+        foreach (var synergy in _activeSynergies)
+        {
+            _nameBuffer.Add(LocalizationHelper.GetSynergyString(synergy.GetNameKey()));
+        }
+
+        _view.SetActiveSynergies(_nameBuffer);
+    }
+
+    private void OnSynergyActivated(object sender, object data)
+    {
+        if (data is not ElementSynergyDefinition synergy)
+        {
+            return;
+        }
+
+        if (_activeSynergies.Contains(synergy) == false)
+        {
+            _activeSynergies.Add(synergy);
+        }
+
+        _view.ShowSynergy(LocalizationHelper.GetSynergyString(synergy.GetNameKey()));
+        RefreshActiveSynergies();
     }
 }

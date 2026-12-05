@@ -10,14 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 285dc909dde19254e9514a8980775945, type: 3}
-  m_Name: 2DMonster01
+  m_Name: E_W_Monster_01
   m_EditorClassIdentifier: 
-  _id: 201001
+  _id: 202101
   roleType: 3000
   statDefinition:
     offensive:
       attack:
-        value: 10
+        value: 20
         growth: 1
       criticalChance:
         value: 0
@@ -27,15 +27,15 @@ MonoBehaviour:
         growth: 0
     defensive:
       maxHp:
-        value: 300
-        growth: 10
+        value: 900
+        growth: 20
       defense:
         value: 10
         growth: 1
     utility:
-      moveSpeed: 0.5
+      moveSpeed: 0.4
   behaviourScript: {fileID: 11500000, guid: fdc3a6aea62ea8d4ab6e5dd4e862f26d, type: 3}
   behaviourTypeName: Enemy, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-  body: {fileID: 8193831111808689357, guid: fe1baad4eb02ba34bb1c34e2c1a09b60, type: 3}
+  body: {fileID: 8193831111808689357, guid: 82f595dbce08db848abafbbbc9049c45, type: 3}
   resourceOffset: {x: 0, y: 0, z: 0}
   moveType: 5

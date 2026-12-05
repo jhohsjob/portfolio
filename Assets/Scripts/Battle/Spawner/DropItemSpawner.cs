@@ -15,7 +15,7 @@ public class DropItemSpawner : MonoBehaviour
 
     private DropItemCatalog _dropItems;
 
-    private Dictionary<int, Dictionary<int, List<SpawnDefinition.DropItemEntry>>> _dropItemEntryDic = new();
+    private Dictionary<int, Dictionary<int, List<DropInfo>>> _dropItemEntryDic = new();
 
     private List<ActorBase> _dropItemActorList = new ();
 
@@ -33,14 +33,33 @@ public class DropItemSpawner : MonoBehaviour
             return;
         }
 
-        var dropItemEntryDic = new Dictionary<int, List<SpawnDefinition.DropItemEntry>>();
+        var dic = new Dictionary<int, List<DropInfo>>();
 
         foreach (var enemyEntry in mapLevel.spawnDefinition.enemyEntries)
         {
-            dropItemEntryDic[enemyEntry.roleId] = enemyEntry.dropItemEntries;
+            if (enemyEntry.monster == null)
+            {
+                continue;
+            }
+
+            var list = new List<DropInfo>();
+            if (enemyEntry.dropItemEntries != null)
+            {
+                foreach (var drop in enemyEntry.dropItemEntries)
+                {
+                    if (drop.dropItem == null)
+                    {
+                        continue;
+                    }
+
+                    list.Add(new DropInfo { roleId = drop.id, rate = drop.spawnRate });
+                }
+            }
+
+            dic[enemyEntry.id] = list;
         }
 
-        _dropItemEntryDic[mapLevel.level] = dropItemEntryDic;
+        _dropItemEntryDic[mapLevel.level] = dic;
     }
 
     public void Spawn(int mapLevel, Enemy enemy, Action<ActorBase> onDied)
@@ -86,9 +105,9 @@ public class DropItemSpawner : MonoBehaviour
         }
 
         int totalRate = 0;
-        foreach (var dropItemEntry in dropItemEntries)
+        foreach (var info in dropItemEntries)
         {
-            totalRate += dropItemEntry.spawnRate;
+            totalRate += info.rate;
         }
 
         var rnd = UnityEngine.Random.Range(0, totalRate);
@@ -96,13 +115,13 @@ public class DropItemSpawner : MonoBehaviour
 
         for (int i = 0; i < dropItemEntries.Count; i++)
         {
-            if (dropItemEntries[i].spawnRate > rnd)
+            if (dropItemEntries[i].rate > rnd)
             {
                 id = dropItemEntries[i].roleId;
                 break;
             }
 
-            rnd -= dropItemEntries[i].spawnRate;
+            rnd -= dropItemEntries[i].rate;
         }
 
         return id;
@@ -116,5 +135,32 @@ public class DropItemSpawner : MonoBehaviour
         }
 
         _dropItemActorList.Remove(dropItem);
+    }
+
+    /// <summary> 몬스터의 드롭 중 가장 비중이 큰 속성. minRatio 미만이면 None </summary>
+    public ElementType GetDominantElement(int mapLevel, int monsterRoleId, float minRatio = 0.4f)
+    {
+        if (_dropItemEntryDic.TryGetValue(mapLevel, out var enemyEntries) == false ||
+            enemyEntries.TryGetValue(monsterRoleId, out var entries) == false)
+        {
+            return ElementType.None;
+        }
+
+        int total = 0;
+        int bestRate = 0;
+        ElementType best = ElementType.None;
+
+        foreach (var entry in entries)
+        {
+            total += entry.rate;
+
+            if (_dropItems.GetDropItemById(entry.roleId) is DropItemElement element && entry.rate  > bestRate)
+            {
+                bestRate = entry.rate;
+                best = element.elementType;
+            }
+        }
+
+        return total > 0 && (float)bestRate / total >= minRatio ? best : ElementType.None;
     }
 }

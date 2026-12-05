@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 285dc909dde19254e9514a8980775945, type: 3}
-  m_Name: 2DMonster05
+  m_Name: N_Monster_03
   m_EditorClassIdentifier: 
-  _id: 201005
+  _id: 201003
   roleType: 3000
   statDefinition:
     offensive:
@@ -36,6 +36,6 @@ MonoBehaviour:
       moveSpeed: 0.5
   behaviourScript: {fileID: 11500000, guid: fdc3a6aea62ea8d4ab6e5dd4e862f26d, type: 3}
   behaviourTypeName: Enemy, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-  body: {fileID: 8193831111808689357, guid: 8026a169c25386148ad080a1bd70a94c, type: 3}
+  body: {fileID: 8193831111808689357, guid: fe1baad4eb02ba34bb1c34e2c1a09b60, type: 3}
   resourceOffset: {x: 0, y: 0, z: 0}
   moveType: 5

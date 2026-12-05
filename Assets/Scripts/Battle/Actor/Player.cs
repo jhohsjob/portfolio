@@ -4,11 +4,12 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 
-public class Player : Actor<Mercenary>
+public class Player : Actor<Mercenary>, IElementEffectTarget
 {
     public class Deps
     {
         public IAssetService assetService;
+        public ElementCatalog elementCatalog;
         public IBattleEnvironment env;
     }
 
@@ -21,6 +22,13 @@ public class Player : Actor<Mercenary>
     private DashAbility _dash;
     public DashAbility dash => _dash;
     private SkillSelector _skill;
+
+    private ElementSynergySystem _synergy;
+    private readonly List<ElementSynergyDefinition> _newSynergies = new();
+
+    private float _hpRegen;
+    private float _regenTimer;
+    private int _dashTrailProjectileId;
 
     private IInputSource _inputSource;
     public IInputSource inputSource => _inputSource;
@@ -40,6 +48,7 @@ public class Player : Actor<Mercenary>
         _element = new ElementCollector();
         _dash = new DashAbility();
         _skill = new SkillSelector();
+        _synergy = new ElementSynergySystem();
         _inputSource = new PlayerInputSource();
 
         var dashView = gameObject.AddComponent<ActorDashView>();
@@ -49,15 +58,35 @@ public class Player : Actor<Mercenary>
     private void OnDestroy()
     {
         _element.onLevelup -= OnElementLevelUp;
+
+#if DEBUG_MODE
+        EventHelper.RemoveEventListener(EventName.DebugAddElement, OnDebugAddElement);
+#endif
     }
 
     protected override void Update()
     {
         _dash?.Update(Time.deltaTime);
+        UpdateRegen(Time.deltaTime);
 
         _inputSource?.UpdateInput();
 
         base.Update();
+    }
+
+    private void UpdateRegen(float deltaTime)
+    {
+        if (_hpRegen <= 0f || _state.HasState(ActorState.Die) || _deps.env.state.IsRunning() == false)
+        {
+            return;
+        }
+
+        _regenTimer += deltaTime;
+        if (_regenTimer >= 1f)
+        {
+            _regenTimer -= 1f;
+            _hpState.Recovery(_hpRegen);
+        }
     }
 
     public void InitDependencies(Deps deps)
@@ -78,7 +107,8 @@ public class Player : Actor<Mercenary>
 
         CreateSkill(role.skillDataList);
 
-        _element.Init();
+        _element.Init(_deps.elementCatalog);
+        _synergy.Init(_deps.elementCatalog.synergies);
         _dash.Init(role.dashSpeed, role.dashCount, role.dashCooldown);
     }
 
@@ -94,6 +124,10 @@ public class Player : Actor<Mercenary>
         base.Bind();
 
         _element.onLevelup += OnElementLevelUp;
+
+#if DEBUG_MODE
+        EventHelper.AddEventListener(EventName.DebugAddElement, OnDebugAddElement);
+#endif
     }
 
     protected override void Unbind()
@@ -101,6 +135,10 @@ public class Player : Actor<Mercenary>
         base.Unbind();
 
         _element.onLevelup -= OnElementLevelUp;
+
+#if DEBUG_MODE
+        EventHelper.RemoveEventListener(EventName.DebugAddElement, OnDebugAddElement);
+#endif
     }
 
     private void CreateSkill(List<SkillData> skillDataList)
@@ -173,6 +211,8 @@ public class Player : Actor<Mercenary>
     {
         if (state == ActorState.Dash)
         {
+            Vector3 startPos = transform.position;
+
             var result = _dash.Dash(transform, _inputSource.LookDirection, () =>
             {
                 _view.SetCollider(true);
@@ -182,6 +222,7 @@ public class Player : Actor<Mercenary>
             {
                 _view.SetCollider(false);
                 _view.GetView<ActorDashView>().PlayDashEffect(_inputSource.LookDirection, _dash.speed);
+                SpawnDashTrail(startPos);
             }
         }
         else if (state == ActorState.Die)
@@ -190,34 +231,98 @@ public class Player : Actor<Mercenary>
         }
     }
 
-    private void OnElementLevelUp(ElementType type)
+    private void OnElementLevelUp(ElementType type, int level)
     {
-        switch (type)
+        ApplyEffects(_deps.elementCatalog.GetByType(type)?.GetLevel(level)?.effects);
+
+        _synergy.Evaluate(_element.GetLevel, _newSynergies);
+        foreach (var synergy in _newSynergies)
         {
-            case ElementType.Water:
-                HandleWaterLevelUp();
-                break;
-            case ElementType.Nature:
-                HandleNatureLevelUp();
-                break;
-            case ElementType.Fire:
-                HandleFireLevelUp();
-                break;
+            ApplyEffects(synergy.effects);
+            EventHelper.Send(EventName.SynergyActivated, this, synergy);
         }
     }
-    private void HandleWaterLevelUp()
+
+#if DEBUG_MODE
+    private void OnDebugAddElement(object sender, object data)
     {
-        _additionalMoveSpeed += 0.5f;
-        _dash.OnElementLevelUp();
+        if (data is not DebugElementRequest request ||
+            _state.HasState(ActorState.Die) ||
+            _deps.env.state.IsRunning() == false)
+        {
+            return;
+        }
+
+        if (request.fillLevel == false)
+        {
+            _element.AddElement(request.type);
+            return;
+        }
+
+        var progress = _element.GetProgress(request.type);
+        if (progress.isMax)
+        {
+            return;
+        }
+
+        // 현재 레벨이 올라갈 때까지 부족한 개수만큼 추가
+        int remain = progress.required - progress.count;
+        for (int i = 0; i < remain; i++)
+        {
+            _element.AddElement(request.type);
+        }
+    }
+#endif
+
+    private void ApplyEffects(ElementEffectDefinition[] effects)
+    {
+        if (effects == null)
+        {
+            return;
+        }
+
+        foreach (var effect in effects)
+        {
+            if (effect != null)
+            {
+                effect.Apply(this);
+            }
+        }
     }
 
-    private void HandleNatureLevelUp()
+    #region IElementEffectTarget
+
+    public void AddMoveSpeed(float value) => _additionalMoveSpeed += value;
+    public void AddDashDistance(float value) => _dash.AddDistance(value);
+    public void AddDashCount(int value) => _dash.AddMaxCount(value);
+    public void AddMaxHp(float value) => _hpState.AddMaxHp(value);
+    public void AddAttack(float value) => stat.offensive.attack += value;
+    public void UpgradeSkill(int steps) => _skill.Upgrade(steps);
+    public void AddHpRegen(float perSecond) => _hpRegen += perSecond;
+
+    public void EnableDashTrail(int projectileId)
     {
-        _hpState.OnElementLevelUp();
+        var role = _deps.env.GetProjectile(projectileId);
+        if (role == null)
+        {
+            return;
+        }
+
+        _deps.env.spawner.InitPool(role);   // 풀이 없으면 Spawn이 실패하므로 먼저 준비
+        _dashTrailProjectileId = projectileId;
     }
 
-    private void HandleFireLevelUp()
+    private void SpawnDashTrail(Vector3 position)
     {
-        _skill.OnElementLevelUp();
+        if (_dashTrailProjectileId == 0)
+        {
+            return;
+        }
+
+        var role = _deps.env.GetProjectile(_dashTrailProjectileId);
+        var zone = _deps.env.spawner.Spawn<ActorProjectile, ProjectileDefinition>(role, position);
+        zone?.Shot(this);
     }
+
+    #endregion
 }

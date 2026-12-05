@@ -45,6 +45,7 @@ public class GameContext : IDisposable
     public DropItemCatalog DropItemCatalog { get; }
     public GachaCatalog GachaCatalog { get; }
     public StageCatalog StageCatalog { get; }
+    public ElementCatalog ElementCatalog { get; }
     public MercenaryService MercenaryService { get; }
     public PurchaseService PurchaseService { get; }
     public GachaService GachaService { get; }
@@ -85,6 +86,8 @@ public class GameContext : IDisposable
         GachaCatalog = new GachaCatalog();
         
         StageCatalog = new StageCatalog();
+
+        ElementCatalog = new ElementCatalog();
 
         MercenaryService = new MercenaryService(new MercenaryService.Deps
         {
@@ -133,6 +136,7 @@ public class GameContext : IDisposable
             dropItemCatalog = DropItemCatalog,
             gachaCatalog = GachaCatalog,
             stageCatalog = StageCatalog,
+            elementCatalog = ElementCatalog,
             mercenaryService = MercenaryService,
             purchaseService = PurchaseService,
             gachaService = GachaService,
@@ -154,6 +158,7 @@ public class GameContext : IDisposable
             dropItemCatalog = DropItemCatalog,
             gachaCatalog = GachaCatalog,
             stageCatalog = StageCatalog,
+            elementCatalog = ElementCatalog,
             mercenaryService = MercenaryService,
         });
     }

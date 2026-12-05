@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Mercenary101003
   m_EditorClassIdentifier: Assembly-CSharp::MercenaryReward
   type: 2
-  mercenaryId: 101003
+  mercenary: {fileID: 11400000, guid: 2e596782a1a489c4c86593b4f541e023, type: 2}

@@ -15,40 +15,32 @@ MonoBehaviour:
   _enemyRateSum: 100
   enemyEntries:
   - _dropItemRateSum: 100
-    roleId: 201001
-    spawnRate: 35
+    monster: {fileID: 11400000, guid: 38555aeb3f0c7664db3b8049619f767c, type: 2}
+    spawnRate: 70
     dropItemEntries:
-    - roleId: 401001
-      spawnRate: 30
-    - roleId: 401002
-      spawnRate: 30
-    - roleId: 401003
-      spawnRate: 30
-    - roleId: 402001
-      spawnRate: 10
+    - dropItem: {fileID: 11400000, guid: 0cf6058f981eaec46a757ef0fd7514f4, type: 2}
+      spawnRate: 100
   - _dropItemRateSum: 100
-    roleId: 201002
-    spawnRate: 35
+    monster: {fileID: 11400000, guid: 2df3d31f6ef10a849a56865743396136, type: 2}
+    spawnRate: 10
     dropItemEntries:
-    - roleId: 401001
-      spawnRate: 30
-    - roleId: 401002
-      spawnRate: 30
-    - roleId: 401003
-      spawnRate: 30
-    - roleId: 402001
-      spawnRate: 10
+    - dropItem: {fileID: 11400000, guid: d103cfdd0f7f5984488910dfcb08bf67, type: 2}
+      spawnRate: 50
+    - dropItem: {fileID: 11400000, guid: 9e04b644daa93e94d99fe1874123110c, type: 2}
+      spawnRate: 50
   - _dropItemRateSum: 100
-    roleId: 201003
-    spawnRate: 30
+    monster: {fileID: 11400000, guid: b1fdfd77777bacc4184a5d75e6ad1789, type: 2}
+    spawnRate: 10
     dropItemEntries:
-    - roleId: 401001
-      spawnRate: 25
-    - roleId: 401002
-      spawnRate: 25
-    - roleId: 401003
-      spawnRate: 25
-    - roleId: 402001
-      spawnRate: 15
-    - roleId: 402002
-      spawnRate: 10
+    - dropItem: {fileID: 11400000, guid: c8615566112fd344483926baef62ceaa, type: 2}
+      spawnRate: 50
+    - dropItem: {fileID: 11400000, guid: 9e04b644daa93e94d99fe1874123110c, type: 2}
+      spawnRate: 50
+  - _dropItemRateSum: 100
+    monster: {fileID: 11400000, guid: c9ecc919138e12f43ab9b9dbfd35f27f, type: 2}
+    spawnRate: 10
+    dropItemEntries:
+    - dropItem: {fileID: 11400000, guid: 1d403ff1783beb245a95c352dd167c3e, type: 2}
+      spawnRate: 50
+    - dropItem: {fileID: 11400000, guid: 9e04b644daa93e94d99fe1874123110c, type: 2}
+      spawnRate: 50

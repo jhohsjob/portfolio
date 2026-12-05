@@ -7,13 +7,14 @@ public class BattleScene : MonoBehaviour
     {
         public IAssetService assetService;
         public User user;
-        public StageService stageService;
-        public ISceneService sceneLoader;
-        public IPopupService popupService;
-
         public MonsterCatalog monsterCatalog;
         public ProjectileCatalog projectileCatalog;
         public DropItemCatalog dropItemCatalog;
+        public ElementCatalog elementCatalog;
+        public StageService stageService;
+        public ISceneService sceneService;
+        public IPopupService popupService;
+
         public BattleRequest request;
     }
 
@@ -85,7 +86,7 @@ public class BattleScene : MonoBehaviour
         _uiBattlePresenter = new UIBattlePresenter(_uiBattle, new UIBattlePresenter.Deps
         {
             assetService = _deps.assetService,
-            sceneLoader = _deps.sceneLoader,
+            sceneLoader = _deps.sceneService,
             popupService = _deps.popupService,
             battleState = _context.state,
             battleReward = _context.reward,
@@ -102,7 +103,8 @@ public class BattleScene : MonoBehaviour
         _player.InitDependencies(new Player.Deps
         {
             assetService = _deps.assetService,
-            env = _context
+            elementCatalog = _deps.elementCatalog,
+            env = _context,
         });
 
         var mercenary = _context.mercenary;

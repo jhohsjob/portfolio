@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 
@@ -53,8 +54,8 @@ public class SkillSelector
         _currentSkill.SetUsed(true);
     }
 
-    public void OnElementLevelUp()
+    public void Upgrade(int steps)
     {
-        SetSkillLevel(_skillLevel + 1);
+        SetSkillLevel(Math.Min(_skillLevel + steps, _skills.Count));
     }
 }

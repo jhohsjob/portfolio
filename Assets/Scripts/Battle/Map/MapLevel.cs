@@ -38,6 +38,11 @@ public class MapLevel
 
         foreach (var enemyEntry in spawnDefinition.enemyEntries)
         {
+            if (enemyEntry.monster == null)
+            {
+                continue;
+            }
+
             var runtimeInfo = new SpawnRuntimeInfo(enemyEntry);
             spawnInfos.Add(runtimeInfo);
         }

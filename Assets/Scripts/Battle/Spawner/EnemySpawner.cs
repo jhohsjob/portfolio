@@ -46,7 +46,7 @@ public class EnemySpawner : MonoBehaviour
         }
     }
 
-    public void Spawn(Action<ActorBase> onDied)
+    public Enemy Spawn(Action<ActorBase> onDied)
     {
         var roleId = GetSpawnRoleId();
         var role = _monsterCatalog.GetMonsterById(roleId);
@@ -60,6 +60,8 @@ public class EnemySpawner : MonoBehaviour
         enemy.onDied += onDied;
 
         _enemyList.Add(enemy);
+
+        return enemy;
     }
 
     private int GetSpawnRoleId()

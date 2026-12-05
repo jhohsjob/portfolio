@@ -15,4 +15,4 @@ MonoBehaviour:
   _id: 601001
   stageName: Stage 1
   mapDefinition: {fileID: 11400000, guid: c84c8b7e57042ae4d8d2a2634f463db6, type: 2}
-  stageClearCondition: {fileID: 11400000, guid: 8187127c3d3b06849a4fd78ff9da72a0, type: 2}
+  stageClearCondition: {fileID: 11400000, guid: dbaf2254f4d920045a4d680ac7332236, type: 2}

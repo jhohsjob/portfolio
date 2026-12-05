@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b79067b3cdeb1ca4aaad92259f37306f, type: 3}
+  m_Name: Element.Water
+  m_EditorClassIdentifier: Assembly-CSharp::ElementDefinition
+  _id: 1101001
+  elementType: 1
+  levels:
+  - requiredCount: 5
+    effects:
+    - {fileID: 11400000, guid: ac5766af3dc09be45b030df14c9adcdd, type: 2}
+    - {fileID: 11400000, guid: fc8429d4c3247d2429f6d88d80637e5e, type: 2}
+  - requiredCount: 5
+    effects:
+    - {fileID: 11400000, guid: 562d81bb1be8db44b97d94d07c9ea42c, type: 2}
+  - requiredCount: 5
+    effects:
+    - {fileID: 11400000, guid: ac5766af3dc09be45b030df14c9adcdd, type: 2}
+    - {fileID: 11400000, guid: da07cf41e57ee0945a92e647f7be7ed6, type: 2}

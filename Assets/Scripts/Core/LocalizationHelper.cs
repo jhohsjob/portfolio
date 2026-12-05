@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 
 
@@ -15,7 +14,8 @@ public enum LocalizationTable
     DropItemTable,
     SkillTable,
     StatTable,
-    ErrorCode
+    ErrorCode,
+    SynergyTable,
 }
 
 public class LocalizationHelper
@@ -86,6 +86,8 @@ public class LocalizationHelper
             LocalizationTable.SkillTable => "SkillTable",
             LocalizationTable.StatTable => "StatTable",
             LocalizationTable.ErrorCode => "ErrorCodeTable",
+            LocalizationTable.SynergyTable => "SynergyTable",
+
             _ => throw new ArgumentOutOfRangeException(nameof(table), table, null)
         };
     }
@@ -138,5 +140,10 @@ public class LocalizationHelper
     public static string GetErrorCodeString(string key)
     {
         return GetLocalizedString(LocalizationTable.ErrorCode, key);
+    }
+
+    public static string GetSynergyString(string key)
+    {
+        return GetLocalizedString(LocalizationTable.SynergyTable, key);
     }
 }

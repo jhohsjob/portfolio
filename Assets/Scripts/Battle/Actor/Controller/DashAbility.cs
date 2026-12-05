@@ -85,8 +85,14 @@ public class DashAbility
         return true;
     }
 
-    public void OnElementLevelUp()
+    public void AddDistance(float value)
     {
-        _distance += 0.1f;
+        _distance += value;
+    }
+
+    public void AddMaxCount(int value)
+    {
+        _maxCount += value;
+        _currentCount += value;
     }
 }

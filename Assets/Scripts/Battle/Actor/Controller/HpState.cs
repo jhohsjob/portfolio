@@ -72,9 +72,9 @@ public class HpState
         currentHp = 0f;
     }
 
-    public void OnElementLevelUp()
+    public void AddMaxHp(float amount)
     {
-        _elementMaxHp += 10;
-        Adjust(maxHp);
+        _elementMaxHp += amount;
+        Adjust(amount);
     }
 }

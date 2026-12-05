@@ -19,6 +19,7 @@ public class GameDataLoader
         public DropItemCatalog dropItemCatalog;
         public GachaCatalog gachaCatalog;
         public StageCatalog stageCatalog;
+        public ElementCatalog elementCatalog;
         public MercenaryService mercenaryService;
     }
 
@@ -63,6 +64,10 @@ public class GameDataLoader
             LoadTableAsync("DropItemDefinitionTable", asset => _deps.dropItemCatalog.Setup(((DropItemDefinitionTable)asset).table)),
 
             LoadTableAsync("StageDefinitionTable", asset => _deps.stageCatalog.Setup(((StageDefinitionTable)asset).table)),
+
+            LoadTableAsync("ElementDefinitionTable", asset => _deps.elementCatalog.Setup(((ElementDefinitionTable)asset).table)),
+            
+            LoadTableAsync("ElementSynergyDefinitionTable", asset => _deps.elementCatalog.SetupSynergies(((ElementSynergyDefinitionTable)asset).table)),
 
             LoadTableAsync("ShopItemDefinitionTable", asset =>
             {

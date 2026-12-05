@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class Enemy : Actor<Monster>
 {
+    private ElementMarkerView _marker;
+
     private Vector3 _diePos = Vector3.zero;
     public Vector3 diePos => _diePos;
 
@@ -14,6 +16,7 @@ public class Enemy : Actor<Monster>
         base.Awake();
 
         team = Team.Enemy;
+        _marker = _view.AddView<ElementMarkerView>();
     }
 
     protected override void Update()
@@ -39,7 +42,14 @@ public class Enemy : Actor<Monster>
     {
         _diePos = transform.localPosition;
 
+        _marker.Hide();
+
         base.Die();
+    }
+
+    public void SetElementMark(ElementType type)
+    {
+        _marker.Show(type, sizeMultiplier: 1.3f);
     }
 
     protected override void OnBodyTriggerEnter(Body other)

@@ -26,6 +26,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 21f05c9183531874bb2f10a169d3a4d4
+    m_Address: Element
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 2d133e1322fb5084d8f38b4957b5e5de
     m_Address: DropItem
     m_ReadOnly: 0
@@ -86,6 +91,11 @@ MonoBehaviour:
     m_SerializedLabels:
     - Preload
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9ae79a8298c73b149a9358691aa42ec2
+    m_Address: ElementDefinitionTable
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a8108be619cb0ca4b82a68d3b12de4c9
     m_Address: MonsterDefinitionTable
     m_ReadOnly: 0
@@ -143,6 +153,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels:
     - Preload
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dc0abeb503d82164f914165be2e4ddb2
+    m_Address: ElementSynergyDefinitionTable
+    m_ReadOnly: 0
+    m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e4f3800932a0afc43bf263733b823883
     m_Address: SoundDefinitionTable

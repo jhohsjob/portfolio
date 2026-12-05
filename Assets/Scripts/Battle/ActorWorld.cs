@@ -88,7 +88,8 @@ public class ActorWorld : MonoBehaviour
 
         for (int i = 0; i < count; i++)
         {
-            _enemySpawner.Spawn(HandleEnemyReturn);
+            var enemy = _enemySpawner.Spawn(HandleEnemyReturn);
+            enemy?.SetElementMark(_dropItemSpawner.GetDominantElement(_mapLevel.level, enemy.roleId));
         }
     }
 
