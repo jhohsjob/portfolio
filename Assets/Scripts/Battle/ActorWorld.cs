@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 
@@ -62,6 +63,11 @@ public class ActorWorld : MonoBehaviour
     public Transform GetNearestEnemy(Vector3 origin, Vector3 forward, float searchRadius, float searchAngle)
     {
         return _enemySpawner.GetNearestEnemy(origin, forward, searchRadius, searchAngle);
+    }
+
+    public void GetEnemiesInRadius(Vector3 origin, float radius, List<Enemy> result)
+    {
+        _enemySpawner.GetEnemiesInRadius(origin, radius, result);
     }
 
     public int GetNextActorID(int roleId)

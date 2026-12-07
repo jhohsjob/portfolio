@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 
@@ -9,6 +10,7 @@ public class UIBattleTopPresenter
         public ISceneService sceneService;
         public IBattleState battleState;
         public BattleRewardRuntime battleReward;
+        public Action<ElementType> onElementUpgrade;
     }
 
 
@@ -37,6 +39,8 @@ public class UIBattleTopPresenter
 
         _deps.battleReward.onGoldChanged += OnGoldChanged;
 
+        _view.onClickElementUpgrade += _deps.onElementUpgrade;
+
         EventHelper.AddEventListener(EventName.AddElement, OnAddElement);
         EventHelper.AddEventListener(EventName.SynergyActivated, OnSynergyActivated);
     }
@@ -47,6 +51,8 @@ public class UIBattleTopPresenter
 
         _deps.battleReward.onGoldChanged -= OnGoldChanged;
         
+        _view.onClickElementUpgrade -= _deps.onElementUpgrade;
+
         EventHelper.RemoveEventListener(EventName.AddElement, OnAddElement);
         EventHelper.RemoveEventListener(EventName.SynergyActivated, OnSynergyActivated);
     }

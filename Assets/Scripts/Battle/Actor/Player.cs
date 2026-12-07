@@ -25,6 +25,7 @@ public class Player : Actor<Mercenary>, IElementEffectTarget
 
     private ElementSynergySystem _synergy;
     private readonly List<ElementSynergyDefinition> _newSynergies = new();
+    private readonly List<Enemy> _burstBuffer = new();
 
     private float _hpRegen;
     private float _regenTimer;
@@ -289,6 +290,72 @@ public class Player : Actor<Mercenary>, IElementEffectTarget
             }
         }
     }
+    public void HandleElementUpgradeAction(ElementType type)
+    {
+        if (CanAct() == false)
+        {
+            return;
+        }
+
+        _element.TryLevelUp(type);
+    }
+
+    public void HandleElementSkillAction()
+    {
+        if (CanAct() == false)
+        {
+            return;
+        }
+
+        var request = _element.PeekSkill();
+        if (request.isValid == false)
+        {
+            return;
+        }
+
+        var definition = _deps.elementCatalog.GetSkill(request.mask);
+        if (definition == null)
+        {
+            return;     // 정의가 없는 조합은 스톡을 소모하지 않는다
+        }
+
+        _element.ConsumeSkill(request);
+        CastElementSkill(definition, request.amount, request.amount);
+    }
+
+    private bool CanAct()
+    {
+        return _state.HasState(ActorState.Die) == false && _deps.env.state.IsRunning();
+    }
+
+    private void CastElementSkill(ElementSkillDefinition definition, int amount, int mask)
+    {
+        ApplyEffects(definition.effects);
+
+        if (definition.hasBurst == false)
+        {
+            return;
+        }
+
+        float radius = definition.GetRadius(amount);
+        Vector3 origin = transform.position;
+
+        _deps.env.GetEnemiesInRadius(origin, radius, _burstBuffer);
+
+        float multiplier = definition.damageMultiplier * definition.GetDamageScale(amount);
+        foreach (var enemy in _burstBuffer)
+        {
+            if (enemy == null || enemy.state.HasState(ActorState.Die))
+            {
+                continue;     // 앞선 피해로 연쇄 사망한 경우 방어
+            }
+
+            var request = new DamageRequest(stat, enemy.stat, multiplier);
+            enemy.BeHit(DamageCalculator.Calculate(request).damage);
+        }
+
+        ElementBurstView.Play(origin, radius, ElementPalette.GetMixed(mask));
+    }
 
     #region IElementEffectTarget
 
@@ -299,7 +366,6 @@ public class Player : Actor<Mercenary>, IElementEffectTarget
     public void AddAttack(float value) => stat.offensive.attack += value;
     public void UpgradeSkill(int steps) => _skill.Upgrade(steps);
     public void AddHpRegen(float perSecond) => _hpRegen += perSecond;
-
     public void EnableDashTrail(int projectileId)
     {
         var role = _deps.env.GetProjectile(projectileId);
@@ -311,6 +377,8 @@ public class Player : Actor<Mercenary>, IElementEffectTarget
         _deps.env.spawner.InitPool(role);   // 풀이 없으면 Spawn이 실패하므로 먼저 준비
         _dashTrailProjectileId = projectileId;
     }
+    public void Heal(float amount) => _hpState.Recovery(amount);
+    public void RefillDash() => _dash.Refill();
 
     private void SpawnDashTrail(Vector3 position)
     {

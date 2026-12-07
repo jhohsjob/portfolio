@@ -13,4 +13,6 @@ public static class EventName
     public static readonly string UpdateUserPvo = "PVOUpdateUser";
 
     public static readonly string SynergyActivated = "SynergyActivated";
+
+    public static readonly string ElementSkillPreview = "ElementSkillPreview";
 }

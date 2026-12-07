@@ -95,4 +95,11 @@ public class DashAbility
         _maxCount += value;
         _currentCount += value;
     }
+
+    public void Refill()
+    {
+        _currentCount = _maxCount;
+        _cooldownTimer = 0f;
+        onCooldownChanged?.Invoke(0f, _cooldown);
+    }
 }

@@ -69,6 +69,8 @@ public class GameDataLoader
             
             LoadTableAsync("ElementSynergyDefinitionTable", asset => _deps.elementCatalog.SetupSynergies(((ElementSynergyDefinitionTable)asset).table)),
 
+            LoadTableAsync("ElementSkillDefinitionTable", asset => _deps.elementCatalog.SetupSkills(((ElementSkillDefinitionTable)asset).table)),
+
             LoadTableAsync("ShopItemDefinitionTable", asset =>
             {
                 _deps.purchaseService.SetupShopItems(((ShopItemDefinitionTable)asset).table);

@@ -93,7 +93,10 @@ public class BattleScene : MonoBehaviour
             dash = _player.dash,
             onDashAction = _player.HandleDashAction,
             onJoystickAction = _player.HandleJoystickAction,
-            mainCamera = _playerCamera.mainCamera
+            mainCamera = _playerCamera.mainCamera,
+            elementCatalog = _deps.elementCatalog,
+            onElementUpgrade = _player.HandleElementUpgradeAction,
+            onElementSkill = _player.HandleElementSkillAction,
         });
         _uiBattlePresenter.Initialize();
     }

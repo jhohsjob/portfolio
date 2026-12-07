@@ -76,7 +76,7 @@ public class ElementMarkerView : ActorSubView
     }
 
     // 1유닛 크기의 링 + 옅은 내부 채움 (PPU = 텍스처 크기)
-    private static Sprite GetRingSprite()
+    public static Sprite GetRingSprite()
     {
         if (_ringSprite != null)
         {

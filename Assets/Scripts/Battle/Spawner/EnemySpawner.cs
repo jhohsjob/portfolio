@@ -132,4 +132,23 @@ public class EnemySpawner : MonoBehaviour
 
         return nearest;
     }
+
+    public void GetEnemiesInRadius(Vector3 origin, float radius, List<Enemy> result)
+    {
+        result.Clear();
+
+        float sqr = radius * radius;
+        foreach (var enemy in _enemyList)
+        {
+            if (enemy == null || enemy.state.HasState(ActorState.Die))
+            {
+                continue;
+            }
+
+            if ((enemy.transform.position - origin).sqrMagnitude <= sqr)
+            {
+                result.Add(enemy);
+            }
+        }
+    }
 }

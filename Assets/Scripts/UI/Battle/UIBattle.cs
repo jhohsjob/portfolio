@@ -31,6 +31,9 @@ public class UIBattle : MonoBehaviour
 
     [SerializeField]
     private UIDash _uiDash;
+    
+    [SerializeField]
+    UIElementSkill _uiElementSkill;
 
     [SerializeField]
     private Button _btnLobby;
@@ -38,6 +41,7 @@ public class UIBattle : MonoBehaviour
     public UIBattleTop topView => _uitop;
     public UIJoystick joystickView => _uiJoystick;
     public UIDash dashView => _uiDash;
+    public UIElementSkill elementSkillView => _uiElementSkill;
     public HpBarController hpBarController => _hpBarController;
 
     public event Action onClickLobby;

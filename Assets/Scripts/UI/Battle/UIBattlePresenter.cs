@@ -15,6 +15,9 @@ public class UIBattlePresenter : IDisposable
         public Action onDashAction;
         public Action<Vector2> onJoystickAction;
         public Camera mainCamera;
+        public ElementCatalog elementCatalog;
+        public Action<ElementType> onElementUpgrade;
+        public Action onElementSkill;
     }
 
     
@@ -23,6 +26,7 @@ public class UIBattlePresenter : IDisposable
 
     private UIBattleTopPresenter _topPresenter;
     private UIDashPresenter _dashPresenter;
+    private UIElementSkillPresenter _elementSkillPresenter;
     private HpBarController _hpBarController;
 
     public UIBattlePresenter(UIBattle view, Deps deps)
@@ -35,13 +39,16 @@ public class UIBattlePresenter : IDisposable
             popupService = deps.popupService,
             sceneService = deps.sceneLoader,
             battleState = deps.battleState,
-            battleReward = deps.battleReward
+            battleReward = deps.battleReward,
+            onElementUpgrade = deps.onElementUpgrade,
         });
 
         _dashPresenter = new UIDashPresenter(_view.dashView, deps.dash, deps.onDashAction);
 
         _hpBarController = view.hpBarController;
         _hpBarController.InitDependencies(deps.mainCamera, deps.assetService);
+
+        _elementSkillPresenter = new UIElementSkillPresenter(view.elementSkillView, deps.elementCatalog, deps.onElementSkill);
 
         Bind();
 

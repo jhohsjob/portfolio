@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 
@@ -7,6 +8,7 @@ public interface IBattleEnvironment
     IActorSpawner spawner { get; }
     Projectile GetProjectile(int id);
     Transform GetNearestEnemy(Vector3 origin, Vector3 forward, float radius, float angle);
+    void GetEnemiesInRadius(Vector3 origin, float radius, List<Enemy> result);
 }
 
 public sealed class BattleContext : IBattleEnvironment
@@ -37,6 +39,7 @@ public sealed class BattleContext : IBattleEnvironment
 
     public Projectile GetProjectile(int id) => _deps.projectileCatalog.GetProjectileById(id);
     public Transform GetNearestEnemy(Vector3 o, Vector3 f, float r, float a) => _deps.world.GetNearestEnemy(o, f, r, a);
+    public void GetEnemiesInRadius(Vector3 o, float r, List<Enemy> result) => _deps.world.GetEnemiesInRadius(o, r, result);   // BattleContext
 
     public int GetNextActorID(int roleId) => _deps.world.GetNextActorID(roleId);
     public int GetNextOrderInLayer(RoleType type) => _deps.world.GetNextOrderInLayer(type);

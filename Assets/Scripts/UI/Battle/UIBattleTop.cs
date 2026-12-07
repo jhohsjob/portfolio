@@ -20,11 +20,19 @@ public class UIBattleTop : MonoBehaviour
     private TextMeshProUGUI _txtElementNature;
     [SerializeField]
     private TextMeshProUGUI _txtElementFire;
+    [SerializeField]
+    private Button _btnElementWater;
+    [SerializeField]
+    private Button _btnElementNature;
+    [SerializeField]
+    private Button _btnElementFire;
 
     [SerializeField]
     private TextMeshProUGUI _txtSynergy;
     [SerializeField]
     private TextMeshProUGUI _txtActiveSynergy;
+
+    public event Action<ElementType> onClickElementUpgrade;
 
     public event Action onClickPause;
 
@@ -35,6 +43,9 @@ public class UIBattleTop : MonoBehaviour
         _txtElementWater.color = ElementPalette.Get(ElementType.Water);
         _txtElementNature.color = ElementPalette.Get(ElementType.Nature);
         _txtElementFire.color = ElementPalette.Get(ElementType.Fire);
+        _btnElementWater.onClick.AddListener(() => onClickElementUpgrade?.Invoke(ElementType.Water));
+        _btnElementNature.onClick.AddListener(() => onClickElementUpgrade?.Invoke(ElementType.Nature));
+        _btnElementFire.onClick.AddListener(() => onClickElementUpgrade?.Invoke(ElementType.Fire));
 
         _btnPause.onClick.AddListener(() =>
         {
@@ -73,6 +84,19 @@ public class UIBattleTop : MonoBehaviour
             case ElementType.Fire:
                 _txtElementFire.text = text;
                 break;
+        }
+
+        Button button = type switch
+        {
+            ElementType.Water => _btnElementWater,
+            ElementType.Nature => _btnElementNature,
+            ElementType.Fire => _btnElementFire,
+            _ => null
+        };
+
+        if (button != null)
+        {
+            button.interactable = progress.canLevelUp;
         }
     }
 
