@@ -5,5 +5,5 @@ public static class GameConfig
 
     public static readonly int[] ElementRequiredCounts = { 5, 7 };
 
-    public const int ElementSkillMinStock = 1;   // 스킬 사용에 필요한 최소 스톡
+    public static readonly int[] ElementSkillCosts = { 3, 6, 9 };
 }

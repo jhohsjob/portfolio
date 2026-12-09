@@ -15,7 +15,7 @@ public class UIBattlePresenter : IDisposable
         public Action onDashAction;
         public Action<Vector2> onJoystickAction;
         public Camera mainCamera;
-        public ElementCatalog elementCatalog;
+        public ElementSkillSet elementSkillSet;
         public Action<ElementType> onElementUpgrade;
         public Action onElementSkill;
     }
@@ -48,7 +48,7 @@ public class UIBattlePresenter : IDisposable
         _hpBarController = view.hpBarController;
         _hpBarController.InitDependencies(deps.mainCamera, deps.assetService);
 
-        _elementSkillPresenter = new UIElementSkillPresenter(view.elementSkillView, deps.elementCatalog, deps.onElementSkill);
+        _elementSkillPresenter = new UIElementSkillPresenter(view.elementSkillView, deps.elementSkillSet, deps.onElementSkill);
 
         Bind();
 

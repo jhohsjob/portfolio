@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ef4b319ae3dd92b4aa6123bf9e1aac02, type: 3}
-  m_Name: Skill_1
-  m_EditorClassIdentifier: Assembly-CSharp::SkillUpgradeEffect
-  steps: 1
+  m_Script: {fileID: 11500000, guid: d57c178a7dcdb80418f6eb3ac1d19f54, type: 3}
+  m_Name: MoveUp_0.5
+  m_EditorClassIdentifier: Assembly-CSharp::MoveSpeedEffect
+  amount: 0.5

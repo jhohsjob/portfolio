@@ -27,13 +27,15 @@ public readonly struct ElementProgress
 public readonly struct ElementSkillRequest
 {
     public readonly int mask;     // 최대 스톡을 가진 속성들의 비트마스크
+    public readonly int tier;     // 1부터 시작하는 단계
     public readonly int amount;   // 각 속성에서 소모할 양
 
-    public bool isValid => mask != 0;
+    public bool isValid => mask != 0 && tier > 0;
 
-    public ElementSkillRequest(int mask, int amount)
+    public ElementSkillRequest(int mask, int tier, int amount)
     {
         this.mask = mask;
+        this.tier = tier;
         this.amount = amount;
     }
 }
@@ -142,7 +144,19 @@ public class ElementCollector
             }
         }
 
-        if (max < GameConfig.ElementSkillMinStock)
+        // 가장 높은 단계부터 확인
+        var costs = GameConfig.ElementSkillCosts;
+        int tier = 0;
+        for (int i = costs.Length - 1; i >= 0; i--)
+        {
+            if (max >= costs[i])
+            {
+                tier = i + 1;
+                break;
+            }
+        }
+
+        if (tier == 0)
         {
             return default;
         }
@@ -156,7 +170,7 @@ public class ElementCollector
             }
         }
 
-        return new ElementSkillRequest(mask, max);
+        return new ElementSkillRequest(mask, tier, costs[tier - 1]);
     }
 
     public void ConsumeSkill(ElementSkillRequest request)

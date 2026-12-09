@@ -16,6 +16,7 @@ public enum LocalizationTable
     StatTable,
     ErrorCode,
     SynergyTable,
+    ElementSkillTable,
 }
 
 public class LocalizationHelper
@@ -87,6 +88,7 @@ public class LocalizationHelper
             LocalizationTable.StatTable => "StatTable",
             LocalizationTable.ErrorCode => "ErrorCodeTable",
             LocalizationTable.SynergyTable => "SynergyTable",
+            LocalizationTable.ElementSkillTable => "ElementSkillTable",
 
             _ => throw new ArgumentOutOfRangeException(nameof(table), table, null)
         };
@@ -145,5 +147,10 @@ public class LocalizationHelper
     public static string GetSynergyString(string key)
     {
         return GetLocalizedString(LocalizationTable.SynergyTable, key);
+    }
+
+    public static string GetElementSkillString(string key)
+    {
+        return GetLocalizedString(LocalizationTable.ElementSkillTable, key);
     }
 }

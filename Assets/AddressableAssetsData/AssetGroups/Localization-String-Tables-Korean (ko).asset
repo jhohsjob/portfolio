@@ -45,6 +45,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-ko
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7d11fcd5af000f7469999123ed47d4af
+    m_Address: ElementSkillTable_ko
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ko
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9390ebf183954d94aaa3e43260acaef9
     m_Address: ProjectileTable_ko
     m_ReadOnly: 1

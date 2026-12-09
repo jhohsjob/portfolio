@@ -21,6 +21,8 @@ public class DashAbility
 
     public Action<float, float> onCooldownChanged;
 
+    public event Action<Vector3> onDashStarted;
+
     public void InitDependencies(ActorBase actor)
     {
         _actor = actor;
@@ -67,6 +69,7 @@ public class DashAbility
             return false;
         }
 
+        Vector3 startPos = transform.position;
         Vector3 targetPos = transform.position + (Vector3)lookDirection * _distance;
 
         _dashTween?.Kill();
@@ -81,6 +84,8 @@ public class DashAbility
 
             callback?.Invoke();
         });
+
+        onDashStarted?.Invoke(startPos);
 
         return true;
     }

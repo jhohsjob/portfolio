@@ -5,6 +5,7 @@ using UnityEngine;
 public class MercenaryDefinition : RoleDefinition
 {
     public SkillTreeDefinition skillTreeDefinition;
+    public ElementSkillSet elementSkillSet;
     public int dashCount;
     public float dashCooldown;
     public Sprite icon;

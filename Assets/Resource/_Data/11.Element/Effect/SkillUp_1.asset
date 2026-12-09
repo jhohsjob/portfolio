@@ -9,8 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0fa41b23a61d1c74ead67029f9523aad, type: 3}
-  m_Name: Dash_D0.1
-  m_EditorClassIdentifier: Assembly-CSharp::DashEffect
-  distance: 0.1
-  count: 0
+  m_Script: {fileID: 11500000, guid: ef4b319ae3dd92b4aa6123bf9e1aac02, type: 3}
+  m_Name: SkillUp_1
+  m_EditorClassIdentifier: Assembly-CSharp::SkillUpgradeEffect
+  steps: 1

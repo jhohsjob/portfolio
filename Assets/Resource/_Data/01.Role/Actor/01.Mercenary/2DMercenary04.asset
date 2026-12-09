@@ -40,6 +40,7 @@ MonoBehaviour:
   resourceOffset: {x: 0, y: 0, z: 0}
   moveType: 6
   skillTreeDefinition: {fileID: 11400000, guid: ffce7935b82b11a49beaabef3ad0c9d4, type: 2}
+  elementSkillSet: {fileID: 11400000, guid: 6892bb25c26561e4088fb115d95af965, type: 2}
   dashCount: 2
   dashCooldown: 6
   icon: {fileID: 938132271, guid: 57a1443e67528144aa07582927559650, type: 3}

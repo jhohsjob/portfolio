@@ -45,6 +45,11 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9ae7c642495d20748a4743c96f536da2
+    m_Address: Assets/Localization/Text/ElementSkillTable Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a3ad83d22c93a5144b66641b26cdb166
     m_Address: Assets/Localization/Text/ErrorCodeTable Shared Data.asset
     m_ReadOnly: 1

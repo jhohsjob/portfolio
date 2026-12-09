@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: ElementSkillTable Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: ElementSkillTable
+  m_TableCollectionNameGuidString: 9ae7c642495d20748a4743c96f536da2
+  m_Entries:
+  - m_Id: 112801415168
+    m_Key: element_skill_name_1301001
+    m_Metadata:
+      m_Items: []
+  - m_Id: 266593959936
+    m_Key: element_skill_name_1301002
+    m_Metadata:
+      m_Items: []
+  - m_Id: 280808456192
+    m_Key: element_skill_name_1301003
+    m_Metadata:
+      m_Items: []
+  - m_Id: 285342498816
+    m_Key: element_skill_name_1301004
+    m_Metadata:
+      m_Items: []
+  - m_Id: 287263490048
+    m_Key: element_skill_name_1301005
+    m_Metadata:
+      m_Items: []
+  - m_Id: 289780072448
+    m_Key: element_skill_name_1301006
+    m_Metadata:
+      m_Items: []
+  - m_Id: 292044996608
+    m_Key: element_skill_name_1301007
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 3515442354201821420
+  references:
+    version: 2
+    RefIds:
+    - rid: 3515442354201821420
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1796825053713

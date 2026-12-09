@@ -7,7 +7,6 @@ public class ActorProjectile : Actor<Projectile>
 
     private bool _beHitDie;
     private float _power;
-    private float _basePower;
 
     public override void Init(Projectile role)
     {
@@ -15,16 +14,14 @@ public class ActorProjectile : Actor<Projectile>
 
         distance = role.distance;
         _beHitDie = role.beHitDie;
-        _basePower = role.power;
-        _power = _basePower;
+        _power = role.power;
     }
 
-    public void Shot(ActorBase owner, Vector3? direction = null, float powerScale = 1f)
+    public void Shot(ActorBase owner, Vector3? direction = null)
     {
         _owner = owner;
         team = owner.team;
         dir = direction ?? owner.muzzleDir;
-        _power = _basePower * powerScale;
 
         _state.SetState(ActorState.Move);
     }

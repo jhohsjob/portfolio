@@ -9,6 +9,8 @@ public class Mercenary : Role<MercenaryDefinition>
 
     public List<SkillData> skillDataList = new();
 
+    public ElementSkillSet elementSkillSet => _def.elementSkillSet;
+
     public float dashSpeed => 0.2f;
     public int dashCount => _def.dashCount;
     public float dashCooldown => _def.dashCooldown;

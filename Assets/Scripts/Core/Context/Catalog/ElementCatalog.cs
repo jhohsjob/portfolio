@@ -11,8 +11,6 @@ public class ElementCatalog
     private readonly List<ElementSynergyDefinition> _synergies = new();
     public IReadOnlyList<ElementSynergyDefinition> synergies => _synergies;
 
-    private readonly Dictionary<int, ElementSkillDefinition> _skills = new();
-
     public void Setup(Dictionary<int, ElementDefinition> definitions)
     {
         _dic.Clear();
@@ -39,29 +37,6 @@ public class ElementCatalog
     {
         _synergies.Clear();
         _synergies.AddRange(definitions.Values);
-    }
-
-    #endregion
-
-    #region skill
-
-    public void SetupSkills(Dictionary<int, ElementSkillDefinition> definitions)
-    {
-        _skills.Clear();
-
-        foreach (var definition in definitions.Values)
-        {
-            if (_skills.TryAdd(definition.mask, definition) == false)
-            {
-                throw new InvalidOperationException($"Duplicate Element skill mask detected: {definition.name}");
-            }
-        }
-    }
-
-    public ElementSkillDefinition GetSkill(int mask)
-    {
-        _skills.TryGetValue(mask, out var definition);
-        return definition;
     }
 
     #endregion

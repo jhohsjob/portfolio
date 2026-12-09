@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0fa41b23a61d1c74ead67029f9523aad, type: 3}
-  m_Name: Dash_D0.2
+  m_Name: Dash_Count_01
   m_EditorClassIdentifier: Assembly-CSharp::DashEffect
-  distance: 0.2
-  count: 0
+  distance: 0
+  count: 1

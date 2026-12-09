@@ -5,13 +5,13 @@ using UnityEngine;
 public class UIElementSkillPresenter : IDisposable
 {
     private readonly UIElementSkill _view;
-    private readonly ElementCatalog _catalog;
+    private readonly ElementSkillSet _skillSet;
     private readonly Action _onSkillAction;
 
-    public UIElementSkillPresenter(UIElementSkill view, ElementCatalog catalog, Action onSkillAction)
+    public UIElementSkillPresenter(UIElementSkill view, ElementSkillSet skillSet, Action onSkillAction)
     {
         _view = view;
-        _catalog = catalog;
+        _skillSet = skillSet;
         _onSkillAction = onSkillAction;
 
         _view.onClick += HandleClick;
@@ -42,11 +42,11 @@ public class UIElementSkillPresenter : IDisposable
             return;
         }
 
-        var definition = _catalog.GetSkill(request.mask);
+        var definition = _skillSet != null ? _skillSet.GetSkill(request.mask) : null;
 
         _view.SetPreview(
             definition != null,
             ElementPalette.GetMixed(request.mask),
-            definition != null ? LocalizationHelper.GetSynergyString(definition.GetNameKey()) : string.Empty);
+            definition != null ? $"{LocalizationHelper.GetElementSkillString(definition.GetNameKey())} Lv.{request.tier}" : string.Empty);
     }
 }

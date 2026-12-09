@@ -33,7 +33,7 @@ public class UIBattle : MonoBehaviour
     private UIDash _uiDash;
     
     [SerializeField]
-    UIElementSkill _uiElementSkill;
+    private UIElementSkill _uiElementSkill;
 
     [SerializeField]
     private Button _btnLobby;
