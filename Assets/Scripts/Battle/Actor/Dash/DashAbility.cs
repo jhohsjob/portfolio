@@ -69,6 +69,13 @@ public class DashAbility
             return false;
         }
 
+        // 횟수는 시작 시점에 차감 (Tween이 중단돼도 소모되도록)
+        _currentCount--;
+        if (_currentCount <= 0)
+        {
+            _cooldownTimer = _cooldown;
+        }
+
         Vector3 startPos = transform.position;
         Vector3 targetPos = transform.position + (Vector3)lookDirection * _distance;
 
@@ -76,12 +83,6 @@ public class DashAbility
 
         _dashTween = transform.DOMove(targetPos, _speed).SetEase(Ease.Linear).OnComplete(() =>
         {
-            _currentCount--;
-            if (_currentCount <= 0)
-            {
-                _cooldownTimer = _cooldown;
-            }
-
             callback?.Invoke();
         });
 

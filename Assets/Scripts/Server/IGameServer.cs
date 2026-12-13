@@ -1,16 +1,11 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
 
-public interface IGameServer
+// 서버 API만 노출한다. 데이터 주입 등 Mock 전용 기능은 IMockServerSetup에 둔다.
+public interface IGameServer : IDisposable
 {
-    // 
-    void SetupLevels(List<UserLevelData> userLevels);
-    void SetupMercenaries(Dictionary<int, MercenaryDefinition> mercenaries);
-    void SetupMercenaryLevels(List<MercenaryLevelData> mercenaryLevels);
-    void SetupMercenaryGrades(List<MercenaryGradeData> mercenaryGrades);
-    void SetupShopItems(IReadOnlyList<ShopItemDefinition> shopItems);
-
     // Initialize
     Task<InitializeResponse> InitializeAsync(InitializeRequest request);
 
@@ -26,10 +21,7 @@ public interface IGameServer
     Task<PurchaseResponse> PurchaseAsync(PurchaseRequest request);
 
     // gacha
-    void SetupGacha(Dictionary<int, GachaDefinition> gachas);
     Task<GachaResponse> GachaAsync(GachaRequest request);
-
-    void Dispose();
 
 
 #if DEBUG_MODE

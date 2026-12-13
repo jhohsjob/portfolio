@@ -24,40 +24,40 @@ public class MockGachaHandler
         var gacha = _gachaDomain.GetGachaDefinitionById(request.gachaId);
         if (gacha == null)
         {
-            response.result = NetworkResult.E_GACHA_INVALID_ID;
+            response.result = ResultCode.InvalidId;
             return response;
         }
 
         var pvo = _gachaDomain.GetGachaPVOById(gacha.Id);
         if (pvo == null)
         {
-            response.result = NetworkResult.E_GACHA_INVALID;
+            response.result = ResultCode.Invalid;
             return response;
         }
 
         if (request.drawCount <= 0 || gacha.drawCount == null || gacha.drawCount.Contains(request.drawCount) == false)
         {
-            response.result = NetworkResult.E_GACHA_INVALID_DRAW_COUNT;
+            response.result = ResultCode.InvalidDrawCount;
             return response;
         }
 
         if (gacha.rewards == null || gacha.rewards.Count == 0 ||
             gacha.rewards.Any(x => x.reward == null || float.IsNaN(x.weight) || float.IsInfinity(x.weight) || x.weight < 0f))
         {
-            response.result = NetworkResult.E_GACHA_INVALID;
+            response.result = ResultCode.Invalid;
             return response;
         }
         
         float totalWeight = gacha.rewards.Sum(x => x.weight);
         if (float.IsNaN(totalWeight) || float.IsInfinity(totalWeight) || totalWeight <= 0f)
         {
-            response.result = NetworkResult.E_GACHA_INVALID;
+            response.result = ResultCode.Invalid;
             return response;
         }
 
         if (gacha.price < 0)
         {
-            response.result = NetworkResult.E_GACHA_INVALID;
+            response.result = ResultCode.Invalid;
             return response;
         }
 
@@ -68,7 +68,7 @@ public class MockGachaHandler
         }
         catch (OverflowException)
         {
-            response.result = NetworkResult.E_GACHA_INVALID;
+            response.result = ResultCode.Invalid;
             return response;
         }
         
@@ -79,7 +79,7 @@ public class MockGachaHandler
 
             case PurchaseType.Currency:
                 var checkCurrency = CheckCurrency(gacha, totalPrice);
-                if (checkCurrency != NetworkResult.SUCCESS)
+                if (checkCurrency != ResultCode.Success)
                 {
                     response.result = checkCurrency;
                     return response;
@@ -87,7 +87,7 @@ public class MockGachaHandler
                 break;
 
             default:
-                response.result = NetworkResult.E_GACHA_INVALID;
+                response.result = ResultCode.Invalid;
                 return response;
         }
 
@@ -106,7 +106,7 @@ public class MockGachaHandler
                 case RewardType.Mercenary:
                     if (reward is not MercenaryReward m || _mercenaryDomain.GetMercenaryPVOById(m.mercenaryId) == null)
                     {
-                        response.result = NetworkResult.E_GACHA_INVALID;
+                        response.result = ResultCode.Invalid;
                         return response;
                     }
                     break;
@@ -134,7 +134,7 @@ public class MockGachaHandler
                                 await ChangeCurrency(gacha.currencyType, totalPrice);
                             }
 
-                            response.result = NetworkResult.E_MERCENARY_INVALID;
+                            response.result = ResultCode.Invalid;
                             return response;
                         }
                     }
@@ -160,24 +160,40 @@ public class MockGachaHandler
                     break;
             }
         }
-        response.rewards = rewards;
-        response.result = NetworkResult.SUCCESS;
+        response.rewards = rewards.Select(ToGrantedReward).ToList();
+        response.result = ResultCode.Success;
 
         return response;
     }
 
-    private NetworkResult CheckCurrency(GachaDefinition gacha, int totalPrice)
+    // SO(RewardBase)를 응답용 ID 기반 DTO로 변환
+    private static GrantedReward ToGrantedReward(RewardBase reward)
+    {
+        switch (reward)
+        {
+            case MercenaryReward mercenary:
+                return new GrantedReward { type = reward.type, id = mercenary.mercenaryId, amount = 1 };
+
+            case CurrencyReward currency:
+                return new GrantedReward { type = reward.type, amount = currency.amount };
+
+            default:
+                return new GrantedReward { type = reward.type };
+        }
+    }
+
+    private ResultCode CheckCurrency(GachaDefinition gacha, int totalPrice)
     {
         switch (gacha.currencyType)
         {
             case CurrencyType.Gold:
-                return _userDomain.gold < totalPrice ? NetworkResult.E_GACHA_NOT_ENOUGH_GOLD : NetworkResult.SUCCESS;
+                return _userDomain.gold < totalPrice ? ResultCode.NotEnoughGold : ResultCode.Success;
 
             case CurrencyType.Gem:
-                return _userDomain.gem < totalPrice ? NetworkResult.E_GACHA_NOT_ENOUGH_GEM : NetworkResult.SUCCESS;
+                return _userDomain.gem < totalPrice ? ResultCode.NotEnoughGem : ResultCode.Success;
 
             default:
-                return NetworkResult.E_GACHA_INVALID;
+                return ResultCode.Invalid;
         }
     }
 

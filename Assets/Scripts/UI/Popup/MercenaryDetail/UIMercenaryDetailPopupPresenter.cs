@@ -224,16 +224,16 @@ public class UIMercenaryDetailPopupPresenter : IDisposable
         return true;
     }
 
-    private void ShowError(string resultName)
+    private void ShowError(ResultCode result)
     {
-        _popupService.ShowCommonPopup(LocalizationHelper.GetCommonString("notice"), LocalizationHelper.GetErrorCodeString(resultName));
+        _popupService.ShowCommonPopup(LocalizationHelper.GetCommonString("notice"), LocalizationHelper.GetErrorCodeString(result.ToString()));
     }
 
     /// <summary>
     /// 서버 요청 공통 흐름: busy 가드 → 요청 → (해제 여부 확인) → 실패 시 에러 팝업 → Refresh.
     /// refreshOnFailure가 true면 실패해도 화면을 갱신한다. (레벨업은 실패 시에도 최대 레벨 표기 등을 갱신)
     /// </summary>
-    private async void RunBusy<TResult>(Func<Task<TResult>> request, TResult success, bool refreshOnFailure = false) where TResult : struct, Enum
+    private async void RunBusy(Func<Task<ResultCode>> request, bool refreshOnFailure = false)
     {
         if (TryBeginBusy() == false)
         {
@@ -248,10 +248,10 @@ public class UIMercenaryDetailPopupPresenter : IDisposable
                 return;
             }
 
-            bool isSuccess = EqualityComparer<TResult>.Default.Equals(result, success);
+            bool isSuccess = result == ResultCode.Success;
             if (isSuccess == false)
             {
-                ShowError(result.ToString());
+                ShowError(result);
             }
 
             if (isSuccess == true || refreshOnFailure == true)
@@ -276,28 +276,22 @@ public class UIMercenaryDetailPopupPresenter : IDisposable
 
     private void OnClickLevelUp(int targetLevel)
     {
-        RunBusy(() => _mercenaryService.LevelUp(_currentMercenary.Id, targetLevel),
-                MercenaryLevelUpResult.Success,
-                refreshOnFailure: true);
+        RunBusy(() => _mercenaryService.LevelUp(_currentMercenary.Id, targetLevel), refreshOnFailure: true);
     }
 
     private void OnClickLevelUpMax()
     {
-        RunBusy(() => _mercenaryService.LevelUp(_currentMercenary.Id, GetAvailableMaxLevel()),
-                MercenaryLevelUpResult.Success,
-                refreshOnFailure: true);
+        RunBusy(() => _mercenaryService.LevelUp(_currentMercenary.Id, GetAvailableMaxLevel()), refreshOnFailure: true);
     }
 
     private void OnClickLevelReset()
     {
-        RunBusy(() => _mercenaryService.LevelReset(_currentMercenary.Id),
-                MercenaryLevelResetResult.Success);
+        RunBusy(() => _mercenaryService.LevelReset(_currentMercenary.Id));
     }
 
     private void OnClickGradeUp()
     {
-        RunBusy(() => _mercenaryService.GradeUp(_currentMercenary.Id),
-                MercenaryGradeUpResult.Success);
+        RunBusy(() => _mercenaryService.GradeUp(_currentMercenary.Id));
     }
 
     #endregion

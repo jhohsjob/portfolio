@@ -1,5 +1,5 @@
 public class MercenaryGradeUpResponse
 {
-    public NetworkResult result;
+    public ResultCode result;
     public MercenaryPVO mercenary;
 }

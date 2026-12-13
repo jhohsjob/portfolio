@@ -67,7 +67,9 @@ public class GameContext : IDisposable
 
         Preload = new PreloadCache();
 
-        GameServer = new MockGameServer(AssetService);
+        // 서버 데이터 주입(IMockServerSetup)은 GameDataLoader에만 전달한다. 나머지는 IGameServer로만 접근한다.
+        var mockServer = new MockGameServer(AssetService);
+        GameServer = mockServer;
 
         User = new User(GameServer);
 
@@ -149,7 +151,7 @@ public class GameContext : IDisposable
         {
             assetService = AssetService,
             soundService = SoundService,
-            gameServer = GameServer,
+            serverSetup = mockServer,
             purchaseService = PurchaseService,
             user = User,
             mercenaryCatalog = MercenaryCatalog,

@@ -20,7 +20,7 @@ public class UIBattlePresenter : IDisposable
         public Action onElementSkill;
     }
 
-    
+
     private readonly UIBattle _view;
     private readonly Deps _deps;
 
@@ -59,6 +59,7 @@ public class UIBattlePresenter : IDisposable
     {
         _topPresenter?.Dispose();
         _dashPresenter?.Dispose();
+        _elementSkillPresenter?.Dispose();
 
         Unbind();
     }
@@ -83,6 +84,7 @@ public class UIBattlePresenter : IDisposable
     {
         _topPresenter.Initialize();
         _dashPresenter.Initialize();
+        _elementSkillPresenter.Initialize();
         _hpBarController.Initialize();
     }
 

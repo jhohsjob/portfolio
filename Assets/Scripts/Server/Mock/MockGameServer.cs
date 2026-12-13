@@ -1,9 +1,8 @@
-using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
 
-public class MockGameServer : IGameServer, IDisposable
+public class MockGameServer : IGameServer, IMockServerSetup
 {
     private readonly MockUserDomain _userService;
     private readonly MockMercenaryDomain _mercenaryService;
@@ -27,6 +26,8 @@ public class MockGameServer : IGameServer, IDisposable
         _purchaseHandler = new MockPurchaseHandler(_purchaseService, _userService);
         _gachaHandler = new MockGachaHandler(_gachaService, _userService, _mercenaryService);
     }
+
+    #region IMockServerSetup
 
     public void SetupLevels(List<UserLevelData> userLevels)
     {
@@ -57,6 +58,10 @@ public class MockGameServer : IGameServer, IDisposable
     {
         _gachaService.SetupGacha(gachas);
     }
+
+    #endregion
+
+    #region IGameServer
 
     public async Task<InitializeResponse> InitializeAsync(InitializeRequest request)
     {
@@ -128,4 +133,6 @@ public class MockGameServer : IGameServer, IDisposable
         return _userHandler.DebugAddGoldAsync();
     }
 #endif
+
+    #endregion
 }

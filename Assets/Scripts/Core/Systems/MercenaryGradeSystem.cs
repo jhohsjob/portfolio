@@ -66,45 +66,25 @@ public class MercenaryGradeSystem
         return (current, required);
     }
 
-    public MercenaryGradeUpResult CheckGradeUp(int grade, int targetGrade, int shardCount)
+    // 클라이언트 사전 검증과 서버 검증이 같이 사용한다.
+    public ResultCode CheckGradeUp(int grade, int targetGrade, int shardCount)
     {
         var availableMaxGrade = GetAvailableMaxGrade();
         if (grade >= availableMaxGrade)
         {
-            return MercenaryGradeUpResult.MaxGrade;
+            return ResultCode.MaxGrade;
         }
 
-        if (targetGrade > availableMaxGrade)
+        if (targetGrade <= grade || targetGrade > availableMaxGrade)
         {
-            return MercenaryGradeUpResult.InvalidGrade;
+            return ResultCode.InvalidGrade;
         }
 
         if (GetGradeUpCost(grade, targetGrade) > shardCount)
         {
-            return MercenaryGradeUpResult.NotEnoughShard;
+            return ResultCode.NotEnoughShard;
         }
 
-        return MercenaryGradeUpResult.Success;
-    }
-
-    public NetworkResult CheckGradeUpServer(int grade, int targetGrade, int shardCount)
-    {
-        var availableMaxGrade = GetAvailableMaxGrade();
-        if (grade >= availableMaxGrade)
-        {
-            return NetworkResult.E_MERCENARY_MAX_GRADE;
-        }
-
-        if (targetGrade > availableMaxGrade)
-        {
-            return NetworkResult.E_MERCENARY_INVALID_GRADE;
-        }
-
-        if (GetGradeUpCost(grade, targetGrade) > shardCount)
-        {
-            return NetworkResult.E_MERCENARY_NOT_ENOUGH_SHARD;
-        }
-
-        return NetworkResult.SUCCESS;
+        return ResultCode.Success;
     }
 }

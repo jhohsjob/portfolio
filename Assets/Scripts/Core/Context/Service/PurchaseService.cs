@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -75,17 +75,17 @@ public class PurchaseService
         return _pvos.Find(x => x.id == id);
     }
 
-    public async Task<PurchaseResult> Purchase(int id)
+    public async Task<ResultCode> Purchase(int id)
     {
         if (_products.TryGetValue(id, out var product) == false)
         {
-            return PurchaseResult.InvalidId;
+            return ResultCode.InvalidId;
         }
 
         var pvo = _pvos.Find(x => x.id == product.Id);
         if (pvo == null)
         {
-            return PurchaseResult.Invalid;
+            return ResultCode.Invalid;
         }
         
         switch (product.purchaseType)
@@ -99,10 +99,10 @@ public class PurchaseService
                     switch (product.currencyType)
                     {
                         case CurrencyType.Gold:
-                            return PurchaseResult.NotEnoughGold;
+                            return ResultCode.NotEnoughGold;
 
                         case CurrencyType.Gem:
-                            return PurchaseResult.NotEnoughGem;
+                            return ResultCode.NotEnoughGem;
                     }
                 }
                 break;
@@ -113,7 +113,7 @@ public class PurchaseService
         }
 
         var checkLimit = CheckLimit(product, pvo);
-        if (checkLimit != PurchaseResult.Success)
+        if (checkLimit != ResultCode.Success)
         {
             return checkLimit;
         }
@@ -125,24 +125,14 @@ public class PurchaseService
 
         PurchaseResponse response = await _gameServer.PurchaseAsync(request);
 
-        if (response.result == NetworkResult.SUCCESS)
+        if (response.result == ResultCode.Success)
         {
             ApplyPVO(response.product);
 
             _user.ApplyPVO(response.user);
-
-            return PurchaseResult.Success;
         }
 
-        return response.result switch
-        {
-            NetworkResult.E_PURCHASE_INVALID => PurchaseResult.Invalid,
-            NetworkResult.E_PURCHASE_INVALID_ID => PurchaseResult.InvalidId,
-            NetworkResult.E_PURCHASE_NOT_ENOUGH_GOLD => PurchaseResult.NotEnoughGold,
-            NetworkResult.E_PURCHASE_NOT_ENOUGH_GEM => PurchaseResult.NotEnoughGem,
-            NetworkResult.E_PURCHASE_LIMIT_EXCEEDED => PurchaseResult.PurchaseLimitExceeded,
-            _ => PurchaseResult.Invalid
-        };
+        return response.result;
     }
 
     private bool CheckCurrency(ProductDefinition product)
@@ -151,9 +141,9 @@ public class PurchaseService
         return current >= product.price;
     }
 
-    private PurchaseResult CheckLimit(ProductDefinition product, ProductPVO pvo)
+    private ResultCode CheckLimit(ProductDefinition product, ProductPVO pvo)
     {
-        PurchaseResult result = PurchaseResult.Success;
+        ResultCode result = ResultCode.Success;
 
         switch (product.limitType)
         {
@@ -162,9 +152,10 @@ public class PurchaseService
 
             case ShopLimitType.Daily:
             case ShopLimitType.Lifetime:
-                if (pvo.purchaseCount >= product.purchaseLimit)
+                long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+                if (ShopLimitRule.GetPurchaseCount(product.limitType, pvo, now) >= product.purchaseLimit)
                 {
-                    result = PurchaseResult.PurchaseLimitExceeded;
+                    result = ResultCode.PurchaseLimitExceeded;
                 }
                 break;
         }

@@ -5,13 +5,11 @@ public class HomingMove : IMoveBehaviour
 {
     private ActorBase _actor;
     private Transform _target;
-    private Vector3 _prevPos;
     private float _moveDistance;
 
     public void Init(ActorBase actor)
     {
         _actor = actor;
-        _prevPos = Vector3.zero;
         _moveDistance = 0;
     }
 
@@ -31,10 +29,10 @@ public class HomingMove : IMoveBehaviour
         Vector3 dir = (_target.position - _actor.transform.position).normalized;
         _actor.dir = Vector3.Lerp(_actor.dir, dir, Time.deltaTime * 5f);
 
-        _actor.transform.Translate(_actor.dir * _actor.moveSpeed * Time.deltaTime);
+        Vector3 moveStep = _actor.dir * _actor.moveSpeed * Time.deltaTime;
+        _actor.transform.Translate(moveStep);
 
-        _moveDistance += (_actor.transform.position - _prevPos).magnitude;
-        _prevPos = _actor.transform.position;
+        _moveDistance += moveStep.magnitude;
         if (_moveDistance > _actor.distance)
         {
             _actor.state.SetState(ActorState.Die);
@@ -43,7 +41,6 @@ public class HomingMove : IMoveBehaviour
 
     public void Clear()
     {
-        _prevPos = Vector3.zero;
         _moveDistance = 0;
     }
 }

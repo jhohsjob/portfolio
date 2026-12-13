@@ -1,6 +1,6 @@
 public class MercenaryAcquireResponse
 {
-    public NetworkResult result;
+    public ResultCode result;
     public MercenaryPVO mercenary;
     public UserPVO user;
     public int prevGold;

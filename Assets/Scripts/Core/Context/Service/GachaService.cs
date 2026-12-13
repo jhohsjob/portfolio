@@ -5,8 +5,8 @@ using System.Threading.Tasks;
 
 public class GachaResultData
 {
-    public GachaResult result;
-    public IReadOnlyList<RewardBase> rewards;
+    public ResultCode result;
+    public IReadOnlyList<GrantedReward> rewards;
 }
 
 public class GachaService : IDisposable
@@ -56,19 +56,19 @@ public class GachaService : IDisposable
         var gacha = _gachaCatalog.GetById(id);
         if (gacha == null)
         {
-            return new GachaResultData { result = GachaResult.InvalidId };
+            return new GachaResultData { result = ResultCode.InvalidId };
         }
 
-        GachaResult notEnoughResult = gacha.currencyType switch
+        ResultCode notEnoughResult = gacha.currencyType switch
         {
-            CurrencyType.Gold => GachaResult.NotEnoughGold,
-            CurrencyType.Gem => GachaResult.NotEnoughGem,
-            _ => GachaResult.Invalid
+            CurrencyType.Gold => ResultCode.NotEnoughGold,
+            CurrencyType.Gem => ResultCode.NotEnoughGem,
+            _ => ResultCode.Invalid
         };
 
-        if (notEnoughResult == GachaResult.Invalid)
+        if (notEnoughResult == ResultCode.Invalid)
         {
-            return new GachaResultData { result = GachaResult.Invalid };
+            return new GachaResultData { result = ResultCode.Invalid };
         }
 
         if (_currencyService.HasEnough(gacha.currencyType, gacha.price * count) == false)
@@ -84,7 +84,7 @@ public class GachaService : IDisposable
 
         var response = await _gameServer.GachaAsync(request);
 
-        if (response.result == NetworkResult.SUCCESS)
+        if (response.result == ResultCode.Success)
         {
             _gachaCatalog.ApplyPVO(response.gachaPVO);
 
@@ -93,22 +93,11 @@ public class GachaService : IDisposable
 
             return new GachaResultData
             {
-                result = GachaResult.Success,
+                result = ResultCode.Success,
                 rewards = response.rewards
             };
         }
 
-        return new GachaResultData
-        {
-            result = response.result switch
-            {
-                NetworkResult.E_GACHA_INVALID => GachaResult.Invalid,
-                NetworkResult.E_GACHA_INVALID_ID => GachaResult.InvalidId,
-                NetworkResult.E_GACHA_INVALID_DRAW_COUNT => GachaResult.InvalidDrawCount,
-                NetworkResult.E_GACHA_NOT_ENOUGH_GOLD => GachaResult.NotEnoughGold,
-                NetworkResult.E_GACHA_NOT_ENOUGH_GEM => GachaResult.NotEnoughGem,
-                _ => GachaResult.Invalid
-            }
-        };
+        return new GachaResultData { result = response.result };
     }
 }

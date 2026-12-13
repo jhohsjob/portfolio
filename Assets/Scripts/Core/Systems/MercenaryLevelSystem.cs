@@ -52,45 +52,25 @@ public class MercenaryLevelSystem
         return amount;
     }
 
-    public MercenaryLevelUpResult CheckLevelUp(int level, int targetLevel, int userLevel, int gold)
+    // 클라이언트 사전 검증과 서버 검증이 같이 사용한다.
+    public ResultCode CheckLevelUp(int level, int targetLevel, int userLevel, int gold)
     {
         var availableMaxLevel = GetAvailableMaxLevel(level, userLevel, gold);
         if (level >= availableMaxLevel)
         {
-            return MercenaryLevelUpResult.MaxLevel;
+            return ResultCode.MaxLevel;
         }
 
-        if (targetLevel > availableMaxLevel)
+        if (targetLevel <= level || targetLevel > availableMaxLevel)
         {
-            return MercenaryLevelUpResult.InvalidLevel;
+            return ResultCode.InvalidLevel;
         }
 
         if (GetLevelUpCost(level, targetLevel) > gold)
         {
-            return MercenaryLevelUpResult.NotEnoughGold;
+            return ResultCode.NotEnoughGold;
         }
 
-        return MercenaryLevelUpResult.Success;
-    }
-
-    public NetworkResult CheckLevelUpServer(int level, int targetLevel, int userLevel, int gold)
-    {
-        var availableMaxLevel = GetAvailableMaxLevel(level, userLevel, gold);
-        if (level >= availableMaxLevel)
-        {
-            return NetworkResult.E_MERCENARY_MAX_LEVEL;
-        }
-
-        if (targetLevel > availableMaxLevel)
-        {
-            return NetworkResult.E_MERCENARY_INVALID_LEVEL;
-        }
-
-        if (GetLevelUpCost(level, targetLevel) > gold)
-        {
-            return NetworkResult.E_MERCENARY_NOT_ENOUGH_GOLD;
-        }
-
-        return NetworkResult.SUCCESS;
+        return ResultCode.Success;
     }
 }

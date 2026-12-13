@@ -24,20 +24,20 @@ public class MockMercenaryHandler
         var definition = _mercenaryService.GetMercenaryDefinitionById(request.mercenaryId);
         if (definition == null)
         {
-            response.result = NetworkResult.E_MERCENARY_INVALID_ID;
+            response.result = ResultCode.InvalidId;
             return response;
         }
 
         var pvo = _mercenaryService.GetMercenaryPVOById(request.mercenaryId);
         if (pvo == null)
         {
-            response.result = NetworkResult.E_MERCENARY_INVALID;
+            response.result = ResultCode.Invalid;
             return response;
         }
 
         if (pvo.isOwned == true)
         {
-            response.result = NetworkResult.E_MERCENARY_ALREADY_OWNED;
+            response.result = ResultCode.AlreadyOwned;
             return response;
         }
 
@@ -47,7 +47,7 @@ public class MockMercenaryHandler
                 var gold = _userService.gold;
                 if (gold < definition.acquire.value)
                 {
-                    response.result = NetworkResult.E_MERCENARY_NOT_ENOUGH_GOLD;
+                    response.result = ResultCode.NotEnoughGold;
                     return response;
                 }
 
@@ -57,11 +57,11 @@ public class MockMercenaryHandler
 
                 response.mercenary = SnapshotMercenary(request.mercenaryId);
                 response.user = _userService.GetUser();
-                response.result = NetworkResult.SUCCESS;
+                response.result = ResultCode.Success;
                 break;
 
             default:
-                response.result = NetworkResult.E_MERCENARY_INVALID;
+                response.result = ResultCode.Invalid;
                 break;
         }
 
@@ -75,27 +75,27 @@ public class MockMercenaryHandler
         var definition = _mercenaryService.GetMercenaryDefinitionById(request.mercenaryId);
         if (definition == null)
         {
-            response.result = NetworkResult.E_MERCENARY_INVALID_ID;
+            response.result = ResultCode.InvalidId;
             return response;
         }
 
         var pvo = _mercenaryService.GetMercenaryPVOById(request.mercenaryId);
         if (pvo == null)
         {
-            response.result = NetworkResult.E_MERCENARY_INVALID;
+            response.result = ResultCode.Invalid;
             return response;
         }
 
         if (pvo.isOwned == false)
         {
-            response.result = NetworkResult.E_MERCENARY_NOT_OWNED;
+            response.result = ResultCode.NotOwned;
             return response;
         }
 
         var cost = _mercenaryService.GetLevelUpCost(pvo.level, request.targetLevel);
 
         var checkResult = _mercenaryService.CheckLevelUp(pvo.level, request.targetLevel, _userService.level, _userService.gold);
-        if (checkResult != NetworkResult.SUCCESS)
+        if (checkResult != ResultCode.Success)
         {
             response.result = checkResult;
             return response;
@@ -107,7 +107,7 @@ public class MockMercenaryHandler
 
         response.mercenary = SnapshotMercenary(request.mercenaryId);
         response.user = _userService.GetUser();
-        response.result = NetworkResult.SUCCESS;
+        response.result = ResultCode.Success;
 
         return response;
     }
@@ -119,20 +119,20 @@ public class MockMercenaryHandler
         var definition = _mercenaryService.GetMercenaryDefinitionById(request.mercenaryId);
         if (definition == null)
         {
-            response.result = NetworkResult.E_MERCENARY_INVALID_ID;
+            response.result = ResultCode.InvalidId;
             return response;
         }
 
         var pvo = _mercenaryService.GetMercenaryPVOById(request.mercenaryId);
         if (pvo == null)
         {
-            response.result = NetworkResult.E_MERCENARY_INVALID;
+            response.result = ResultCode.Invalid;
             return response;
         }
 
         if (pvo.isOwned == false)
         {
-            response.result = NetworkResult.E_MERCENARY_NOT_OWNED;
+            response.result = ResultCode.NotOwned;
             return response;
         }
 
@@ -142,7 +142,7 @@ public class MockMercenaryHandler
 
         response.mercenary = SnapshotMercenary(request.mercenaryId);
         response.user = _userService.GetUser();
-        response.result = NetworkResult.SUCCESS;
+        response.result = ResultCode.Success;
 
         return response;
     }
@@ -153,23 +153,22 @@ public class MockMercenaryHandler
         var definition = _mercenaryService.GetMercenaryDefinitionById(request.mercenaryId);
         if (definition == null)
         {
-            response.result = NetworkResult.E_MERCENARY_INVALID_ID;
+            response.result = ResultCode.InvalidId;
             return response;
         }
         var pvo = _mercenaryService.GetMercenaryPVOById(request.mercenaryId);
         if (pvo == null)
         {
-            response.result = NetworkResult.E_MERCENARY_INVALID;
+            response.result = ResultCode.Invalid;
             return response;
         }
         if (pvo.isOwned == false)
         {
-            response.result = NetworkResult.E_MERCENARY_NOT_OWNED;
+            response.result = ResultCode.NotOwned;
             return response;
         }
-        // var cost = _mercenaryService.GetGradeUpCost(pvo.grade, request.targetGrade);
         var checkResult = _mercenaryService.CheckGradeUp(pvo.grade, request.targetGrade, pvo.shardCount);
-        if (checkResult != NetworkResult.SUCCESS)
+        if (checkResult != ResultCode.Success)
         {
             response.result = checkResult;
             return response;
@@ -177,7 +176,7 @@ public class MockMercenaryHandler
         await _mercenaryService.GradeUpAsync(request.mercenaryId, request.targetGrade);
 
         response.mercenary = SnapshotMercenary(request.mercenaryId);
-        response.result = NetworkResult.SUCCESS;
+        response.result = ResultCode.Success;
 
         return response;
     }

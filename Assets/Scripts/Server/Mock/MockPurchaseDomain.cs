@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -54,14 +55,24 @@ public class MockPurchaseDomain
 
     public async Task<bool> AddPurchaseCount(int id)
     {
+        var definition = GetProductDefinitionById(id);
         var pvo = GetProductPVOById(id);
-        if (pvo == null)
+        if (definition == null || pvo == null)
         {
             return false;
         }
 
-        pvo.purchaseCount += 1;
+        long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+
+        // 날짜가 바뀐 일일 상품은 0부터 다시 센다
+        pvo.purchaseCount = ShopLimitRule.GetPurchaseCount(definition.limitType, pvo, now) + 1;
         pvo.totalPurchaseCount += 1;
+        pvo.lastPurchaseTime = now;
+
+        if (definition.limitType == ShopLimitType.Daily)
+        {
+            pvo.lastResetTime = now;
+        }
 
         await _productStorage.UpdateAsync(pvo);
 

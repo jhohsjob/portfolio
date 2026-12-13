@@ -14,9 +14,9 @@ public class UIGachaResultPopupDependencies : UIPopupDependencies
 public class UIGachaResultPopupData
 {
     public int gachaId;
-    public IReadOnlyList<RewardBase> rewards;
+    public IReadOnlyList<GrantedReward> rewards;
 
-    public UIGachaResultPopupData(int gachaId, IReadOnlyList<RewardBase> rewards)
+    public UIGachaResultPopupData(int gachaId, IReadOnlyList<GrantedReward> rewards)
     {
         this.gachaId = gachaId;
         this.rewards = rewards;
@@ -44,12 +44,16 @@ public class UIGachaResultPopup : UIPopup
         public void Bind(int index, InfiniteScrollItem item)
         {
             var reward = _view.onGetReward?.Invoke(index);
-            if (reward == null || reward is not MercenaryReward mercenaryReward)
+            if (reward == null || reward.type != RewardType.Mercenary)
             {
                 return;
             }
 
-            MercenaryDefinition mercenary = _mercenaryCatalog.GetDefinitionById(mercenaryReward.mercenaryId);
+            MercenaryDefinition mercenary = _mercenaryCatalog.GetDefinitionById(reward.id);
+            if (mercenary == null)
+            {
+                return;
+            }
 
             item.SetData(index, mercenary);
         }
@@ -63,7 +67,7 @@ public class UIGachaResultPopup : UIPopup
     [SerializeField]
     private Button _btnGacha10;
 
-    public Func<int, RewardBase> onGetReward;
+    public Func<int, GrantedReward> onGetReward;
     public Func<int> onGetItemCount;
 
     private MercenaryCatalog _mercenaryCatalog;

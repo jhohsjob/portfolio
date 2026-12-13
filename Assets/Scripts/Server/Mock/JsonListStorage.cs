@@ -4,7 +4,7 @@ using System.Threading.Tasks;
 
 /// <summary>
 /// id를 가진 PVO 목록 저장소의 공통 로직.
-/// 파생 클래스는 id 추출, 기본 데이터 생성, (선택) 로드 후처리만 구현한다.
+/// 파생 클래스는 id 추출과 기본 데이터 생성만 구현한다.
 /// </summary>
 public abstract class JsonListStorage<T> where T : class
 {
@@ -20,7 +20,6 @@ public abstract class JsonListStorage<T> where T : class
 
     protected abstract int GetId(T item);
     protected abstract List<T> CreateDefault();
-    protected virtual void OnLoaded(List<T> loaded) { }
 
     public T GetById(int id)
     {
@@ -40,12 +39,16 @@ public abstract class JsonListStorage<T> where T : class
         if (_file.Exists())
         {
             _items = _file.Load();
-            OnLoaded(_items);
+
+            if (AddMissingItems())
+            {
+                await SaveAsync();
+            }
         }
         else
         {
             _items = CreateDefault();
-            await _file.SaveAsync(_items);
+            await SaveAsync();
         }
     }
 
@@ -63,5 +66,22 @@ public abstract class JsonListStorage<T> where T : class
         _items[index] = changeData;
 
         await SaveAsync();
+    }
+
+    // 저장 파일이 만들어진 뒤에 추가된 정의를 기본값으로 채운다
+    private bool AddMissingItems()
+    {
+        bool added = false;
+
+        foreach (var item in CreateDefault())
+        {
+            if (GetById(GetId(item)) == null)
+            {
+                _items.Add(item);
+                added = true;
+            }
+        }
+
+        return added;
     }
 }

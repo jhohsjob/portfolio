@@ -60,21 +60,21 @@ public class MercenaryService : IDisposable
         return _levelSystem.GetAvailableMaxLevel(level, userLevel, gold);
     }
 
-    public async Task<MercenaryLevelUpResult> LevelUp(int id, int targetLevel)
+    public async Task<ResultCode> LevelUp(int id, int targetLevel)
     {
         var mercenary = _catalog.GetById(id);
         if (mercenary == null)
         {
-            return MercenaryLevelUpResult.InvalidId;
+            return ResultCode.InvalidId;
         }
 
         if (mercenary.isOwned == false)
         {
-            return MercenaryLevelUpResult.NotOwned;
+            return ResultCode.NotOwned;
         }
 
         var check = _levelSystem.CheckLevelUp(mercenary.level, targetLevel, _user.level, _currencyService.Get(CurrencyType.Gold));
-        if (check != MercenaryLevelUpResult.Success)
+        if (check != ResultCode.Success)
         {
             return check;
         }
@@ -87,38 +87,27 @@ public class MercenaryService : IDisposable
 
         var response = await _gameServer.MercenaryLevelUpAsync(request);
 
-        if (response.result == NetworkResult.SUCCESS)
+        if (response.result == ResultCode.Success)
         {
             _catalog.ApplyPVO(response.mercenary);
 
             _user.ApplyPVO(response.user);
-
-            return MercenaryLevelUpResult.Success;
         }
 
-        return response.result switch
-        {
-            NetworkResult.E_MERCENARY_INVALID => MercenaryLevelUpResult.Invalid,
-            NetworkResult.E_MERCENARY_INVALID_ID => MercenaryLevelUpResult.InvalidId,
-            NetworkResult.E_MERCENARY_NOT_OWNED => MercenaryLevelUpResult.NotOwned,
-            NetworkResult.E_MERCENARY_MAX_LEVEL => MercenaryLevelUpResult.MaxLevel,
-            NetworkResult.E_MERCENARY_INVALID_LEVEL => MercenaryLevelUpResult.InvalidLevel,
-            NetworkResult.E_MERCENARY_NOT_ENOUGH_GOLD => MercenaryLevelUpResult.NotEnoughGold,
-            _ => MercenaryLevelUpResult.Invalid
-        };
+        return response.result;
     }
 
-    public async Task<MercenaryLevelResetResult> LevelReset(int id)
+    public async Task<ResultCode> LevelReset(int id)
     {
         var mercenary = _catalog.GetById(id);
         if (mercenary == null)
         {
-            return MercenaryLevelResetResult.InvalidId;
+            return ResultCode.InvalidId;
         }
 
         if (mercenary.isOwned == false)
         {
-            return MercenaryLevelResetResult.NotOwned;
+            return ResultCode.NotOwned;
         }
 
         MercenaryLevelResetRequest request = new MercenaryLevelResetRequest
@@ -128,27 +117,19 @@ public class MercenaryService : IDisposable
 
         var response = await _gameServer.MercenaryLevelResetAsync(request);
 
-        if (response.result == NetworkResult.SUCCESS)
+        if (response.result == ResultCode.Success)
         {
             _catalog.ApplyPVO(response.mercenary);
 
             _user.ApplyPVO(response.user);
-
-            return MercenaryLevelResetResult.Success;
         }
 
-        return response.result switch
-        {
-            NetworkResult.E_MERCENARY_INVALID => MercenaryLevelResetResult.Invalid,
-            NetworkResult.E_MERCENARY_INVALID_ID => MercenaryLevelResetResult.InvalidId,
-            NetworkResult.E_MERCENARY_NOT_OWNED => MercenaryLevelResetResult.NotOwned,
-            _ => MercenaryLevelResetResult.Invalid
-        };
+        return response.result;
     }
 
     public bool CanGradeUp(int grade, int targetGrade, int shardCount)
     {
-        return _gradeSystem.CheckGradeUp(grade, targetGrade, shardCount) == MercenaryGradeUpResult.Success;
+        return _gradeSystem.CheckGradeUp(grade, targetGrade, shardCount) == ResultCode.Success;
     }
 
     public int GetGradeUpCost(int grade, int targetGrade)
@@ -161,17 +142,17 @@ public class MercenaryService : IDisposable
         return _gradeSystem.GetGradeUpProgress(grade, shardCount);
     }
 
-    public async Task<MercenaryGradeUpResult> GradeUp(int id)
+    public async Task<ResultCode> GradeUp(int id)
     {
         var mercenary = _catalog.GetById(id);
         if (mercenary == null)
         {
-            return MercenaryGradeUpResult.InvalidId;
+            return ResultCode.InvalidId;
         }
 
         if (mercenary.isOwned == false)
         {
-            return MercenaryGradeUpResult.NotOwned;
+            return ResultCode.NotOwned;
         }
 
         MercenaryGradeUpRequest request = new MercenaryGradeUpRequest
@@ -182,22 +163,11 @@ public class MercenaryService : IDisposable
 
         var response = await _gameServer.MercenaryGradeUpAsync(request);
 
-        if (response.result == NetworkResult.SUCCESS)
+        if (response.result == ResultCode.Success)
         {
             _catalog.ApplyPVO(response.mercenary);
-
-            return MercenaryGradeUpResult.Success;
         }
 
-        return response.result switch
-        {
-            NetworkResult.E_MERCENARY_INVALID => MercenaryGradeUpResult.Invalid,
-            NetworkResult.E_MERCENARY_INVALID_ID => MercenaryGradeUpResult.InvalidId,
-            NetworkResult.E_MERCENARY_NOT_OWNED => MercenaryGradeUpResult.NotOwned,
-            NetworkResult.E_MERCENARY_MAX_GRADE => MercenaryGradeUpResult.MaxGrade,
-            NetworkResult.E_MERCENARY_INVALID_GRADE => MercenaryGradeUpResult.InvalidGrade,
-            NetworkResult.E_MERCENARY_NOT_ENOUGH_SHARD => MercenaryGradeUpResult.NotEnoughShard,
-            _ => MercenaryGradeUpResult.Invalid
-        };
+        return response.result;
     }
 }

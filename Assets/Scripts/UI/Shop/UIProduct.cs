@@ -87,8 +87,6 @@ public class UIProduct : MonoBehaviour
             price = $"{_definition.currencyType} {_definition.price}";
         }
 
-        string desc = string.Empty;
-
         switch (_definition.limitType)
         {
             case ShopLimitType.None:
@@ -97,8 +95,10 @@ public class UIProduct : MonoBehaviour
 
             case ShopLimitType.Daily:
             case ShopLimitType.Lifetime:
-                _desc.text = $"{productName}\n{price}\n{_definition.limitType}" +
-                    $" {_purchaseService.GetProductPVOById(_definition.Id).purchaseCount}/{_definition.purchaseLimit}";
+                var pvo = _purchaseService.GetProductPVOById(_definition.Id);
+                long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+                int count = ShopLimitRule.GetPurchaseCount(_definition.limitType, pvo, now);
+                _desc.text = $"{productName}\n{price}\n{_definition.limitType} {count}/{_definition.purchaseLimit}";
                 break;
         }
     }

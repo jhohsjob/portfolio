@@ -11,7 +11,7 @@ public class UIGachaResultPopupPresenter : IDisposable
     private IPopupService _popupService;
 
     private int _gachaId;
-    private IReadOnlyList<RewardBase> _rewards;
+    private IReadOnlyList<GrantedReward> _rewards;
 
     public UIGachaResultPopupPresenter(UIGachaResultPopup view)
     {
@@ -57,7 +57,7 @@ public class UIGachaResultPopupPresenter : IDisposable
         _view.onGetItemCount = null;
     }
 
-    private RewardBase GetRewardByIndex(int index)
+    private GrantedReward GetRewardByIndex(int index)
     {
         if (_rewards == null || index < 0 || index >= _rewards.Count)
         {
@@ -70,7 +70,7 @@ public class UIGachaResultPopupPresenter : IDisposable
     private async void OnClickGacha(int count)
     {
         var resultData = await _gachaService.GachaAsync(_gachaId, count);
-        if (resultData.result == GachaResult.Success)
+        if (resultData.result == ResultCode.Success)
         {
             _rewards = resultData.rewards;
         }

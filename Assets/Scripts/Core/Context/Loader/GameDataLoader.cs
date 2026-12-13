@@ -10,7 +10,7 @@ public class GameDataLoader
     {
         public IAssetService assetService;
         public ISoundService soundService;
-        public IGameServer gameServer;
+        public IMockServerSetup serverSetup;
         public PurchaseService purchaseService;
         public User user;
         public MercenaryCatalog mercenaryCatalog;
@@ -37,23 +37,23 @@ public class GameDataLoader
         {
             LoadTableAsync("SoundDefinitionTable", asset => _deps.soundService.SetupDefinition(((SoundDefinitionTable)asset).table)),
 
-            LoadTableAsync("UserLevelTable", asset => _deps.gameServer.SetupLevels(((UserLevelTable)asset).userLevels)),
+            LoadTableAsync("UserLevelTable", asset => _deps.serverSetup.SetupLevels(((UserLevelTable)asset).userLevels)),
 
             LoadTableAsync("MercenaryLevelTable", asset =>
             {
-                _deps.gameServer.SetupMercenaryLevels(((MercenaryLevelTable)asset).mercenaryLevels);
+                _deps.serverSetup.SetupMercenaryLevels(((MercenaryLevelTable)asset).mercenaryLevels);
                 _deps.mercenaryService.SetupLevels(((MercenaryLevelTable)asset).mercenaryLevels);
             }),
 
             LoadTableAsync("MercenaryGradeTable", asset =>
             {
-                _deps.gameServer.SetupMercenaryGrades(((MercenaryGradeTable)asset).mercenaryGrades);
+                _deps.serverSetup.SetupMercenaryGrades(((MercenaryGradeTable)asset).mercenaryGrades);
                 _deps.mercenaryService.SetupGrades(((MercenaryGradeTable)asset).mercenaryGrades);
             }),
 
             LoadTableAsync("MercenaryDefinitionTable", asset =>
             {
-                _deps.gameServer.SetupMercenaries(((MercenaryDefinitionTable)asset).table);
+                _deps.serverSetup.SetupMercenaries(((MercenaryDefinitionTable)asset).table);
                 _deps.mercenaryCatalog.Setup(((MercenaryDefinitionTable)asset).table);
             }),
 
@@ -72,12 +72,12 @@ public class GameDataLoader
             LoadTableAsync("ShopItemDefinitionTable", asset =>
             {
                 _deps.purchaseService.SetupShopItems(((ShopItemDefinitionTable)asset).table);
-                _deps.gameServer.SetupShopItems(((ShopItemDefinitionTable)asset).table);
+                _deps.serverSetup.SetupShopItems(((ShopItemDefinitionTable)asset).table);
             }),
 
             LoadTableAsync("GachaDefinitionTable", asset =>
             {
-                _deps.gameServer.SetupGacha(((GachaDefinitionTable)asset).table);
+                _deps.serverSetup.SetupGacha(((GachaDefinitionTable)asset).table);
                 _deps.gachaCatalog.Setup(((GachaDefinitionTable)asset).table);
             }),
         };

@@ -52,7 +52,7 @@ public class UILobbyMiddleGachaPresenter : UILobbyMiddlePresenter<UILobbyMiddleG
         int id = _gachas[_view.listIndex].id;
         var resultData = await _deps.gachaService.GachaAsync(id, count);
 
-        if (resultData.result == GachaResult.Success)
+        if (resultData.result == ResultCode.Success)
         {
             UIGachaResultPopupData data = new UIGachaResultPopupData(id, resultData.rewards);
             _popupService.ShowPopup<UIGachaResultPopup>(

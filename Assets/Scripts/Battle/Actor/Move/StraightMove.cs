@@ -4,13 +4,11 @@ using UnityEngine;
 public class StraightMove : IMoveBehaviour
 {
     private ActorBase _actor;
-    private Vector3 _prevPos;
     private float _moveDistance;
 
     public void Init(ActorBase actor)
     {
         _actor = actor;
-        _prevPos = Vector3.zero;
         _moveDistance = 0;
     }
 
@@ -19,8 +17,7 @@ public class StraightMove : IMoveBehaviour
         Vector3 moveStep = _actor.dir * _actor.moveSpeed * Time.deltaTime;
         _actor.transform.Translate(moveStep);
 
-        _moveDistance += (_actor.transform.position - _prevPos).magnitude;
-        _prevPos = _actor.transform.position;
+        _moveDistance += moveStep.magnitude;
         if (_moveDistance > _actor.distance)
         {
             _actor.state.SetState(ActorState.Die);
@@ -29,7 +26,6 @@ public class StraightMove : IMoveBehaviour
 
     public void Clear()
     {
-        _prevPos = Vector3.zero;
         _moveDistance = 0;
     }
 }

@@ -1,62 +1,28 @@
-public enum MercenaryAcquireResult
+// 클라이언트 사전 검증, 서버 응답, UI 에러 문구가 함께 쓰는 단일 결과 코드.
+// 에러 문구는 ErrorCodeTable에서 enum 이름(ToString)을 키로 조회한다.
+public enum ResultCode
 {
-    Success,
+    Success = 0,
+
+    // 공통
     Invalid,
     InvalidId,
+
+    // 용병
+    NotOwned,
     AlreadyOwned,
-    NotEnoughGold
-}
-
-public enum MercenaryLevelUpResult
-{
-    Success,
-    Invalid,
-    InvalidId,
-    NotOwned,
     MaxLevel,
     InvalidLevel,
-    NotEnoughGold
-}
-
-public enum MercenaryLevelResetResult
-{
-    Success,
-    Invalid,
-    InvalidId,
-    NotOwned,
-    MaxLevel,
-    InvalidLevel,
-    NotEnoughGold
-}
-
-public enum MercenaryGradeUpResult
-{
-    Success,
-    Invalid,
-    InvalidId,
-    NotOwned,
     MaxGrade,
     InvalidGrade,
-    NotEnoughShard
-}
 
-public enum PurchaseResult
-{
-    Success,
-    Invalid,
-    InvalidId,
+    // 재화 / 재료
     NotEnoughGold,
     NotEnoughGem,
-    PurchaseLimitExceeded,
-}
-
-public enum GachaResult
-{
-    Success,
-    Invalid,
-    InvalidId,
-    InvalidDrawCount,
-    NotEnoughGold,
-    NotEnoughGem,
+    NotEnoughShard,
     NotEnoughTicket,
+
+    // 상점 / 가챠
+    PurchaseLimitExceeded,
+    InvalidDrawCount,
 }

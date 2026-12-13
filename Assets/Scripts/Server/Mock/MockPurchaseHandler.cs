@@ -1,3 +1,4 @@
+using System;
 using System.Threading.Tasks;
 
 
@@ -19,14 +20,14 @@ public class MockPurchaseHandler
         var product = _purchaseService.GetProductDefinitionById(request.productId);
         if (product == null)
         {
-            response.result = NetworkResult.E_PURCHASE_INVALID_ID;
+            response.result = ResultCode.InvalidId;
             return response;
         }
 
         var pvo = _purchaseService.GetProductPVOById(product.Id);
         if (pvo == null)
         {
-            response.result = NetworkResult.E_PURCHASE_INVALID;
+            response.result = ResultCode.Invalid;
             return response;
         }
 
@@ -37,7 +38,7 @@ public class MockPurchaseHandler
 
             case PurchaseType.Currency:
                 var checkCurrency = CheckCurrency(product);
-                if (checkCurrency != NetworkResult.SUCCESS)
+                if (checkCurrency != ResultCode.Success)
                 {
                     response.result = checkCurrency;
                     return response;
@@ -49,8 +50,9 @@ public class MockPurchaseHandler
                 break;
         }
 
-        var checkLimit = CheckLimit(product, pvo.purchaseCount);
-        if (checkLimit != NetworkResult.SUCCESS)
+        long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+        var checkLimit = CheckLimit(product, ShopLimitRule.GetPurchaseCount(product.limitType, pvo, now));
+        if (checkLimit != ResultCode.Success)
         {
             response.result = checkLimit;
             return response;
@@ -79,28 +81,28 @@ public class MockPurchaseHandler
 
         response.product = new ProductPVO(_purchaseService.GetProductPVOById(product.Id));
         response.user = _userService.GetUser();
-        response.result = NetworkResult.SUCCESS;
+        response.result = ResultCode.Success;
 
         return response;
     }
 
-    private NetworkResult CheckCurrency(ProductDefinition product)
+    private ResultCode CheckCurrency(ProductDefinition product)
     {
-        NetworkResult result = NetworkResult.SUCCESS;
+        ResultCode result = ResultCode.Success;
 
         switch (product.currencyType)
         {
             case CurrencyType.Gold:
                 if (_userService.gold < product.price)
                 {
-                    result = NetworkResult.E_PURCHASE_NOT_ENOUGH_GOLD;
+                    result = ResultCode.NotEnoughGold;
                 }
                 break;
 
             case CurrencyType.Gem:
                 if (_userService.gem < product.price)
                 {
-                    result = NetworkResult.E_PURCHASE_NOT_ENOUGH_GEM;
+                    result = ResultCode.NotEnoughGem;
                 }
                 break;
         }
@@ -108,9 +110,9 @@ public class MockPurchaseHandler
         return result;
     }
 
-    private NetworkResult CheckLimit(ProductDefinition product, int purchaseCount)
+    private ResultCode CheckLimit(ProductDefinition product, int purchaseCount)
     {
-        NetworkResult result = NetworkResult.SUCCESS;
+        ResultCode result = ResultCode.Success;
 
         switch (product.limitType)
         {
@@ -121,7 +123,7 @@ public class MockPurchaseHandler
             case ShopLimitType.Lifetime:
                 if (purchaseCount >= product.purchaseLimit)
                 {
-                    result = NetworkResult.E_PURCHASE_LIMIT_EXCEEDED;
+                    result = ResultCode.PurchaseLimitExceeded;
                 }
                 break;
         }
@@ -129,9 +131,9 @@ public class MockPurchaseHandler
         return result;
     }
 
-    private async Task<NetworkResult> GrantReward(RewardBase reward)
+    private async Task<ResultCode> GrantReward(RewardBase reward)
     {
-        NetworkResult result = NetworkResult.SUCCESS;
+        ResultCode result = ResultCode.Success;
 
         switch (reward.type)
         {
@@ -139,7 +141,7 @@ public class MockPurchaseHandler
                 {
                     if (reward is not CurrencyReward currency)
                     {
-                        result = NetworkResult.E_PURCHASE_INVALID;
+                        result = ResultCode.Invalid;
                         return result;
                     }
                     await _userService.ChangeGold(currency.amount);
@@ -150,7 +152,7 @@ public class MockPurchaseHandler
                 {
                     if (reward is not CurrencyReward currency)
                     {
-                        result = NetworkResult.E_PURCHASE_INVALID;
+                        result = ResultCode.Invalid;
                         return result;
                     }
 
@@ -164,7 +166,7 @@ public class MockPurchaseHandler
                 {
                     if (reward is not MercenaryReward mercenary)
                     {
-                        result = NetworkResult.E_PURCHASE_INVALID;
+                        result = ResultCode.Invalid;
                         return result;
                     }
                 }

@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class UIProductResultData
 {
-    public PurchaseResult result;
+    public ResultCode result;
     public string message;
 }
 
@@ -27,7 +27,7 @@ public class UIProductResultPopup : UIPopup
             return;
         }
 
-        string key = popupData.result == PurchaseResult.Success ? "success_result_title" : "failed_result_title";
+        string key = popupData.result == ResultCode.Success ? "success_result_title" : "failed_result_title";
         _txtResult.text = LocalizationHelper.GetShopString(key);
         _txtMessage.text = popupData.message;
 

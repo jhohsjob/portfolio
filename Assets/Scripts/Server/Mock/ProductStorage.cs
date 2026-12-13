@@ -45,36 +45,6 @@ public class ProductStorage : JsonListStorage<ProductPVO>
         return list;
     }
 
-    protected override void OnLoaded(List<ProductPVO> loaded)
-    {
-        foreach (var data in loaded)
-        {
-            if (_productDefinitions != null &&
-                _productDefinitions.TryGetValue(data.id, out var def) &&
-                def.limitType == ShopLimitType.Daily)
-            {
-                ResetIfNeeded(data);
-            }
-        }
-    }
-
-    private void ResetIfNeeded(ProductPVO data)
-    {
-        long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-
-        if (data.lastResetTime == 0)
-        {
-            data.lastResetTime = now;
-            return;
-        }
-
-        if (TimeUtil.IsSameDayUTC(data.lastResetTime, now) == false)
-        {
-            data.purchaseCount = 0;
-            data.lastResetTime = now;
-        }
-    }
-
 #if UNITY_EDITOR
     [MenuItem("CustomMenu/DataDelete_product")]
     public static void Delete() => StoragePaths.Delete(FileName);

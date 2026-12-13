@@ -119,9 +119,9 @@ public class MockMercenaryDomain
         return _mercenaryStorage.GetById(id);
     }
 
-    public NetworkResult CheckLevelUp(int level, int targetLevel, int userLevel, int gold)
+    public ResultCode CheckLevelUp(int level, int targetLevel, int userLevel, int gold)
     {
-        return _levelSystem.CheckLevelUpServer(level, targetLevel, userLevel, gold);
+        return _levelSystem.CheckLevelUp(level, targetLevel, userLevel, gold);
     }
 
     public int GetLevelUpCost(int level, int targetLevel)
@@ -129,9 +129,9 @@ public class MockMercenaryDomain
         return _levelSystem.GetLevelUpCost(level, targetLevel);
     }
 
-    public NetworkResult CheckGradeUp(int grade, int targetGrade, int shardCount)
+    public ResultCode CheckGradeUp(int grade, int targetGrade, int shardCount)
     {
-        return _gradeSystem.CheckGradeUpServer(grade, targetGrade, shardCount);
+        return _gradeSystem.CheckGradeUp(grade, targetGrade, shardCount);
     }
 
     public int GetGradeUpCost(int grade, int targetGrade)

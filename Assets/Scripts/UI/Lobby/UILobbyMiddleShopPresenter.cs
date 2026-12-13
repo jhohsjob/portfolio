@@ -80,27 +80,31 @@ public class UILobbyMiddleShopPresenter : UILobbyMiddlePresenter<UILobbyMiddleSh
         }
         _isPurchasing = true;
 
-        var result = await _deps.purchaseService.Purchase(product.Id);
-
-        string productName = LocalizationHelper.GetShopString(product.GetNameKey());
-        string message = string.Empty;
-        switch (result)
+        try
         {
-            case PurchaseResult.Success:
+            var result = await _deps.purchaseService.Purchase(product.Id);
+
+            string productName = LocalizationHelper.GetShopString(product.GetNameKey());
+            string message;
+            if (result == ResultCode.Success)
+            {
                 message = LocalizationHelper.GetShopString("success_result_message", new object[] { new { product_name = productName } });
-                break;
+            }
+            else
+            {
+                string reason = LocalizationHelper.GetErrorCodeString(result.ToString());
+                message = LocalizationHelper.GetShopString("failed_result_message", new object[] { new { product_name = productName, reason } });
+            }
 
-            default:
-                message = LocalizationHelper.GetShopString("failed_result_message", new object[] { new { product_name = productName, reason = result.ToString() } });
-                break;
+            ShowResultPopup(result, message);
         }
-
-        ShowResultPopup(result, message);
-
-        _isPurchasing = false;
+        finally
+        {
+            _isPurchasing = false;
+        }
     }
 
-    private void ShowResultPopup(PurchaseResult result, string message)
+    private void ShowResultPopup(ResultCode result, string message)
     {
         _deps.popupService.ShowPopup<UIProductResultPopup>(PopupName.UIProductResultPopup, new UIProductResultData
         {
