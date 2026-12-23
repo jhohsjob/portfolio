@@ -60,7 +60,7 @@ public enum ActorMoveType
     Homing,
     GroundZone,
     ChaseTarget,
-    Direction
+    Direction,
 }
 
 public enum PurchaseType

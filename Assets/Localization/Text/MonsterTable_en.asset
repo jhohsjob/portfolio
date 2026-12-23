@@ -38,6 +38,10 @@ MonoBehaviour:
     m_Localized: monster 05
     m_Metadata:
       m_Items: []
+  - m_Id: 81961783698194432
+    m_Localized: Boss 01
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -10,6 +10,7 @@ public class EnemySpawner : MonoBehaviour
     private IActorSpawner _actorSpawner;
 
     private MonsterCatalog _monsterCatalog;
+    private IBattleEnvironment _env;
 
     private List<int> _spawnRoleId = new List<int>();
     private List<int> _spawnRoleRate = new List<int>();
@@ -30,6 +31,12 @@ public class EnemySpawner : MonoBehaviour
         _monsterCatalog = monsterCatalog;
     }
 
+    /// <summary> BattleContext가 만들어진 뒤 BattleSession이 주입한다 </summary>
+    public void SetEnvironment(IBattleEnvironment env)
+    {
+        _env = env;
+    }
+
     public void SetSpawnList(MapLevel mapLevel)
     {
         _spawnRoleId.Clear();
@@ -48,15 +55,32 @@ public class EnemySpawner : MonoBehaviour
 
     public Enemy Spawn(Action<ActorBase> onDied)
     {
-        var roleId = GetSpawnRoleId();
+        return Spawn(GetSpawnRoleId(), onDied);
+    }
+
+    /// <summary> 지정한 몬스터 ID로 스폰한다 (보스 등) </summary>
+    public Enemy Spawn(int roleId, Action<ActorBase> onDied)
+    {
         var role = _monsterCatalog.GetMonsterById(roleId);
+        if (role == null)
+        {
+            Debug.LogWarning($"Monster not found: {roleId}");
+            return null;
+        }
+
         var position = _getRandomPos();
 
         var enemy = _actorSpawner.Spawn<Enemy, MonsterDefinition>(role, position);
-        if (enemy.moveBehaviour is ChaseTargetMove chaseTarget)
+        if (enemy == null)
         {
-            chaseTarget.Setup(_enemyTarget, 0.5f);
+            return null;
         }
+
+        if (enemy.moveBehaviour is ITargetMove targetMove)
+        {
+            targetMove.Setup(_enemyTarget, role.stopDistance);
+        }
+        enemy.SetupSkills(_env, _enemyTarget);
         enemy.onDied += onDied;
 
         _enemyList.Add(enemy);

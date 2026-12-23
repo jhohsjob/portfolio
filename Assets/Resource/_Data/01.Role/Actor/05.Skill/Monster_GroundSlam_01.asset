@@ -10,17 +10,24 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b970d6b62c0a00b49bbf2d4036e75cbe, type: 3}
-  m_Name: MultiShot_1_Skill
+  m_Name: Monster_GroundSlam_01
   m_EditorClassIdentifier: Assembly-CSharp::SkillDefinition
-  id: 502001
-  behaviourScript: {fileID: 11500000, guid: 9266dd82d5bb5c34286ce83963a1ca04, type: 3}
-  behaviourTypeName: MultiShotSkill, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
-    PublicKeyToken=null
+  id: 503004
+  behaviourScript: {fileID: 11500000, guid: 5262ea47a228f704c8a8092a80436f8d, type: 3}
+  behaviourTypeName: AreaSlamSkill, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
   projectileData:
-  - {fileID: 11400000, guid: efdb4700292203a488e3fc9dfe192774, type: 2}
+  - {fileID: 11400000, guid: 085560504b5e882478ad77acf3715493, type: 2}
   fireCount: 1
-  multiShotCount: 1
-  spreadAngle: 0
+  multiShotCount: 4
+  spreadAngle: 90
   shotDelay: 0
-  reloadTime: 0.5
+  reloadTime: 3
+  windupTime: 1
+  recoverTime: 0.5
+  windupScale: 1.2
+  range: 4
+  aimMode: 2
+  angleOffset: 45
+  areaRadius: 2.5
+  areaDamageMultiplier: 2
   icon: {fileID: 21300000, guid: d68a250aa98e89e4da58cc006804d43b, type: 3}

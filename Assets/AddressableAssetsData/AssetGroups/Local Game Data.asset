@@ -21,169 +21,201 @@ MonoBehaviour:
     m_SerializedLabels:
     - Preload
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 06e10da084bdffa4a9fdc530ac3a1ee3
     m_Address: GachaDefinitionTable
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 21f05c9183531874bb2f10a169d3a4d4
     m_Address: Element
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 2d133e1322fb5084d8f38b4957b5e5de
     m_Address: DropItem
     m_ReadOnly: 0
     m_SerializedLabels:
     - Preload
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 49d4ceff18f1bc644a5a2e85a4bc05de
     m_Address: Skill
     m_ReadOnly: 0
     m_SerializedLabels:
     - Preload
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 4db4b77f5a825d5428e7c1b91c0fd2dc
     m_Address: DropItemDefinitionTable
     m_ReadOnly: 0
     m_SerializedLabels:
     - Preload
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 4f385d0606431b84ba721ad478b0fc50
     m_Address: MapLevel
     m_ReadOnly: 0
     m_SerializedLabels:
     - Preload
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 5531f07e5e5a96945b5a8c47a3282cef
     m_Address: UserLevelTable
     m_ReadOnly: 0
     m_SerializedLabels:
     - Preload
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 78c1e11b03de1a247bd2d42a97ab1a12
     m_Address: ShopItemDefinitionTable
     m_ReadOnly: 0
     m_SerializedLabels:
     - Preload
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 81b40e39e94ee86469ee2fcb4a16e8be
     m_Address: Monster
     m_ReadOnly: 0
     m_SerializedLabels:
     - Preload
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 8d06add70b661a046a3e9bb7e9ce90b6
     m_Address: MapInfo03
     m_ReadOnly: 0
     m_SerializedLabels:
     - Preload
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 91c5c8e2129af5542b66339ba9b18f77
     m_Address: UserDefaultData
     m_ReadOnly: 0
     m_SerializedLabels:
     - Preload
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 981686dab9df2e8408bd0ba7859fb097
     m_Address: MercenaryDefinitionTable
     m_ReadOnly: 0
     m_SerializedLabels:
     - Preload
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 9ae79a8298c73b149a9358691aa42ec2
     m_Address: ElementDefinitionTable
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: a8108be619cb0ca4b82a68d3b12de4c9
     m_Address: MonsterDefinitionTable
     m_ReadOnly: 0
     m_SerializedLabels:
     - Preload
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: ac1304f93ae02f64d9dc271d36980518
     m_Address: StageDefinitionTable
     m_ReadOnly: 0
     m_SerializedLabels:
     - Preload
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: ba4ee06210746a34b949316fad41f6a4
     m_Address: Spawn
     m_ReadOnly: 0
     m_SerializedLabels:
     - Preload
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: c5a472dfade8e3c4bb421c49bab1c8de
     m_Address: Sound
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: c68ae498da39380419a72d8f581a66ad
     m_Address: Shop
     m_ReadOnly: 0
     m_SerializedLabels:
     - Preload
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: c84c8b7e57042ae4d8d2a2634f463db6
     m_Address: MapInfo01
     m_ReadOnly: 0
     m_SerializedLabels:
     - Preload
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: c956a198b6b18a7478131af0f430e03b
     m_Address: MercenaryGradeTable
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: cb18cf884c4c0ff4885e1b24a5252233
     m_Address: MapInfo02
     m_ReadOnly: 0
     m_SerializedLabels:
     - Preload
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: d059b9104512b994c8b8602d4e565d0a
     m_Address: Stage
     m_ReadOnly: 0
     m_SerializedLabels:
     - Preload
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: d7a83e3573cdaac47a100654c25909e7
     m_Address: Mercenary
     m_ReadOnly: 0
     m_SerializedLabels:
     - Preload
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: dc0abeb503d82164f914165be2e4ddb2
     m_Address: ElementSynergyDefinitionTable
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: e4f3800932a0afc43bf263733b823883
     m_Address: SoundDefinitionTable
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: f38dc39830cc6b940a1c7aa0c4ff40ba
     m_Address: ProductDefinitionTable
     m_ReadOnly: 0
     m_SerializedLabels:
     - Preload
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: f3c582b2eb3fc9648985c922a742fe12
     m_Address: Projectile
     m_ReadOnly: 0
     m_SerializedLabels:
     - Preload
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: fa2c650e41ec98a45bb3f51af464ff6b
     m_Address: MercenaryLevelTable
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: e1eb3bcf68f81b749a27bb85c521c50e, type: 2}
   m_SchemaSet:
     m_Schemas:
     - {fileID: 11400000, guid: 9fe96e7f553fb4a4f902d5740203ba56, type: 2}
     - {fileID: 11400000, guid: 8e9e70a114cb6e449a489ada3f9f07f1, type: 2}
+    m_SchemaDisplayOrder: []
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1

@@ -14,6 +14,8 @@ public class UIBattle : MonoBehaviour
     [SerializeField]
     private RectTransform _topRect;
     [SerializeField]
+    private UIBossHpBar _bossHpBar;
+    [SerializeField]
     private GameObject _panelStartDirection;
     [SerializeField]
     private GameObject _panelBattleMain;
@@ -39,6 +41,7 @@ public class UIBattle : MonoBehaviour
     private Button _btnLobby;
 
     public UIBattleTop topView => _uitop;
+    public UIBossHpBar bossHpBarView => _bossHpBar;
     public UIJoystick joystickView => _uiJoystick;
     public UIDash dashView => _uiDash;
     public UIElementSkill elementSkillView => _uiElementSkill;

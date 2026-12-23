@@ -15,6 +15,7 @@ public class Body : MonoBehaviour
     private ParticleSystem.EmissionModule _emission;
 
     public event Action<Body> OnTriggerEntered;
+    public event Action<Body> OnTriggerExited;
 
     private void Awake()
     {
@@ -90,5 +91,10 @@ public class Body : MonoBehaviour
     private void OnTriggerExit2D(Collider2D other)
     {
         // Debug.Log("OnTriggerExit : " + other);
+
+        if (other.TryGetComponent(out Body body))
+        {
+            OnTriggerExited?.Invoke(body);
+        }
     }
 }

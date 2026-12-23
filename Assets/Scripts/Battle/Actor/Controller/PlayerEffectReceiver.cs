@@ -11,7 +11,7 @@ public class PlayerEffectReceiver : IElementEffectTarget
         public ActorStat stat;
         public HpState hpState;
         public DashAbility dash;
-        public SkillSelector skill;
+        public SkillController skill;
         public DashTrailSpawner dashTrail;
     }
 

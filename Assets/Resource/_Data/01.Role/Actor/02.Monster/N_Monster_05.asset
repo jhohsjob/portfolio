@@ -36,6 +36,14 @@ MonoBehaviour:
       moveSpeed: 0.5
   behaviourScript: {fileID: 11500000, guid: fdc3a6aea62ea8d4ab6e5dd4e862f26d, type: 3}
   behaviourTypeName: Enemy, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-  body: {fileID: 8193831111808689357, guid: fe1baad4eb02ba34bb1c34e2c1a09b60, type: 3}
+  body: {fileID: 8193831111808689357, guid: 8026a169c25386148ad080a1bd70a94c, type: 3}
   resourceOffset: {x: 0, y: 0, z: 0}
-  moveType: 5
+  moveType: 0
+  dropCount: 1
+  grade: 0
+  stopDistance: 0
+  skills:
+  - skill: {fileID: 11400000, guid: 0e61ba3f7f0ea624eae21fc21e9f181b, type: 2}
+    weight: 1
+    minHpRatio: 0
+    maxHpRatio: 0

@@ -85,11 +85,13 @@ public class ActorSpawner : MonoBehaviour, IActorSpawner
         _container.Add(role.Id, container);
         _idGenSet.Add(role.Id, new IDGenerator(role.Id));
 
+        bool isBoss = role is Monster { grade: MonsterGrade.Boss };
+
         _pool.Add(role.Id, new ComponentPool<ActorBase>(new ComponentPool<ActorBase>.Options
         {
             name = $"Actor:{role.name}",
-            prewarm = 10,
-            expandCount = 10,
+            prewarm = isBoss ? 1 : 10,
+            expandCount = isBoss ? 1 : 10,
             create = () => _actorFactory.CreateActor(role, container.transform),
             onRelease = actor =>
             {

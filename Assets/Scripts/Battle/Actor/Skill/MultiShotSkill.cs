@@ -1,37 +1,36 @@
-using System.Collections;
 using UnityEngine;
 
 
+/// <summary>
+/// 한 번에 multiShotCount발을 spreadAngle 간격으로 발사한다.
+/// Forward/Target: 조준 방향을 중심으로 부채꼴
+/// Fixed: angleOffset 방향부터 spreadAngle씩 (십자: 90도 4발, 엑스: 오프셋 45도 + 90도 4발)
+/// </summary>
 public class MultiShotSkill : Skill
 {
-    protected override IEnumerator coShot()
+    protected override void Fire(int volleyIndex)
     {
-        float startAngle = -_spreadAngle * (_multiShotCount - 1) * 0.5f;
+        Vector3 baseDirection = GetAimDirection();
+        bool isFixed = _data.aimMode == SkillAimMode.Fixed;
+        float startAngle = isFixed ? 0f : -_spreadAngle * (_multiShotCount - 1) * 0.5f;
 
-        int projectileId = _projectileData[0].Id;
-
-        for (int i = 0; i < _fireCount; i++)
+        for (int j = 0; j < _multiShotCount; j++)
         {
-            for (int j = 0; j < _multiShotCount; j++)
+            var projectile = SpawnProjectile(0);
+            if (projectile == null)
             {
-                var role = _env.GetProjectile(projectileId);
-                var position = _actor.muzzlePos;
-                var projectile = _env.spawner.Spawn<ActorProjectile, ProjectileDefinition>(role, position);
-
-                float angle = startAngle + _spreadAngle * j;
-                Vector3 dir = Quaternion.Euler(0, 0, angle) * _actor.muzzleDir;
-
-                if (projectile.moveBehaviour is HomingMove homing)
-                {
-                    var target = _env.GetNearestEnemy(projectile.transform.position, projectile.dir, 10f, 120f);
-                    homing.Setup(target);
-                }
-                projectile.Shot(_actor, dir);
+                continue;
             }
 
-            yield return new WaitForSeconds(_shotDelay);
-        }
+            float angle = startAngle + _spreadAngle * j;
+            Vector3 dir = Quaternion.Euler(0f, 0f, angle) * baseDirection;
 
-        yield return null;
+            if (projectile.moveBehaviour is HomingMove homing)
+            {
+                var enemy = _env.GetNearestEnemy(projectile.transform.position, projectile.dir, 10f, 120f);
+                homing.Setup(enemy);
+            }
+            projectile.Shot(_actor, dir);
+        }
     }
 }

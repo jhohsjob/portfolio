@@ -15,4 +15,5 @@ public static class EventName
     public static readonly string SynergyActivated = "SynergyActivated";
 
     public static readonly string ElementSkillPreview = "ElementSkillPreview";
+    public static readonly string BossSpawned = "BossSpawned";
 }

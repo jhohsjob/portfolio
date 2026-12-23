@@ -22,9 +22,10 @@ public class ActorView : MonoBehaviour
     private bool _isVisible;
 
     public Vector2 extents => _body != null ? _body.mainRenderer.bounds.extents : Vector2.zero;
-    public Vector3 muzzlePos => _point != null ? _muzzle.position : Vector3.zero;
-    public Vector3 muzzleDir => _point != null ? _point.right : Vector3.zero;
+    public Vector3 muzzlePos => _muzzle != null ? _muzzle.position : transform.position;
+    public Vector3 muzzleDir => _point != null ? _point.right : Vector3.right;
     public Action<Body> onBodyTriggerEnter;
+    public Action<Body> onBodyTriggerExit;
     public event Action<bool> onVisibleChanged;
 
     private readonly Dictionary<Type, ActorSubView> _views = new();
@@ -71,12 +72,14 @@ public class ActorView : MonoBehaviour
     public void Bind()
     {
         _body.OnTriggerEntered += OnBodyTriggerEnter;
+        _body.OnTriggerExited += OnBodyTriggerExit;
         _renderCheck.onVisibleChanged += OnVisibleChanged;
     }
 
     public void Unbind()
     {
         _body.OnTriggerEntered -= OnBodyTriggerEnter;
+        _body.OnTriggerExited -= OnBodyTriggerExit;
         _renderCheck.onVisibleChanged -= OnVisibleChanged;
     }
 
@@ -193,6 +196,11 @@ public class ActorView : MonoBehaviour
     private void OnBodyTriggerEnter(Body other)
     {
         onBodyTriggerEnter?.Invoke(other);
+    }
+
+    private void OnBodyTriggerExit(Body other)
+    {
+        onBodyTriggerExit?.Invoke(other);
     }
 
     private void OnVisibleChanged(bool isVisible)

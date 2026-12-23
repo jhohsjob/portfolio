@@ -89,12 +89,14 @@ public abstract class Actor<TRole> : ActorBase where TRole : RoleBase
     {
         _view.Bind();
         _view.onBodyTriggerEnter += OnBodyTriggerEnter;
+        _view.onBodyTriggerExit += OnBodyTriggerExit;
         _view.onVisibleChanged += OnVisibleChanged;
     }
 
     protected virtual void Unbind()
     {
         _view.onBodyTriggerEnter -= OnBodyTriggerEnter;
+        _view.onBodyTriggerExit -= OnBodyTriggerExit;
         _view.onVisibleChanged -= OnVisibleChanged;
         _view.Unbind();
     }
@@ -145,6 +147,8 @@ public abstract class Actor<TRole> : ActorBase where TRole : RoleBase
     }
 
     protected virtual void OnBodyTriggerEnter(Body other) { }
+
+    protected virtual void OnBodyTriggerExit(Body other) { }
 
     private void OnVisibleChanged(bool isVisible)
     {

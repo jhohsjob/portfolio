@@ -15,6 +15,4 @@ MonoBehaviour:
   mapName: Easy
   map: {fileID: 8219949325511761634, guid: d04ff550ffb85a6418f7ce07a337c42d, type: 3}
   levelDefinitions:
-  - {fileID: 11400000, guid: 6dce7cd0f101d984687f97501451a450, type: 2}
-  - {fileID: 11400000, guid: d48ba0c47e5e31a419399534382f070d, type: 2}
-  - {fileID: 11400000, guid: 9a0b5d6622e9b714eb8831e17a3507f9, type: 2}
+  - {fileID: 11400000, guid: a93b06373c90d0946ab742093dd75c8f, type: 2}

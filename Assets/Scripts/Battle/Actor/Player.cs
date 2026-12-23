@@ -26,7 +26,7 @@ public class Player : Actor<Mercenary>
     private DashAbility _dash;
     public DashAbility dash => _dash;
     private DashTrailSpawner _dashTrail;
-    private SkillSelector _skill;
+    private SkillController _skill;
 
     private IInputSource _inputSource;
     public IInputSource inputSource => _inputSource;
@@ -42,7 +42,6 @@ public class Player : Actor<Mercenary>
         team = Team.Player;
 
         _dash = new DashAbility();
-        _skill = new SkillSelector();
         _inputSource = new PlayerInputSource();
 
         var dashView = gameObject.AddComponent<ActorDashView>();
@@ -65,6 +64,7 @@ public class Player : Actor<Mercenary>
         }
 
         _inputSource?.UpdateInput();
+        _skill?.Update(Time.deltaTime);
 
         base.Update();
     }
@@ -142,13 +142,12 @@ public class Player : Actor<Mercenary>
 
         foreach (var skillData in skillDataList)
         {
-            var skill = (new GameObject(skillData.name)).AddComponent(skillData.behaviourType) as Skill;
-            skill.transform.SetParent(transform, false);
+            var skill = SkillFactory.Create(skillData.behaviourType);
             skill.Init(this, skillData, _deps.env);
-
             skills.Add(skill);
         }
 
+        _skill = new SkillController(new LevelSkillPolicy(), CanAct);
         _skill.Init(skills);
     }
 

@@ -18,6 +18,12 @@ public class ActorWorld : MonoBehaviour
         public DropItemCatalog dropItemCatalog;
     }
 
+    private struct PendingBoss
+    {
+        public int roleId;
+        public float timer;
+    }
+
 
     private Deps _deps;
 
@@ -29,6 +35,8 @@ public class ActorWorld : MonoBehaviour
     public IActorSpawner actorSpawner => _actorSpawner;
 
     private MapLevel _mapLevel;
+
+    private readonly List<PendingBoss> _pendingBosses = new();
 
     public void Init(Deps deps)
     {
@@ -52,6 +60,17 @@ public class ActorWorld : MonoBehaviour
         _mapLevelManager.Init(deps.battleState, deps.stage);
 
         transform.position = new Vector3(-1000f, -1000f, -1000f);
+    }
+
+    /// <summary> BattleContext가 만들어진 뒤 BattleSession이 호출한다. 몬스터 스킬이 전투 환경을 쓴다. </summary>
+    public void SetEnvironment(IBattleEnvironment env)
+    {
+        _enemySpawner.SetEnvironment(env);
+    }
+
+    private void Update()
+    {
+        UpdatePendingBosses();
     }
 
     private void Bind()
@@ -106,6 +125,7 @@ public class ActorWorld : MonoBehaviour
         _enemySpawner.SetSpawnList(level);
         _dropItemSpawner.SetSpawnList(level);
         Preload(level);
+        ScheduleBosses(level);
     }
 
     private void Preload(MapLevel mapLevel)
@@ -121,7 +141,53 @@ public class ActorWorld : MonoBehaviour
                 _actorSpawner.InitPool(dropItem);
             }
         }
+
+        foreach (var boss in mapLevel.bossSpawns)
+        {
+            _actorSpawner.InitPool(_deps.monsterCatalog.GetMonsterById(boss.roleId));
+        }
     }
+
+    #region Boss
+
+    private void ScheduleBosses(MapLevel level)
+    {
+        foreach (var boss in level.bossSpawns)
+        {
+            _pendingBosses.Add(new PendingBoss { roleId = boss.roleId, timer = boss.delay });
+        }
+    }
+
+    // 전투가 진행 중일 때만 시간이 흐른다 (일시정지, 종료 중에는 멈춤)
+    private void UpdatePendingBosses()
+    {
+        if (_pendingBosses.Count == 0 || _deps == null || _deps.battleState.IsRunning() == false)
+        {
+            return;
+        }
+
+        for (int i = _pendingBosses.Count - 1; i >= 0; i--)
+        {
+            var pending = _pendingBosses[i];
+            pending.timer -= Time.deltaTime;
+
+            if (pending.timer <= 0f)
+            {
+                _pendingBosses.RemoveAt(i);
+                var boss = _enemySpawner.Spawn(pending.roleId, HandleEnemyReturn);
+                if (boss != null && boss.grade == MonsterGrade.Boss)
+                {
+                    EventHelper.Send(EventName.BossSpawned, this, boss);
+                }
+            }
+            else
+            {
+                _pendingBosses[i] = pending;
+            }
+        }
+    }
+
+    #endregion
 
     private void HandleEnemyReturn(ActorBase actorBase)
     {

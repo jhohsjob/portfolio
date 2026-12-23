@@ -1,7 +1,7 @@
 using UnityEngine;
 
 
-public class ChaseTargetMove : IMoveBehaviour
+public class ChaseTargetMove : IMoveBehaviour, ITargetMove
 {
     private ActorBase _actor;
     private Transform _target;

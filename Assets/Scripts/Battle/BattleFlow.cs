@@ -15,6 +15,8 @@ public class BattleFlow
 
     private const float GAME_START_DELAY = 3f;
 
+    private bool _ended;
+
     public BattleFlow(IBattleState battleState, StageRunner stageRunner, Stage stage)
     {
         _battleState = battleState;
@@ -60,6 +62,13 @@ public class BattleFlow
 
     private void End(BattleStatus status)
     {
+        if (_ended == true)
+        {
+            return;
+        }
+
+        _ended = true;
+
         _battleState.SetStatus(status);
 
         onBattleEnded?.Invoke(status);

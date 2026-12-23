@@ -28,6 +28,7 @@ public class UIBattlePresenter : IDisposable
     private UIDashPresenter _dashPresenter;
     private UIElementSkillPresenter _elementSkillPresenter;
     private HpBarController _hpBarController;
+    private UIBossHpBarPresenter _bossHpBarPresenter;
 
     public UIBattlePresenter(UIBattle view, Deps deps)
     {
@@ -45,10 +46,12 @@ public class UIBattlePresenter : IDisposable
 
         _dashPresenter = new UIDashPresenter(_view.dashView, deps.dash, deps.onDashAction);
 
+        _elementSkillPresenter = new UIElementSkillPresenter(view.elementSkillView, deps.elementSkillSet, deps.onElementSkill);
+
         _hpBarController = view.hpBarController;
         _hpBarController.InitDependencies(deps.mainCamera, deps.assetService);
 
-        _elementSkillPresenter = new UIElementSkillPresenter(view.elementSkillView, deps.elementSkillSet, deps.onElementSkill);
+        _bossHpBarPresenter = new UIBossHpBarPresenter(view.bossHpBarView);
 
         Bind();
 
@@ -60,6 +63,7 @@ public class UIBattlePresenter : IDisposable
         _topPresenter?.Dispose();
         _dashPresenter?.Dispose();
         _elementSkillPresenter?.Dispose();
+        _bossHpBarPresenter?.Dispose();
 
         Unbind();
     }

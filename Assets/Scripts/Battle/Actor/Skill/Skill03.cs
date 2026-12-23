@@ -1,30 +1,20 @@
-using System.Collections;
-using UnityEngine;
-
-
 public class Skill03 : Skill
 {
-    protected override IEnumerator coShot()
+    protected override void Fire(int volleyIndex)
     {
-        for (int i = 0; i < _fireCount; i++)
+        var projectile = SpawnProjectile(0);
+        if (projectile == null)
         {
-            var role = _env.GetProjectile(_projectileData[0].Id);
-            var position = _actor.muzzlePos;
-            var projectile = _env.spawner.Spawn<ActorProjectile, ProjectileDefinition>(role, position);
-            projectile.Shot(_actor);
-            projectile.onDied += HandleDied;
-
-            yield return new WaitForSeconds(_shotDelay);
+            return;
         }
 
-        yield return null;
+        projectile.Shot(_actor);
+        projectile.onDied += HandleDied;
     }
 
     private void HandleDied(ActorBase actor)
     {
-        var role = _env.GetProjectile(_projectileData[1].Id);
-        var position = actor.transform.position;
-        var projectile = _env.spawner.Spawn<ActorProjectile, ProjectileDefinition>(role, position);
-        projectile.Shot(_actor);
+        var projectile = SpawnProjectile(1, actor.transform.position);
+        projectile?.Shot(_actor);
     }
 }

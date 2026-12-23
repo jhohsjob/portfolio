@@ -16,7 +16,7 @@ MonoBehaviour:
   enemyEntries:
   - _dropItemRateSum: 100
     monster: {fileID: 11400000, guid: 9e847d3f5a66fe84695f0ca25414414a, type: 2}
-    spawnRate: 70
+    spawnRate: 20
     dropItemEntries:
     - dropItem: {fileID: 11400000, guid: 0cf6058f981eaec46a757ef0fd7514f4, type: 2}
       spawnRate: 100
@@ -44,3 +44,15 @@ MonoBehaviour:
       spawnRate: 50
     - dropItem: {fileID: 11400000, guid: 1d403ff1783beb245a95c352dd167c3e, type: 2}
       spawnRate: 50
+  - _dropItemRateSum: 100
+    monster: {fileID: 11400000, guid: 8bc94b40c2775e440b018d4c507bf5af, type: 2}
+    spawnRate: 25
+    dropItemEntries:
+    - dropItem: {fileID: 11400000, guid: 9e04b644daa93e94d99fe1874123110c, type: 2}
+      spawnRate: 100
+  - _dropItemRateSum: 100
+    monster: {fileID: 11400000, guid: 99e86aa07350dec44b400b36a1d83ada, type: 2}
+    spawnRate: 25
+    dropItemEntries:
+    - dropItem: {fileID: 11400000, guid: 9e04b644daa93e94d99fe1874123110c, type: 2}
+      spawnRate: 100

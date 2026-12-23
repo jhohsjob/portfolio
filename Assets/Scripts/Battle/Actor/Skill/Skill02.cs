@@ -1,65 +1,50 @@
-using System.Collections;
 using UnityEngine;
 
 
+/// <summary> 궤도 투사체. fireCount는 동시에 유지할 수 있는 개수(슬롯 수)이며 사용 1회에 한 발을 채운다 </summary>
 public class Skill02 : Skill
 {
     private ActorProjectile[] _slot;
     private float[] _slotAngles;
 
+    protected override int VolleyCount => 1;
+
     public override void Init(ActorBase actor, SkillData data, IBattleEnvironment env)
     {
         base.Init(actor, data, env);
 
-        _slot = new ActorProjectile[_fireCount];
+        int count = Mathf.Max(1, _fireCount);
 
-        _slotAngles = new float[_fireCount];
-        float angleStep = Mathf.PI * 2f / _fireCount;
-        for (int i = 0; i < _fireCount; i++)
+        _slot = new ActorProjectile[count];
+
+        _slotAngles = new float[count];
+        float angleStep = Mathf.PI * 2f / count;
+        for (int i = 0; i < count; i++)
         {
             _slotAngles[i] = angleStep * i;
         }
     }
 
-    public override void Update()
-    {
-        if (_isUsed == false)
-        {
-            return;
-        }
+    // 빈 슬롯이 있을 때만 사용할 수 있고, 쿨타임도 그때만 줄어든다
+    protected override bool CanUseExtra() => HasEmptySlot();
+    protected override bool IsCooldownTicking() => HasEmptySlot();
 
-        if (_env.state.IsRunning() == false)
-        {
-            return;
-        }
+    private bool HasEmptySlot() => _slot != null && System.Array.FindIndex(_slot, p => p == null) >= 0;
 
-        int emptySlot = System.Array.FindIndex(_slot, p => p == null);
-        if (emptySlot < 0)
-        {
-            return;
-        }
-
-        _shotTimer += Time.deltaTime;
-
-        if (_shotTimer >= _reloadTime)
-        {
-            _shotTimer = 0f;
-
-            Shot();
-        }
-    }
-
-    protected override IEnumerator coShot()
+    protected override void Fire(int volleyIndex)
     {
         int index = System.Array.FindIndex(_slot, p => p == null);
         if (index < 0)
         {
-            yield break;
+            return;
         }
 
-        var role = _env.GetProjectile(_projectileData[0].Id);
-        var position = _actor.muzzlePos;
-        var projectile = _env.spawner.Spawn<ActorProjectile, ProjectileDefinition>(role, position);
+        var projectile = SpawnProjectile(0);
+        if (projectile == null)
+        {
+            return;
+        }
+
         if (projectile.moveBehaviour is OrbitMove orbit)
         {
             orbit.Setup(_actor.transform, 1f, _slotAngles[index], 1f);
@@ -74,7 +59,5 @@ public class Skill02 : Skill
         };
 
         _slot[index] = projectile;
-
-        yield return new WaitForSeconds(_shotDelay);
     }
 }

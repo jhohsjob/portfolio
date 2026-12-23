@@ -65,6 +65,8 @@ public sealed class BattleSession : IDisposable
             projectileCatalog = deps.projectileCatalog,
         });
 
+        _world.SetEnvironment(context);
+
 #if DEBUG_MODE
         new GameObject("DebugBattleInput").AddComponent<DebugBattleInput>();
 #endif

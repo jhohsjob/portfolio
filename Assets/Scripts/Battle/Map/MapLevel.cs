@@ -1,6 +1,12 @@
 using System.Collections.Generic;
 
 
+public class BossSpawnInfo
+{
+    public int roleId;
+    public float delay;
+}
+
 public class MapLevel
 {
     public int level;
@@ -11,6 +17,7 @@ public class MapLevel
     public SpawnDefinition spawnDefinition;
 
     public List<SpawnRuntimeInfo> spawnInfos = new();
+    public List<BossSpawnInfo> bossSpawns = new();
 
     public int nextLevel;
 
@@ -25,6 +32,7 @@ public class MapLevel
         nextLevel = nextData == null ? -1 : nextData.level;
 
         BuildRuntimeSpawnInfos();
+        BuildBossSpawns(data);
     }
 
     private void BuildRuntimeSpawnInfos()
@@ -48,18 +56,23 @@ public class MapLevel
         }
     }
 
-    //private void PreloadActors()
-    //{
-    //    var actorManager = BattleManager.instance.actorManager;
+    private void BuildBossSpawns(MapLevelDefinition data)
+    {
+        bossSpawns.Clear();
 
-    //    foreach (var spawnInfo in spawnInfos)
-    //    {
-    //        actorManager.InitEnemy(spawnInfo.roleId);
+        if (data.bosses == null)
+        {
+            return;
+        }
 
-    //        foreach (var dropItemRoleId in spawnInfo.dropItemRoleIds)
-    //        {
-    //            actorManager.InitDropItem(dropItemRoleId);
-    //        }
-    //    }
-    //}
+        foreach (var entry in data.bosses)
+        {
+            if (entry == null || entry.boss == null)
+            {
+                continue;
+            }
+
+            bossSpawns.Add(new BossSpawnInfo { roleId = entry.boss.Id, delay = entry.delay });
+        }
+    }
 }

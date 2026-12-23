@@ -29,6 +29,11 @@ public class ActorProjectile : Actor<Projectile>
     protected override void OnBodyTriggerEnter(Body other)
     {
         var target = other.actor;
+        if (target is ActorProjectile) // 투사체끼리는 무시
+        {
+            return;
+        }
+
         if (target.team != team && target.team != Team.None)
         {
             DamageResult result = CalculateDamage(target);

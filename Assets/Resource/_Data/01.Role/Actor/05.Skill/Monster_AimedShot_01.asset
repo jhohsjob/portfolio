@@ -10,17 +10,24 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b970d6b62c0a00b49bbf2d4036e75cbe, type: 3}
-  m_Name: MultiShot_5_Skill
+  m_Name: Monster_AimedShot_01
   m_EditorClassIdentifier: Assembly-CSharp::SkillDefinition
-  id: 502003
+  id: 503001
   behaviourScript: {fileID: 11500000, guid: 9266dd82d5bb5c34286ce83963a1ca04, type: 3}
-  behaviourTypeName: MultiShotSkill, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
-    PublicKeyToken=null
+  behaviourTypeName: MultiShotSkill, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
   projectileData:
-  - {fileID: 11400000, guid: efdb4700292203a488e3fc9dfe192774, type: 2}
+  - {fileID: 11400000, guid: 085560504b5e882478ad77acf3715493, type: 2}
   fireCount: 1
-  multiShotCount: 5
-  spreadAngle: 20
+  multiShotCount: 1
+  spreadAngle: 0
   shotDelay: 0
-  reloadTime: 0.5
-  icon: {fileID: 21300000, guid: 0cccd011bb388054592250ae9488f61c, type: 3}
+  reloadTime: 3
+  windupTime: 0.5
+  recoverTime: 0
+  windupScale: 1.2
+  range: 2
+  aimMode: 1
+  angleOffset: 0
+  areaRadius: 2.5
+  areaDamageMultiplier: 1
+  icon: {fileID: 21300000, guid: d68a250aa98e89e4da58cc006804d43b, type: 3}
