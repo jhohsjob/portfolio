@@ -8,6 +8,8 @@ public class ActorProjectile : Actor<Projectile>
     private bool _beHitDie;
     private float _power;
 
+    public override string physicsLayer => PhysicsLayers.Projectile;
+
     public override void Init(Projectile role)
     {
         base.Init(role);
@@ -29,7 +31,7 @@ public class ActorProjectile : Actor<Projectile>
     protected override void OnBodyTriggerEnter(Body other)
     {
         var target = other.actor;
-        if (target is ActorProjectile) // 투사체끼리는 무시
+        if (target == null || target is ActorProjectile) // 투사체끼리는 무시
         {
             return;
         }

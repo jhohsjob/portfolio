@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 
 public class UILobbyMiddleGachaPresenter : UILobbyMiddlePresenter<UILobbyMiddleGacha>
@@ -7,6 +9,8 @@ public class UILobbyMiddleGachaPresenter : UILobbyMiddlePresenter<UILobbyMiddleG
     private GachaService _gachaService;
     private IPopupService _popupService;
     private IReadOnlyList<Gacha> _gachas;
+
+    private bool _isDrawing;
 
     public UILobbyMiddleGachaPresenter(UILobbyMiddleGacha view, UILobbyPresenter.Deps deps) : base(view, deps)
     {
@@ -44,30 +48,59 @@ public class UILobbyMiddleGachaPresenter : UILobbyMiddlePresenter<UILobbyMiddleG
 
     private void OnGachaSelected(int index)
     {
+        if (index < 0 || index >= _gachas.Count)
+        {
+            return;
+        }
+
         _view.UpdateMainLayer(_gachas[index].id, _gachas[index].mainUI);
     }
 
     private async void OnClickGacha(int count)
     {
-        int id = _gachas[_view.listIndex].id;
-        var resultData = await _deps.gachaService.GachaAsync(id, count);
-
-        if (resultData.result == ResultCode.Success)
+        if (_isDrawing == true)
         {
-            UIGachaResultPopupData data = new UIGachaResultPopupData(id, resultData.rewards);
-            _popupService.ShowPopup<UIGachaResultPopup>(
-                address: PopupName.UIGachaResultPopup,
-                data: data,
-                dependencies: new UIGachaResultPopupDependencies
-                {
-                    mercenaryCatalog = _deps.mercenaryCatalog,
-                    gachaService = _gachaService
-                });
+            return;
         }
-        else
+
+        int index = _view.listIndex;
+        if (index < 0 || index >= _gachas.Count)
         {
-            _popupService.ShowCommonPopup(LocalizationHelper.GetCommonString("notice"),
-                                          LocalizationHelper.GetErrorCodeString(resultData.result.ToString()));
+            return;
+        }
+
+        _isDrawing = true;
+
+        try
+        {
+            int id = _gachas[index].id;
+            var resultData = await _deps.gachaService.GachaAsync(id, count);
+
+            if (resultData.result == ResultCode.Success)
+            {
+                UIGachaResultPopupData data = new UIGachaResultPopupData(id, resultData.rewards);
+                _popupService.ShowPopup<UIGachaResultPopup>(
+                    address: PopupName.UIGachaResultPopup,
+                    data: data,
+                    dependencies: new UIGachaResultPopupDependencies
+                    {
+                        mercenaryCatalog = _deps.mercenaryCatalog,
+                        gachaService = _gachaService
+                    });
+            }
+            else
+            {
+                _popupService.ShowCommonPopup(LocalizationHelper.GetCommonString("notice"),
+                                              LocalizationHelper.GetErrorCodeString(resultData.result.ToString()));
+            }
+        }
+        catch (Exception e)
+        {
+            Debug.LogException(e);
+        }
+        finally
+        {
+            _isDrawing = false;
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
 
 
@@ -32,19 +32,19 @@ public class IDGenerator
 
     public int Next()
     {
-        count++;
-        var nextSeq = seqNow;
-        if (limitValue <= nextSeq)
-        {
-            Debug.Log(string.Format("IDGenerator.Next. 한계치에 도달. nextSeq : {0}, limit : {1}", nextSeq, limitValue));
-        }
+        // 대역 안에서만 순환: count는 1 ~ (limitValue - baseValue - 1)
+        int maxCount = limitValue - baseValue - 1;
+        count = count % maxCount + 1;
 
-        return nextSeq;
+        return seqNow;
     }
 }
 
 public class ActorSpawner : MonoBehaviour, IActorSpawner
 {
+    private const int OrderStart = 10;
+    private const int OrderLimit = 990;
+
     private Transform _actorContainer;
     private ActorFactory _actorFactory = new();
 
@@ -56,7 +56,7 @@ public class ActorSpawner : MonoBehaviour, IActorSpawner
     /// <summary> key : role id </summary>
     private Dictionary<int, IDGenerator> _idGenSet = new();
 
-    private int _orderInLayer;
+    private readonly Dictionary<RoleType, int> _orderOffsets = new();
 
     private void Awake()
     {
@@ -75,7 +75,7 @@ public class ActorSpawner : MonoBehaviour, IActorSpawner
     {
         _actorContainer = actorContainer;
 
-        _orderInLayer = 10;
+        _orderOffsets.Clear();
     }
 
     private void PoolGenerate(RoleBase role)
@@ -156,7 +156,10 @@ public class ActorSpawner : MonoBehaviour, IActorSpawner
 
     public int GetNextOrderInLayer(RoleType roleType = RoleType.None)
     {
-        return (int)roleType + _orderInLayer++;
+        int offset = _orderOffsets.TryGetValue(roleType, out var current) ? current : OrderStart;
+        _orderOffsets[roleType] = offset + 1 >= OrderLimit ? OrderStart : offset + 1;
+
+        return (int)roleType + offset;
     }
 
     private void HandleActorDied(ActorBase actor)

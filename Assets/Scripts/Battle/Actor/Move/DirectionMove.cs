@@ -13,7 +13,8 @@ public class DirectionMove : IMoveBehaviour
 
     private Vector2 _extents;
 
-    private float _moveSpeed => _actor?.stat.utility.moveSpeed ?? 0f;
+    // 속성 효과로 가산된 이동속도를 포함하도록 ActorBase.moveSpeed를 사용한다
+    private float _moveSpeed => _actor != null ? _actor.moveSpeed : 0f;
 
     public void Init(ActorBase actor)
     {

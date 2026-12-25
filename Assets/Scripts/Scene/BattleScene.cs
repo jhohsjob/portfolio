@@ -112,6 +112,7 @@ public class BattleScene : MonoBehaviour
 
         var mercenary = _context.mercenary;
         _player.Init(mercenary);
+        _player.dash.SetBounds(_map.GetBounds);
         if (_player.moveBehaviour is DirectionMove direction)
         {
             direction.Setup(_player.inputSource, _map.GetBounds);

@@ -17,6 +17,11 @@ public abstract class ActorBase : MonoBehaviour
     public Vector3 muzzlePos => _view != null ? _view.muzzlePos : Vector3.zero;
     public Vector3 muzzleDir => _view != null ? _view.muzzleDir : Vector3.zero;
 
+    /// <summary> 겹쳐 있는 동안(Stay) 트리거 판정이 필요한 액터만 true </summary>
+    public virtual bool receiveTriggerStay => false;
+    /// <summary> body에 적용할 물리 레이어 이름. null이면 변경하지 않음 </summary>
+    public virtual string physicsLayer => null;
+
     protected ActorStateModel _state;
     public ActorStateModel state => _state;
     protected HpState _hpState;

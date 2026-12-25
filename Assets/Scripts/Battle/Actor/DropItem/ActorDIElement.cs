@@ -13,6 +13,8 @@ public class ActorDIElement : Actor<DropItemElement>, ICollectableDropItem
     private ElementMarkerView _marker;
     private Tween _popTween;
 
+    public override string physicsLayer => PhysicsLayers.Item;
+
     protected override void Awake()
     {
         base.Awake();

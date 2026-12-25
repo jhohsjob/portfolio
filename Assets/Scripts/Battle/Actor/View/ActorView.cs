@@ -21,11 +21,13 @@ public class ActorView : MonoBehaviour
 
     private bool _isVisible;
 
+    private Coroutine _colliderResetRoutine;
+
     public Vector2 extents => _body != null ? _body.mainRenderer.bounds.extents : Vector2.zero;
     public Vector3 muzzlePos => _muzzle != null ? _muzzle.position : transform.position;
     public Vector3 muzzleDir => _point != null ? _point.right : Vector3.right;
     public Action<Body> onBodyTriggerEnter;
-    public Action<Body> onBodyTriggerExit;
+    public Action<Body> onBodyTriggerStay;
     public event Action<bool> onVisibleChanged;
 
     private readonly Dictionary<Type, ActorSubView> _views = new();
@@ -49,6 +51,7 @@ public class ActorView : MonoBehaviour
 
         _body = body.AddComponent<Body>();
         _body.Init(actor);
+        _body.receiveStay = actor.receiveTriggerStay;
 
         _renderCheck = body.AddComponent<RenderCheck>();
         _renderCheck.SetRenderer(_body.mainRenderer);
@@ -67,24 +70,28 @@ public class ActorView : MonoBehaviour
         SetCollider(false);
 
         useHp = actor.stat.defensive.maxHp > 0f;
+
+        SetPhysicsLayer(actor.physicsLayer);
     }
 
     public void Bind()
     {
         _body.OnTriggerEntered += OnBodyTriggerEnter;
-        _body.OnTriggerExited += OnBodyTriggerExit;
+        _body.OnTriggerStayed += OnBodyTriggerStay;
         _renderCheck.onVisibleChanged += OnVisibleChanged;
     }
 
     public void Unbind()
     {
         _body.OnTriggerEntered -= OnBodyTriggerEnter;
-        _body.OnTriggerExited -= OnBodyTriggerExit;
+        _body.OnTriggerStayed -= OnBodyTriggerStay;
         _renderCheck.onVisibleChanged -= OnVisibleChanged;
     }
 
     public void Enter(int order)
     {
+        CancelColliderReset();
+
         _body.Enter(order);
 
         SetCollider(true);
@@ -92,6 +99,8 @@ public class ActorView : MonoBehaviour
 
     public void Die()
     {
+        CancelColliderReset();
+
         _body.Die();
 
         SetCollider(false);
@@ -117,14 +126,46 @@ public class ActorView : MonoBehaviour
 
     public void ResetCollider(float time = 0.5f)
     {
-        StartCoroutine(CoResetCollider(time));
+        CancelColliderReset();
+
+        _colliderResetRoutine = StartCoroutine(CoResetCollider(time));
     }
 
-    IEnumerator CoResetCollider(float time)
+    private void CancelColliderReset()
+    {
+        if (_colliderResetRoutine != null)
+        {
+            StopCoroutine(_colliderResetRoutine);
+            _colliderResetRoutine = null;
+        }
+    }
+
+    private IEnumerator CoResetCollider(float time)
     {
         SetCollider(false);
         yield return WaitCache.Get(time);
+        _colliderResetRoutine = null;
         SetCollider(true);
+    }
+
+    private void SetPhysicsLayer(string layerName)
+    {
+        if (string.IsNullOrEmpty(layerName))
+        {
+            return;
+        }
+
+        int layer = LayerMask.NameToLayer(layerName);
+        if (layer < 0)
+        {
+            Debug.LogWarning($"[ActorView] 레이어 '{layerName}'가 없습니다.");
+            return;
+        }
+
+        foreach (var t in _body.GetComponentsInChildren<Transform>(true))
+        {
+            t.gameObject.layer = layer;
+        }
     }
 
     public void SetPosition(Vector3 position)
@@ -198,9 +239,9 @@ public class ActorView : MonoBehaviour
         onBodyTriggerEnter?.Invoke(other);
     }
 
-    private void OnBodyTriggerExit(Body other)
+    private void OnBodyTriggerStay(Body other)
     {
-        onBodyTriggerExit?.Invoke(other);
+        onBodyTriggerStay?.Invoke(other);
     }
 
     private void OnVisibleChanged(bool isVisible)

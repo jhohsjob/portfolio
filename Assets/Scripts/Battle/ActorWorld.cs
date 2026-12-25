@@ -31,6 +31,7 @@ public class ActorWorld : MonoBehaviour
     private EnemySpawner _enemySpawner;
     private DropItemSpawner _dropItemSpawner;
     private MapLevelManager _mapLevelManager;
+    private readonly EnemySeparation _separation = new();
 
     public IActorSpawner actorSpawner => _actorSpawner;
 
@@ -71,6 +72,17 @@ public class ActorWorld : MonoBehaviour
     private void Update()
     {
         UpdatePendingBosses();
+    }
+
+    // 이동(Update)이 모두 끝난 뒤 겹침을 보정한다
+    private void LateUpdate()
+    {
+        if (_deps == null)
+        {
+            return;
+        }
+
+        _separation.Tick(_enemySpawner.enemies, _deps.enemyTarget, Time.deltaTime);
     }
 
     private void Bind()

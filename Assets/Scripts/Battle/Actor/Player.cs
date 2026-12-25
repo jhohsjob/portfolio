@@ -14,6 +14,8 @@ public class Player : Actor<Mercenary>
     }
 
 
+    private const float InvincibleTime = 0.5f;
+
     private Deps _deps;
 
     private Mercenary _mercenary;
@@ -31,7 +33,11 @@ public class Player : Actor<Mercenary>
     private IInputSource _inputSource;
     public IInputSource inputSource => _inputSource;
 
+    private float _invincibleUntil;
+    public bool isInvincible => Time.time < _invincibleUntil;
+
     public override float moveSpeed => stat.utility.moveSpeed + (_effects?.additionalMoveSpeed ?? 0f);
+    public override string physicsLayer => PhysicsLayers.Player;
 
     public event Action<int> onGoldCollected;
 
@@ -50,6 +56,7 @@ public class Player : Actor<Mercenary>
 
     private void OnDestroy()
     {
+        _dash?.Cancel();
         _elements?.Unbind();
         _dashTrail?.Dispose();
     }
@@ -115,8 +122,29 @@ public class Player : Actor<Mercenary>
         _elements.Init();
     }
 
+    public override void Enter(int id, int sortingOrder, Action<ActorBase> onDied)
+    {
+        base.Enter(id, sortingOrder, onDied);
+
+        _invincibleUntil = 0f;
+    }
+
+    public override void BeHit(float damage)
+    {
+        if (_state.HasState(ActorState.Die) || isInvincible)
+        {
+            return;
+        }
+
+        _invincibleUntil = Time.time + InvincibleTime;
+
+        base.BeHit(damage);
+    }
+
     protected override void Die()
     {
+        _dash.Cancel();
+
         _view.DeadAnimation();
 
         base.Die();
@@ -168,6 +196,12 @@ public class Player : Actor<Mercenary>
         if (_inputSource is PlayerInputSource input)
         {
             input.OnMove(value);
+        }
+
+        // 대시 중에는 상태를 바꾸지 않는다. 대시 완료 콜백이 최신 입력으로 Idle/Move를 결정한다.
+        if (_state.HasState(ActorState.Dash))
+        {
+            return;
         }
 
         _state.SetState(_inputSource.MoveDirection == Vector2.zero ? ActorState.Idle : ActorState.Move);
@@ -226,6 +260,11 @@ public class Player : Actor<Mercenary>
         {
             var result = _dash.Dash(transform, _inputSource.LookDirection, () =>
             {
+                if (_state.HasState(ActorState.Die))
+                {
+                    return;
+                }
+
                 _view.SetCollider(true);
                 _state.SetState(_inputSource.MoveDirection == Vector2.zero ? ActorState.Idle : ActorState.Move);
             });

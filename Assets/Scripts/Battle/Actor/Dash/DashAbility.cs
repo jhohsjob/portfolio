@@ -16,6 +16,8 @@ public class DashAbility
     private float _cooldown;
     private float _cooldownTimer;
 
+    private Func<Bounds> _getBounds;
+
     private bool _isOnCooldown => _cooldownTimer > 0f;
     private bool _isDashAvailable => _currentCount > 0 && !_isOnCooldown;
 
@@ -35,6 +37,11 @@ public class DashAbility
         _currentCount = count;
         _cooldown = cooldown;
         _cooldownTimer = 0f;
+    }
+
+    public void SetBounds(Func<Bounds> getBounds)
+    {
+        _getBounds = getBounds;
     }
 
     public void Update(float deltaTime)
@@ -77,18 +84,49 @@ public class DashAbility
         }
 
         Vector3 startPos = transform.position;
-        Vector3 targetPos = transform.position + (Vector3)lookDirection * _distance;
+        Vector3 targetPos = ClampToBounds(transform.position + (Vector3)lookDirection * _distance);
 
         _dashTween?.Kill();
 
-        _dashTween = transform.DOMove(targetPos, _speed).SetEase(Ease.Linear).OnComplete(() =>
-        {
-            callback?.Invoke();
-        });
+        _dashTween = transform.DOMove(targetPos, _speed)
+            .SetEase(Ease.Linear)
+            .SetLink(transform.gameObject)
+            .OnComplete(() =>
+            {
+                callback?.Invoke();
+            });
 
         onDashStarted?.Invoke(startPos);
 
         return true;
+    }
+
+    /// <summary> 진행 중인 대시를 취소한다. Kill은 OnComplete를 호출하지 않는다 </summary>
+    public void Cancel()
+    {
+        _dashTween?.Kill();
+        _dashTween = null;
+    }
+
+    private Vector3 ClampToBounds(Vector3 pos)
+    {
+        if (_getBounds == null)
+        {
+            return pos;
+        }
+
+        Bounds bounds = _getBounds();
+        if (bounds.size == Vector3.zero)
+        {
+            return pos;
+        }
+
+        // DirectionMove.ClampPosition과 같은 기준
+        Vector2 extents = _actor.extents;
+        pos.x = Mathf.Clamp(pos.x, bounds.min.x + extents.x, bounds.max.x - extents.x);
+        pos.y = Mathf.Clamp(pos.y, bounds.min.y + extents.y, bounds.max.y - extents.y);
+
+        return pos;
     }
 
     public void AddDistance(float value)

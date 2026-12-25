@@ -1,11 +1,11 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 
 public class Enemy : Actor<Monster>
 {
-    private const float AttackInterval = 0.5f;
+    private const float HitInterval = 0.5f;
 
     private ElementMarkerView _marker;
 
@@ -13,6 +13,10 @@ public class Enemy : Actor<Monster>
     public Vector3 diePos => _diePos;
 
     private float _damage = 1f;
+    private float _nextHitTime;
+
+    public override bool receiveTriggerStay => true;
+    public override string physicsLayer => PhysicsLayers.Enemy;
 
     private Monster _monster;
     public MonsterGrade grade => _monster != null ? _monster.grade : MonsterGrade.Normal;
@@ -23,9 +27,6 @@ public class Enemy : Actor<Monster>
     /// <summary> 체력이 변할 때 (보스 체력바 등). 사망 시 정리된다 </summary>
     public event Action<ChangeHpData> onHpChanged;
     public event Action<Enemy> onDeath;
-
-    private Player _contactPlayer;
-    private float _attackCooldown;
 
     protected override void Awake()
     {
@@ -112,8 +113,6 @@ public class Enemy : Actor<Monster>
 
     protected override void Update()
     {
-        UpdateContactAttack();
-
 #if DEBUG_MODE
         if (DebugBattleInput.debugEnemyPause == true)
         {
@@ -136,12 +135,9 @@ public class Enemy : Actor<Monster>
 
     public override void Enter(int id, int sortingOrder, Action<ActorBase> onDied)
     {
-        // 풀 재사용 대비
-        _contactPlayer = null;
-        _attackCooldown = 0f;
-
         base.Enter(id, sortingOrder, onDied);
 
+        _nextHitTime = 0f;
         _state.SetState(ActorState.Move);
     }
 
@@ -166,7 +162,6 @@ public class Enemy : Actor<Monster>
 
         _diePos = transform.localPosition;
 
-        _contactPlayer = null;
         _skills?.Clear();
 
         _marker.Hide();
@@ -179,51 +174,31 @@ public class Enemy : Actor<Monster>
         _marker.Show(type, sizeMultiplier: 1.3f);
     }
 
-    protected override void OnBodyTriggerEnter(Body other)
+    protected override void OnBodyTriggerEnter(Body other) => TryHitPlayer(other);
+
+    protected override void OnBodyTriggerStay(Body other) => TryHitPlayer(other);
+
+    private void TryHitPlayer(Body other)
     {
-        if (other.actor is Player player)
-        {
-            _contactPlayer = player;
-            TryContactAttack();
-        }
-    }
-
-    protected override void OnBodyTriggerExit(Body other)
-    {
-        if (other.actor == _contactPlayer)
-        {
-            _contactPlayer = null;
-        }
-    }
-
-    private void UpdateContactAttack()
-    {
-        if (_attackCooldown > 0f)
-        {
-            _attackCooldown -= Time.deltaTime;
-        }
-
-        TryContactAttack();
-    }
-
-    private void TryContactAttack()
-    {
-        if (_contactPlayer == null || _attackCooldown > 0f)
-        {
-            return;
-        }
-
         // 사망한 액터는 상태가 Clear되어 None이 된다
-        if (_contactPlayer.state.current is ActorState.None or ActorState.Die)
+        if (other.actor is not Player player || player.state.current is ActorState.None or ActorState.Die)
         {
-            _contactPlayer = null;
             return;
         }
 
-        _attackCooldown = AttackInterval;
+        if (player.isInvincible)
+        {
+            return;
+        }
 
-        DamageResult result = CalculateDamage(_contactPlayer);
-        _contactPlayer.BeHit(result.damage);
+        if (Time.time < _nextHitTime)
+        {
+            return;
+        }
+        _nextHitTime = Time.time + HitInterval;
+
+        DamageResult result = CalculateDamage(player);
+        player.BeHit(result.damage);
     }
 
     private DamageResult CalculateDamage(ActorBase target)

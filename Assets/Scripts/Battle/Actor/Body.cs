@@ -14,8 +14,12 @@ public class Body : MonoBehaviour
     private ParticleSystem _particle;
     private ParticleSystem.EmissionModule _emission;
 
+    /// <summary> true인 경우에만 겹쳐 있는 동안(Stay) 이벤트를 전달한다 </summary>
+    [HideInInspector]
+    public bool receiveStay;
+
     public event Action<Body> OnTriggerEntered;
-    public event Action<Body> OnTriggerExited;
+    public event Action<Body> OnTriggerStayed;
 
     private void Awake()
     {
@@ -75,9 +79,12 @@ public class Body : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        // Debug.Log("OnTriggerEnter : " + other);
+        if (_actor == null)
+        {
+            return;
+        }
 
-        if (other.TryGetComponent(out Body body))
+        if (other.TryGetComponent(out Body body) && body.actor != null)
         {
             OnTriggerEntered?.Invoke(body);
         }
@@ -85,16 +92,14 @@ public class Body : MonoBehaviour
 
     private void OnTriggerStay2D(Collider2D other)
     {
-        // Debug.Log("OnTriggerStay : " + other);
-    }
-
-    private void OnTriggerExit2D(Collider2D other)
-    {
-        // Debug.Log("OnTriggerExit : " + other);
-
-        if (other.TryGetComponent(out Body body))
+        if (receiveStay == false || _actor == null)
         {
-            OnTriggerExited?.Invoke(body);
+            return;
+        }
+
+        if (other.TryGetComponent(out Body body) && body.actor != null)
+        {
+            OnTriggerStayed?.Invoke(body);
         }
     }
 }

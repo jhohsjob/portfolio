@@ -21,14 +21,15 @@ public class UIGachaScrollItem : InfiniteScrollItem
             return;
         }
 
+        // 내가 아직 소유한 UI만 숨긴다. 다른 아이템이 가져갔다면 건드리지 않는다.
+        if (_scrollUI != null && _scrollUI != scroll && _scrollUI.transform.parent == _root)
+        {
+            _scrollUI.SetActive(false);
+        }
+
         if (scroll.transform.parent != _root)
         {
             scroll.transform.SetParent(_root, false);
-        }
-
-        if (_scrollUI != null)
-        {
-            _scrollUI.SetActive(false);
         }
 
         _scrollUI = scroll;

@@ -119,7 +119,7 @@ public class UILobbyMiddleGacha : UILobbyMiddleBase
 
     private void OnScrollStopped(int index)
     {
-        onGachaSelected.Invoke(index);
+        onGachaSelected?.Invoke(index);
     }
 
     private void OnClickGacha01()

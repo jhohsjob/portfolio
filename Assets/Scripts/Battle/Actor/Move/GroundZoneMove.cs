@@ -3,6 +3,9 @@ using UnityEngine;
 
 public class GroundZoneMove : IMoveBehaviour
 {
+    // 기본 물리 스텝(0.02초)보다 길게 꺼야 Exit/Enter가 발생한다
+    private const float RetriggerOffTime = 0.05f;
+
     private ActorBase _actor;
     private float _timer;
     private float _damageTimer;
@@ -30,7 +33,7 @@ public class GroundZoneMove : IMoveBehaviour
         _damageTimer += Time.deltaTime;
         if (_damageTimer >= _damageDelay)
         {
-            _actor.ResetCollider();
+            _actor.ResetCollider(RetriggerOffTime);
             _damageTimer = 0f;
         }
     }

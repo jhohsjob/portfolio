@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -16,6 +16,7 @@ public class EnemySpawner : MonoBehaviour
     private List<int> _spawnRoleRate = new List<int>();
 
     private List<Enemy> _enemyList = new List<Enemy>();
+    public IReadOnlyList<Enemy> enemies => _enemyList;
 
     private int _totalSpawnRate;
 

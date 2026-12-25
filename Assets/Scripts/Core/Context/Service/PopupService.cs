@@ -9,7 +9,7 @@ using UnityEngine.UI;
 
 public interface IPopupService : IDisposable
 {
-    void ShowPopup<T>(string address = "", object data = null, UIPopupDependencies dependencies = null, Action<T> onLoadedCallback = null) where T : UIPopup;
+    void ShowPopup<T>(string address = "", object data = null, UIPopupDependencies dependencies = null, Action<T> onLoadedCallback = null, bool allowMultiple = false) where T : UIPopup;
     void ShowCommonPopup(string title, string message);
 
     void ClosePopup(UIPopup popup);
@@ -30,6 +30,7 @@ public class PopupService : IPopupService
 
     private List<UIPopup> _openPopup = new();
     private readonly HashSet<UIPopup> _closing = new();
+    private readonly HashSet<string> _loading = new();
     private readonly CancellationTokenSource _cts = new();
 
     private Transform _container;
@@ -44,15 +45,32 @@ public class PopupService : IPopupService
         _alphaLayer = _container.Find("AlphaBlack");
     }
 
-    public void ShowPopup<T>(string address = "", object data = null, UIPopupDependencies dependencies = null, Action<T> onLoadedCallback = null) where T : UIPopup
+    public void ShowPopup<T>(string address = "", object data = null, UIPopupDependencies dependencies = null, Action<T> onLoadedCallback = null, bool allowMultiple = false) where T : UIPopup
     {
         if (_disposed == true)
         {
             return;
         }
 
+        bool track = allowMultiple == false;
+        if (track == true)
+        {
+            // 로딩 중이거나 이미 열려 있으면 무시 (버튼 연타 방지)
+            if (_loading.Contains(address) == true || IsOpen(address) == true)
+            {
+                return;
+            }
+
+            _loading.Add(address);
+        }
+
         _deps.assetService.LoadPrefab(address, (prefab) =>
         {
+            if (track == true)
+            {
+                _loading.Remove(address);
+            }
+
             if (_disposed == true)
             {
                 return;
@@ -75,8 +93,27 @@ public class PopupService : IPopupService
             SetupPopup(popup, data, dependencies);
         }, () =>
         {
+            if (track == true)
+            {
+                _loading.Remove(address);
+            }
+
             Debug.LogError("Popup load failed: " + address);
         });
+    }
+
+    private bool IsOpen(string address)
+    {
+        foreach (var popup in _openPopup)
+        {
+            // 닫는 애니메이션 중인 팝업은 다시 열 수 있게 제외
+            if (popup != null && popup.name == address && _closing.Contains(popup) == false)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private void SetupPopup(UIPopup popup, object data, UIPopupDependencies dependencies)
@@ -298,7 +335,8 @@ public class PopupService : IPopupService
             title = title,
             message = message
         };
-        ShowPopup<UICommonPopup>(PopupName.UICommonPopup, data);
+        // 공통 알림창은 내용이 다른 알림이 연달아 뜰 수 있으므로 중복을 허용한다
+        ShowPopup<UICommonPopup>(PopupName.UICommonPopup, data, allowMultiple: true);
     }
 
     public void Dispose()
@@ -317,6 +355,7 @@ public class PopupService : IPopupService
             image.DOKill();
         }
 
+        _loading.Clear();
         CloseAllPopup();
     }
 }
