@@ -15,6 +15,6 @@ MonoBehaviour:
   _enemyRateSum: 100
   enemyEntries:
   - _dropItemRateSum: 0
-    monster: {fileID: 11400000, guid: c9ecc919138e12f43ab9b9dbfd35f27f, type: 2}
+    monster: {fileID: 11400000, guid: b1fdfd77777bacc4184a5d75e6ad1789, type: 2}
     spawnRate: 100
     dropItemEntries: []
