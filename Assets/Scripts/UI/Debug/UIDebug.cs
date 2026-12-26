@@ -1,36 +1,19 @@
 #if DEBUG_MODE
-using DG.Tweening;
 using System;
 using UnityEngine;
-using UnityEngine.UI;
 
 
 public class UIDebug : MonoBehaviour
 {
-    [SerializeField]
-    private Button _btnConsole;
-    [SerializeField]
-    private Transform _root;
-    [SerializeField]
-    private Transform _buttonContainer;
-
-    [SerializeField]
-    private Button _btnAddUserExp;
-    [SerializeField]
-    private Button _btnAddGold;
-
-    private UIDrag _consoleDrag;
+    private const int WindowId = 9001;
+    private const float WindowWidth = 200f;
+    private const float ButtonHeight = 44f;
 
     private UIDebugPresenter _presenter;
 
+    private Rect _windowRect;
+    private bool _positioned;
     private bool _consoleOpen;
-
-    private readonly float _animationDuration = 0.25f;
-
-    private const float _buttonSize = 100f;
-    private const float _buttonSpacing = 30f;
-    private const float _initialRadius = 150f;
-    private const float _radiusStep = 100f;
 
     public event Action onClickAddUserExp;
     public event Action onClickAddGold;
@@ -38,18 +21,6 @@ public class UIDebug : MonoBehaviour
     private void Awake()
     {
         _presenter = new UIDebugPresenter(this);
-
-        _consoleDrag = _btnConsole.gameObject.AddComponent<UIDrag>();
-        _consoleDrag.SetTarget(_root.transform as RectTransform);
-
-        _btnConsole.onClick.AddListener(OnClickConsole);
-        _btnAddUserExp.onClick.AddListener(HandleClickAddUserExp);
-        _btnAddGold.onClick.AddListener(HandleClickAddGold);
-    }
-
-    private void Start()
-    {
-        _root.transform.position = new Vector3(Screen.width - 100f, Screen.height - 100f, 0f);
     }
 
     public void Initialize(UIDebugPresenter.Deps deps)
@@ -57,125 +28,43 @@ public class UIDebug : MonoBehaviour
         _presenter.Initialize(deps);
     }
 
-    private void HandleClickAddUserExp()
+    private void OnGUI()
     {
-        onClickAddUserExp?.Invoke();
-    }
+        float scale = Mathf.Max(1f, Screen.height / 1080f);
+        GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
 
-    private void HandleClickAddGold()
-    {
-        onClickAddGold?.Invoke();
-    }
-
-    private void OnClickConsole()
-    {
-        if (_consoleDrag.ConsumeWasDragged())
+        if (_positioned == false)
         {
-            return;
+            // 처음에는 화면 오른쪽 위에 배치
+            _windowRect = new Rect(Screen.width / scale - WindowWidth - 10f, 100f, WindowWidth, 0f);
+            _positioned = true;
+        }
+
+        _windowRect = GUILayout.Window(WindowId, _windowRect, DrawWindow, "DEBUG", GUILayout.Width(WindowWidth));
+    }
+
+    private void DrawWindow(int id)
+    {
+        if (GUILayout.Button(_consoleOpen ? "Close" : "Open", GUILayout.Height(ButtonHeight)))
+        {
+            _consoleOpen = !_consoleOpen;
+            _windowRect.height = 0f;    // 내용에 맞춰 높이를 다시 계산
         }
 
         if (_consoleOpen)
         {
-            CloseConsole();
-        }
-        else
-        {
-            OpenConsole();
-        }
-    }
-
-    private void OpenConsole()
-    {
-        int count = _buttonContainer.childCount;
-
-        if (count == 0)
-        {
-            return;
-        }
-
-        int currentIndex = 0;
-        int groupIndex = 0;
-
-        while (currentIndex < count)
-        {
-            float radius = GetRadius(groupIndex);
-            int maxCount = GetMaxButtonCount(radius);
-
-            int groupCount = Mathf.Min(maxCount, count - currentIndex);
-
-            float angleStep = 360f / groupCount;
-
-            for (int i = 0; i < groupCount; i++)
+            if (GUILayout.Button("Add User Exp", GUILayout.Height(ButtonHeight)))
             {
-                float angle = angleStep * i;
-                Vector2 position = GetPosition(angle, radius);
-
-                Transform button = _buttonContainer.GetChild(currentIndex);
-
-                button.gameObject.SetActive(true);
-                button.localScale = Vector3.zero;
-                button.localPosition = Vector3.zero;
-
-                button.DOScale(Vector3.one, _animationDuration)
-                    .SetEase(Ease.OutBack);
-
-                button.DOLocalMove(position, _animationDuration)
-                    .SetEase(Ease.OutBack);
-
-                currentIndex++;
+                onClickAddUserExp?.Invoke();
             }
 
-            groupIndex++;
+            if (GUILayout.Button("Add Gold", GUILayout.Height(ButtonHeight)))
+            {
+                onClickAddGold?.Invoke();
+            }
         }
 
-        _consoleOpen = true;
-    }
-
-    private void CloseConsole()
-    {
-        _consoleOpen = false;
-
-        int count = _buttonContainer.childCount;
-
-        for (int i = 0; i < count; i++)
-        {
-            var button = _buttonContainer.GetChild(i);
-
-            button.DOKill();
-
-            button.DOScale(Vector3.zero, _animationDuration);
-
-            button.DOLocalMove(Vector3.zero, _animationDuration)
-                .SetEase(Ease.InBack)
-                .OnComplete(() =>
-                {
-                    button.gameObject.SetActive(false);
-                });
-        }
-    }
-
-    private Vector2 GetPosition(float angle, float radius)
-    {
-        float radian = angle * Mathf.Deg2Rad;
-
-        return new Vector2(Mathf.Cos(radian) * radius, Mathf.Sin(radian) * radius);
-    }
-
-    private int GetMaxButtonCount(float radius)
-    {
-        float distance = _buttonSize + _buttonSpacing;
-
-        if (distance > radius * 2f)
-        {
-            return 1;
-        }
-
-        return Mathf.FloorToInt(Mathf.PI / Mathf.Asin(distance / (2f * radius)));
-    }
-
-    private float GetRadius(int groupIndex)
-    {
-        return _initialRadius + _radiusStep * groupIndex;
+        GUI.DragWindow();   // 버튼 처리 뒤에 호출해야 버튼 클릭이 막히지 않는다
     }
 }
 #endif

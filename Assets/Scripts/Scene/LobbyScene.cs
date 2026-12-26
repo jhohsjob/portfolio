@@ -72,13 +72,10 @@ public class LobbyScene : MonoBehaviour
         _uiLobbyPresenter.Initialize();
 
 #if DEBUG_MODE
-        _deps.assetService.LoadPrefab("UIDebug", prefab =>
+        _uiDebug = new GameObject("UIDebug").AddComponent<UIDebug>();
+        _uiDebug.Initialize(new UIDebugPresenter.Deps
         {
-            _uiDebug = Instantiate(prefab).GetComponent<UIDebug>();
-            _uiDebug.Initialize(new UIDebugPresenter.Deps
-            {
-                user = _deps.user
-            });
+            user = _deps.user
         });
 #endif
     }
