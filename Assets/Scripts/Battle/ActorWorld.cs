@@ -12,6 +12,7 @@ public class ActorWorld : MonoBehaviour
         public Transform actorContainer;
         public Transform enemyTarget;
         public Func<Vector3> getSpawnPosition;
+        public Func<Bounds> getMapBounds;
 
         public Stage stage;
         public MonsterCatalog monsterCatalog;
@@ -82,7 +83,7 @@ public class ActorWorld : MonoBehaviour
             return;
         }
 
-        _separation.Tick(_enemySpawner.enemies, _deps.enemyTarget, Time.deltaTime);
+        _separation.Tick(_enemySpawner.enemies, _deps.enemyTarget, _deps.getMapBounds(), Time.deltaTime);
     }
 
     private void Bind()

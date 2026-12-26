@@ -28,7 +28,7 @@ MonoBehaviour:
     defensive:
       maxHp:
         value: 300000
-        growth: 100000
+        growth: 10000
       defense:
         value: 10
         growth: 1
@@ -41,7 +41,7 @@ MonoBehaviour:
   moveType: 5
   dropCount: 1
   grade: 2
-  stopDistance: 0
+  stopDistance: 0.45
   skills:
   - skill: {fileID: 11400000, guid: 77381803336e2ea45848a3ff75120a92, type: 2}
     weight: 1

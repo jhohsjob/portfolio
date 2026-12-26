@@ -3,7 +3,7 @@ using UnityEngine;
 
 
 /// <summary>
-/// 액터의 겹침을 위치 보정으로 해소한다. 적끼리 분리한 뒤 용병 주변의 적을 밀어낸다.
+/// 액터의 겹침을 위치 보정으로 해소한다. 적끼리 분리한 뒤 용병과의 겹침을 해소한다.
 /// 적 목록은 소유하지 않으며, 호출 시점은 ActorWorld가 정한다.
 /// </summary>
 public class EnemySeparation
@@ -28,7 +28,7 @@ public class EnemySeparation
     private int[] _cy = new int[128];
     private bool[] _active = new bool[128];
 
-    public void Tick(IReadOnlyList<Enemy> enemies, Transform target, float dt)
+    public void Tick(IReadOnlyList<Enemy> enemies, Transform target, Bounds mapBounds, float dt)
     {
         if (dt <= 0f)                       // 일시정지(timeScale 0)에서는 건너뜀
         {
@@ -36,7 +36,7 @@ public class EnemySeparation
         }
 
         ApplySeparation(enemies, target, dt);
-        PushOutFromPlayer(enemies, target); // 분리 결과에 덮이지 않도록 마지막에 적용
+        ResolvePlayerOverlap(enemies, target, mapBounds); // 분리 결과에 덮이지 않도록 마지막에 적용
     }
 
     private static long CellKey(int cx, int cy)
@@ -60,12 +60,12 @@ public class EnemySeparation
         _active = new bool[size];
     }
 
-    /// <summary> 용병과 겹친 몬스터를 밖으로 밀어낸다. 대시 중에는 통과하고, 보스는 밀리지 않는다 </summary>
-    private void PushOutFromPlayer(IReadOnlyList<Enemy> enemies, Transform target)
+    /// <summary> 일반 몬스터는 용병에게 밀리고, 보스는 용병을 밀어낸다. 대시 중에는 통과한다 </summary>
+    private void ResolvePlayerOverlap(IReadOnlyList<Enemy> enemies, Transform target, Bounds mapBounds)
     {
         if (target == null
             || target.TryGetComponent(out Player player) == false
-            || player.state.HasState(ActorState.Dash))
+            || player.state.current is ActorState.None or ActorState.Die or ActorState.Dash)
         {
             return;
         }
@@ -74,8 +74,15 @@ public class EnemySeparation
 
         foreach (var enemy in enemies)
         {
-            if (enemy == null || enemy.state.HasState(ActorState.Die) || enemy.grade == MonsterGrade.Boss)
+            if (enemy == null || enemy.state.HasState(ActorState.Die))
             {
+                continue;
+            }
+
+            if (enemy.grade == MonsterGrade.Boss)
+            {
+                PushPlayer(player, enemy, mapBounds);
+                center = target.position;   // 이후 일반 몬스터는 옮겨진 위치를 기준으로 처리
                 continue;
             }
 
@@ -90,6 +97,31 @@ public class EnemySeparation
             position.z = enemy.transform.position.z;
             enemy.transform.position = position;
         }
+    }
+
+    private void PushPlayer(Player player, Enemy boss, Bounds mapBounds)
+    {
+        Transform target = player.transform;
+        Vector3 bossPos = boss.transform.position;
+
+        // 예고 중 커진 크기(windupScale)를 반영
+        float keep = PlayerKeepDistance * boss.transform.localScale.x;
+
+        Vector2 delta = target.position - bossPos;
+        if (delta.sqrMagnitude >= keep * keep)
+        {
+            return;
+        }
+
+        Vector2 dir = delta.sqrMagnitude > 0.0001f ? delta.normalized : Vector2.right;
+        Vector3 position = (Vector2)bossPos + dir * keep;
+
+        Vector2 extents = player.extents;
+        position.x = Mathf.Clamp(position.x, mapBounds.min.x + extents.x, mapBounds.max.x - extents.x);
+        position.y = Mathf.Clamp(position.y, mapBounds.min.y + extents.y, mapBounds.max.y - extents.y);
+        position.z = target.position.z;
+
+        target.position = position;
     }
 
     private void ApplySeparation(IReadOnlyList<Enemy> enemies, Transform target, float dt)

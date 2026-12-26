@@ -77,6 +77,7 @@ public class BattleScene : MonoBehaviour
             actorContainer = _actorContainer,
             playerTransform = _player.transform,
             getSpawnPosition = GetEnemySpawnPosition,
+            getMapBounds = GetMapBounds,
             worldParent = transform,
         });
     }

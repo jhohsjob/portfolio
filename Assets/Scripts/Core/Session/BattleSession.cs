@@ -16,6 +16,7 @@ public sealed class BattleSession : IDisposable
         public Transform actorContainer;
         public Transform playerTransform;
         public Func<Vector3> getSpawnPosition;
+        public Func<Bounds> getMapBounds;
         public Transform worldParent;
     }
 
@@ -54,6 +55,7 @@ public sealed class BattleSession : IDisposable
             actorContainer = deps.actorContainer,
             enemyTarget = deps.playerTransform,
             getSpawnPosition = deps.getSpawnPosition,
+            getMapBounds = deps.getMapBounds,
         });
 
         context = new BattleContext(new BattleContext.Deps
