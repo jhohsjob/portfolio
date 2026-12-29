@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b970d6b62c0a00b49bbf2d4036e75cbe, type: 3}
   m_Name: Monster_XBarrage_01
   m_EditorClassIdentifier: Assembly-CSharp::SkillDefinition
-  id: 503003
+  id: 503004
   behaviourScript: {fileID: 11500000, guid: 9266dd82d5bb5c34286ce83963a1ca04, type: 3}
   behaviourTypeName: MultiShotSkill, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
   projectileData:
@@ -26,8 +26,11 @@ MonoBehaviour:
   recoverTime: 0
   windupScale: 1.2
   range: 0
+  minRange: 0
   aimMode: 2
   angleOffset: 45
   areaRadius: 2.5
   areaDamageMultiplier: 1
+  chargeSpeed: 6
+  chargeOvershoot: 1
   icon: {fileID: 21300000, guid: d68a250aa98e89e4da58cc006804d43b, type: 3}

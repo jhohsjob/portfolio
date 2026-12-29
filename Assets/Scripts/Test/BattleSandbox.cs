@@ -21,8 +21,7 @@ public class BattleSandbox : MonoBehaviour
 
     [Header("가짜 스테이지")]
     public Transform map;
-    [Tooltip("level 값이 서로 달라야 한다")]
-    public List<MapLevelDefinition> mapLevels = new();
+    public List<MapPhase> phases = new();
     [Tooltip("0이면 처치 수로는 끝나지 않는다")]
     [Min(0)]
     public int killCount = 0;
@@ -38,9 +37,9 @@ public class BattleSandbox : MonoBehaviour
     {
         Time.timeScale = 1f;
 
-        if (battleScene == null || mercenary == null || map == null || mapLevels.Count == 0)
+        if (battleScene == null || mercenary == null || map == null || phases.Count == 0)
         {
-            Debug.LogError("[BattleSandbox] battleScene, mercenary, map, mapLevels를 지정하세요.", this);
+            Debug.LogError("[BattleSandbox] battleScene, mercenary, map, phases를 지정하세요.", this);
             return;
         }
 
@@ -97,17 +96,14 @@ public class BattleSandbox : MonoBehaviour
 
     private StageDefinition CreateStage()
     {
-        var mapDefinition = ScriptableObject.CreateInstance<MapDefinition>();
-        mapDefinition.map = map;
-        mapDefinition.levelDefinitions = mapLevels;
-
         var condition = ScriptableObject.CreateInstance<KillEnemiesCondition>();
         condition.killCount = killCount > 0 ? killCount : int.MaxValue;
 
         var stage = ScriptableObject.CreateInstance<StageDefinition>();
         stage.Id = 1;
         stage.stageName = "Sandbox";
-        stage.mapDefinition = mapDefinition;
+        stage.map = map;
+        stage.phases = phases;
         stage.stageClearCondition = condition;
 
         return stage;
@@ -154,11 +150,11 @@ public class BattleSandbox : MonoBehaviour
             }
         }
 
-        foreach (var level in mapLevels)
+        foreach (var phase in phases)
         {
-            if (level.spawnDefinition != null)
+            if (phase.spawnDefinition != null)
             {
-                foreach (var enemy in level.spawnDefinition.enemyEntries)
+                foreach (var enemy in phase.spawnDefinition.enemyEntries)
                 {
                     AddMonster(enemy.monster);
                     foreach (var drop in enemy.dropItemEntries)
@@ -168,7 +164,7 @@ public class BattleSandbox : MonoBehaviour
                 }
             }
 
-            foreach (var boss in level.bosses)
+            foreach (var boss in phase.bosses)
             {
                 AddMonster(boss?.boss);
             }

@@ -20,5 +20,10 @@ public class MockUserHandler
     {
         return _userService.DebugAddGoldAsync();
     }
+
+    public Task<DebugAddGemResponse> DebugAddGemAsync()
+    {
+        return _userService.DebugAddGemAsync();
+    }
 #endif
 }

@@ -19,6 +19,7 @@ public class EnemySpawner : MonoBehaviour
     public IReadOnlyList<Enemy> enemies => _enemyList;
 
     private int _totalSpawnRate;
+    private SpawnDefinition _spawnDefinition;
 
     private int _dieCount = 0;
     public int dieCount => _dieCount;
@@ -38,19 +39,30 @@ public class EnemySpawner : MonoBehaviour
         _env = env;
     }
 
-    public void SetSpawnList(MapLevel mapLevel)
+    public void SetSpawnList(SpawnDefinition spawnDefinition)
     {
+        _spawnDefinition = spawnDefinition;
         _spawnRoleId.Clear();
         _spawnRoleRate.Clear();
 
         _totalSpawnRate = 0;
 
-        foreach (var spawnInfo in mapLevel.spawnInfos)
+        if (spawnDefinition == null)
         {
-            _spawnRoleId.Add(spawnInfo.roleId);
-            _spawnRoleRate.Add(spawnInfo.spawnRate);
+            return;
+        }
 
-            _totalSpawnRate += spawnInfo.spawnRate;
+        foreach (var entry in spawnDefinition.enemyEntries)
+        {
+            if (entry.monster == null)
+            {
+                continue;
+            }
+
+            _spawnRoleId.Add(entry.id);
+            _spawnRoleRate.Add(entry.spawnRate);
+
+            _totalSpawnRate += entry.spawnRate;
         }
     }
 
@@ -82,6 +94,7 @@ public class EnemySpawner : MonoBehaviour
             targetMove.Setup(_enemyTarget, role.stopDistance);
         }
         enemy.SetupSkills(_env, _enemyTarget);
+        enemy.SetSpawnDefinition(_spawnDefinition);
         enemy.onDied += onDied;
 
         _enemyList.Add(enemy);

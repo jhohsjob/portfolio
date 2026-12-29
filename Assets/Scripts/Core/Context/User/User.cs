@@ -84,5 +84,11 @@ public class User
 
         ApplyPVO(response.userPVO);
     }
+
+    public async Task DebugAddGem()
+    {
+        var response = await _gameServer.DebugAddGemAsync();
+        ApplyPVO(response.userPVO);
+    }
 #endif
 }

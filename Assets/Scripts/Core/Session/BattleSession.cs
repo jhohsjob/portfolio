@@ -71,6 +71,7 @@ public sealed class BattleSession : IDisposable
 
 #if DEBUG_MODE
         new GameObject("DebugBattleInput").AddComponent<DebugBattleInput>();
+        new GameObject("DebugBattleInfo").AddComponent<DebugBattleInfo>().Init(_world, deps.playerTransform.GetComponent<Player>());
 #endif
     }
 

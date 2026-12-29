@@ -17,6 +17,7 @@ public readonly struct DebugElementRequest
 
 public class DebugBattleInput : MonoBehaviour
 {
+    private const int WindowId = 9002;     // UIDebug 창(9001)과 달라야 한다
     private const float AutoElementInterval = 0.3f;
     private const float PanelWidth = 220f;
     private const float ButtonHeight = 44f;
@@ -31,7 +32,10 @@ public class DebugBattleInput : MonoBehaviour
     public static bool debugEnemyPause { get; private set; }
     public static bool debugElementAuto { get; private set; }
     public static bool debugInvincible { get; private set; }
+    public static float debugTimeScale { get; private set; } = 1f;
 
+    private Rect _windowRect;
+    private bool _positioned;
     private bool _visible;
     private float _autoTimer;
     private int _autoIndex;
@@ -40,14 +44,6 @@ public class DebugBattleInput : MonoBehaviour
     {
         UpdateKeyboardInput();
         UpdateElementAuto();    // 키보드가 없는 기기에서도 동작해야 한다
-    }
-
-    private void OnDestroy()
-    {
-        // static이라 전투 종료 후에도 남지 않도록 초기화
-        debugElementAuto = false;
-        debugEnemyPause = false;
-        debugInvincible = false;
     }
 
     private void UpdateKeyboardInput()
@@ -75,21 +71,34 @@ public class DebugBattleInput : MonoBehaviour
         float scale = Mathf.Max(1f, Screen.height / 1080f);
         GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
 
-        float top = Screen.height / scale * 0.25f;
+        if (_positioned == false)
+        {
+            // 처음에는 화면 왼쪽에 배치
+            _windowRect = new Rect(10f, Screen.height / scale * 0.25f, PanelWidth, 0f);
+            _positioned = true;
+        }
 
-        if (GUI.Button(new Rect(10, top, 90, ButtonHeight), "BATTLE"))
+        _windowRect = GUILayout.Window(WindowId, _windowRect, DrawWindow, "BATTLE", GUILayout.Width(PanelWidth));
+    }
+
+    private void DrawWindow(int id)
+    {
+        if (Button(_visible ? "Close" : "Open"))
         {
             _visible = !_visible;
+            _windowRect.height = 0f;    // 내용에 맞춰 높이를 다시 계산
         }
 
-        if (_visible == false)
+        if (_visible)
         {
-            return;
+            DrawButtons();
         }
 
-        GUILayout.BeginArea(new Rect(10, top + ButtonHeight + 5, PanelWidth, 500));
-        GUILayout.BeginVertical(GUI.skin.box);
+        GUI.DragWindow();   // 버튼 처리 뒤에 호출해야 버튼 클릭이 막히지 않는다
+    }
 
+    private void DrawButtons()
+    {
         if (Button($"Invincible : {OnOff(debugInvincible)}")) ToggleInvincible();
         if (Button($"Enemy Pause : {OnOff(debugEnemyPause)}")) ToggleEnemyPause();
         if (Button($"Element Auto : {OnOff(debugElementAuto)}")) ToggleElementAuto();
@@ -102,10 +111,13 @@ public class DebugBattleInput : MonoBehaviour
             GUILayout.EndHorizontal();
         }
 
+        if (Button("Kill All")) EventHelper.Send(EventName.DebugKillAll, this);
+        if (Button("Spawn Boss")) EventHelper.Send(EventName.DebugSpawnBoss, this);
+        if (Button("Boss HP 49%")) EventHelper.Send(EventName.DebugBossHalfHp, this);
+        if (Button("Next Map Level")) EventHelper.Send(EventName.DebugNextMapLevel, this);
+        if (Button($"Time Scale : x{debugTimeScale}")) CycleTimeScale();
+        if (Button($"Info : {OnOff(DebugBattleInfo.visible)}")) DebugBattleInfo.visible = !DebugBattleInfo.visible;
         if (Button("Stage Clear")) ClearStage();
-
-        GUILayout.EndVertical();
-        GUILayout.EndArea();
     }
 
     private static bool Button(string label, params GUILayoutOption[] options)
@@ -128,6 +140,18 @@ public class DebugBattleInput : MonoBehaviour
     {
         debugElementAuto = !debugElementAuto;
         _autoTimer = 0f;
+    }
+
+    // x1 -> x3 -> x0.5 -> x1
+    private void CycleTimeScale()
+    {
+        debugTimeScale = debugTimeScale == 1f ? 3f : debugTimeScale == 3f ? 0.5f : 1f;
+
+        // 일시정지 중에는 값만 바꾸고, 재개할 때 BattleState가 적용한다
+        if (Time.timeScale > 0f)
+        {
+            Time.timeScale = debugTimeScale;
+        }
     }
 
     private void ClearStage()
@@ -156,6 +180,16 @@ public class DebugBattleInput : MonoBehaviour
     private void SendElement(ElementType type, bool fillLevel)
     {
         EventHelper.Send(EventName.DebugAddElement, this, new DebugElementRequest(type, fillLevel));
+    }
+
+    private void OnDestroy()
+    {
+        // static이라 전투 종료 후에도 남지 않도록 초기화
+        debugElementAuto = false;
+        debugEnemyPause = false;
+        debugInvincible = false;
+        debugTimeScale = 1f;
+        Time.timeScale = 1f;
     }
 }
 #endif

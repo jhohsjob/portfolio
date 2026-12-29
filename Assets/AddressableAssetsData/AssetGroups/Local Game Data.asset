@@ -55,13 +55,6 @@ MonoBehaviour:
     - Preload
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
-  - m_GUID: 4f385d0606431b84ba721ad478b0fc50
-    m_Address: MapLevel
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - Preload
-    FlaggedDuringContentUpdateRestriction: 0
-    m_FolderGuid: 
   - m_GUID: 5531f07e5e5a96945b5a8c47a3282cef
     m_Address: UserLevelTable
     m_ReadOnly: 0
@@ -78,13 +71,6 @@ MonoBehaviour:
     m_FolderGuid: 
   - m_GUID: 81b40e39e94ee86469ee2fcb4a16e8be
     m_Address: Monster
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - Preload
-    FlaggedDuringContentUpdateRestriction: 0
-    m_FolderGuid: 
-  - m_GUID: 8d06add70b661a046a3e9bb7e9ce90b6
-    m_Address: MapInfo03
     m_ReadOnly: 0
     m_SerializedLabels:
     - Preload
@@ -144,24 +130,10 @@ MonoBehaviour:
     - Preload
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
-  - m_GUID: c84c8b7e57042ae4d8d2a2634f463db6
-    m_Address: MapInfo01
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - Preload
-    FlaggedDuringContentUpdateRestriction: 0
-    m_FolderGuid: 
   - m_GUID: c956a198b6b18a7478131af0f430e03b
     m_Address: MercenaryGradeTable
     m_ReadOnly: 0
     m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-    m_FolderGuid: 
-  - m_GUID: cb18cf884c4c0ff4885e1b24a5252233
-    m_Address: MapInfo02
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - Preload
     FlaggedDuringContentUpdateRestriction: 0
     m_FolderGuid: 
   - m_GUID: d059b9104512b994c8b8602d4e565d0a

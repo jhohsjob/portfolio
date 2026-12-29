@@ -18,7 +18,11 @@ public class BattleState : IBattleState
         switch (_status)
         {
             case BattleStatus.Running:
+#if DEBUG_MODE
+                Time.timeScale = DebugBattleInput.debugTimeScale;
+#else
                 Time.timeScale = 1f;
+#endif
                 break;
             case BattleStatus.Paused:
                 Time.timeScale = 0f;

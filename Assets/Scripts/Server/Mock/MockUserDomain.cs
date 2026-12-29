@@ -115,5 +115,11 @@ public class MockUserDomain
         
         return response;
     }
+
+    public async Task<DebugAddGemResponse> DebugAddGemAsync()
+    {
+        await ChangeGem(10000);
+        return new DebugAddGemResponse { userPVO = GetUser() };
+    }
 #endif
 }

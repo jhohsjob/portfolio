@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using UnityEngine;
 
 
 public class Stage
@@ -7,7 +9,8 @@ public class Stage
 
     public int id => _definition.Id;
     public string name => _definition.stageName;
-    public MapDefinition mapDefinition => _definition.mapDefinition;
+    public Transform map => _definition.map;
+    public IReadOnlyList<MapPhase> phases => _definition.phases;
     private StageClearConditionRuntime _clearCondition;
 
     public event Action<int> onStageCleared;

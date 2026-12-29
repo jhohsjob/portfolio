@@ -1,0 +1,2609 @@
+fileFormatVersion: 2
+guid: 7d9e67cee9477924ea02b0f19f5147c0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6498679338792473247
+    second: dog-atlas-v4_0
+  - first:
+      213: -8538227920458560596
+    second: dog-atlas-v4_1
+  - first:
+      213: 7203739139716898356
+    second: dog-atlas-v4_2
+  - first:
+      213: -6482499597528204800
+    second: dog-atlas-v4_3
+  - first:
+      213: 6239161690669550468
+    second: dog-atlas-v4_4
+  - first:
+      213: 3758861189130102103
+    second: dog-atlas-v4_5
+  - first:
+      213: -8469791906890707578
+    second: dog-atlas-v4_6
+  - first:
+      213: 3774516785195320443
+    second: dog-atlas-v4_7
+  - first:
+      213: 7198501705257556106
+    second: dog-atlas-v4_8
+  - first:
+      213: 4815941644563946039
+    second: dog-atlas-v4_9
+  - first:
+      213: -3509640177060471648
+    second: dog-atlas-v4_10
+  - first:
+      213: -3334674941886569637
+    second: dog-atlas-v4_11
+  - first:
+      213: 947165570749157458
+    second: dog-atlas-v4_12
+  - first:
+      213: 3329196033642070969
+    second: dog-atlas-v4_13
+  - first:
+      213: 2956955902823134667
+    second: dog-atlas-v4_14
+  - first:
+      213: -8668278061454504256
+    second: dog-atlas-v4_15
+  - first:
+      213: 5742470615930983055
+    second: dog-atlas-v4_16
+  - first:
+      213: 309147208349441295
+    second: dog-atlas-v4_17
+  - first:
+      213: -6551545881570497998
+    second: dog-atlas-v4_18
+  - first:
+      213: 2502460155085235775
+    second: dog-atlas-v4_19
+  - first:
+      213: 2454118434129725594
+    second: dog-atlas-v4_20
+  - first:
+      213: 2379738554676602142
+    second: dog-atlas-v4_21
+  - first:
+      213: -8152964313859070252
+    second: dog-atlas-v4_22
+  - first:
+      213: 3666103716763646478
+    second: dog-atlas-v4_23
+  - first:
+      213: 3429166220219306873
+    second: dog-atlas-v4_24
+  - first:
+      213: 6670579857243066633
+    second: dog-atlas-v4_25
+  - first:
+      213: -1705035647825440017
+    second: dog-atlas-v4_26
+  - first:
+      213: 1981944024707279835
+    second: dog-atlas-v4_27
+  - first:
+      213: -4543785236153114987
+    second: dog-atlas-v4_28
+  - first:
+      213: -5840651930355856394
+    second: dog-atlas-v4_29
+  - first:
+      213: 3696192676441422861
+    second: dog-atlas-v4_30
+  - first:
+      213: -4952486372611528327
+    second: dog-atlas-v4_31
+  - first:
+      213: 8366762086415927059
+    second: dog-atlas-v4_32
+  - first:
+      213: 2848772111741301749
+    second: dog-atlas-v4_33
+  - first:
+      213: 258983030744638088
+    second: dog-atlas-v4_34
+  - first:
+      213: 2009069485840335657
+    second: dog-atlas-v4_35
+  - first:
+      213: -8799469635773902198
+    second: dog-atlas-v4_36
+  - first:
+      213: -1031029553928044861
+    second: dog-atlas-v4_37
+  - first:
+      213: -2158929115485684778
+    second: dog-atlas-v4_38
+  - first:
+      213: 7353040818879926678
+    second: dog-atlas-v4_39
+  - first:
+      213: 6592041345742240674
+    second: dog-atlas-v4_40
+  - first:
+      213: 2755300132712191471
+    second: dog-atlas-v4_41
+  - first:
+      213: 1641934060648667148
+    second: dog-atlas-v4_42
+  - first:
+      213: 4139074514180925051
+    second: dog-atlas-v4_43
+  - first:
+      213: -3131728960831103856
+    second: dog-atlas-v4_44
+  - first:
+      213: 4529067861969933643
+    second: dog-atlas-v4_45
+  - first:
+      213: -427518378643350839
+    second: dog-atlas-v4_46
+  - first:
+      213: -4494365349967493858
+    second: dog-atlas-v4_47
+  - first:
+      213: -8172786252444055433
+    second: dog-atlas-v4_48
+  - first:
+      213: 6967552790718131795
+    second: dog-atlas-v4_49
+  - first:
+      213: -5130118121790415928
+    second: dog-atlas-v4_50
+  - first:
+      213: 6421511499304800665
+    second: dog-atlas-v4_51
+  - first:
+      213: 5292272224619704177
+    second: dog-atlas-v4_52
+  - first:
+      213: 2276232204457041590
+    second: dog-atlas-v4_53
+  - first:
+      213: -8107690460414960189
+    second: dog-atlas-v4_54
+  - first:
+      213: -5122248671422028166
+    second: dog-atlas-v4_55
+  - first:
+      213: -3936243841020454776
+    second: dog-atlas-v4_56
+  - first:
+      213: 7381239396582240021
+    second: dog-atlas-v4_57
+  - first:
+      213: -48895723064649066
+    second: dog-atlas-v4_58
+  - first:
+      213: 5655962891196018519
+    second: dog-atlas-v4_59
+  - first:
+      213: -3632463247677785965
+    second: dog-atlas-v4_60
+  - first:
+      213: -6813943106110664234
+    second: dog-atlas-v4_61
+  - first:
+      213: -5698778241660182511
+    second: dog-atlas-v4_62
+  - first:
+      213: -4833641035477802524
+    second: dog-atlas-v4_63
+  - first:
+      213: 8156411946188669931
+    second: dog-atlas-v4_64
+  - first:
+      213: 4660873582428731890
+    second: dog-atlas-v4_65
+  - first:
+      213: -7249985517497473752
+    second: dog-atlas-v4_66
+  - first:
+      213: 3860164586635809571
+    second: dog-atlas-v4_67
+  - first:
+      213: -1428848836867224661
+    second: dog-atlas-v4_68
+  - first:
+      213: -7652826864901736464
+    second: dog-atlas-v4_69
+  - first:
+      213: 5971419065003535290
+    second: dog-atlas-v4_70
+  - first:
+      213: 614946469965019399
+    second: dog-atlas-v4_71
+  - first:
+      213: -189973233574411844
+    second: dog-atlas-v4_72
+  - first:
+      213: 2929966262437854936
+    second: dog-atlas-v4_73
+  - first:
+      213: -8647180454307920128
+    second: dog-atlas-v4_74
+  - first:
+      213: 3894951594999669347
+    second: dog-atlas-v4_75
+  - first:
+      213: -5182195892068315717
+    second: dog-atlas-v4_76
+  - first:
+      213: 3246873687049834869
+    second: dog-atlas-v4_77
+  - first:
+      213: 6462248291694863573
+    second: dog-atlas-v4_78
+  - first:
+      213: -7033811689321076677
+    second: dog-atlas-v4_79
+  - first:
+      213: -3902452261248617743
+    second: dog-atlas-v4_80
+  - first:
+      213: 25190607762214485
+    second: dog-atlas-v4_81
+  - first:
+      213: -7101745379837104847
+    second: dog-atlas-v4_82
+  - first:
+      213: -4579814132384901815
+    second: dog-atlas-v4_83
+  - first:
+      213: 3540406327096386181
+    second: dog-atlas-v4_84
+  - first:
+      213: -3046233572933978843
+    second: dog-atlas-v4_85
+  - first:
+      213: 6684211314899269847
+    second: dog-atlas-v4_86
+  - first:
+      213: 320999045184523372
+    second: dog-atlas-v4_87
+  - first:
+      213: -4079452461052404833
+    second: dog-atlas-v4_88
+  - first:
+      213: 8288229659544605516
+    second: dog-atlas-v4_89
+  - first:
+      213: -1502906294771002479
+    second: dog-atlas-v4_90
+  - first:
+      213: -2711266391317167967
+    second: dog-atlas-v4_91
+  - first:
+      213: 1416323792240389096
+    second: dog-atlas-v4_92
+  - first:
+      213: -1344646913211467100
+    second: dog-atlas-v4_93
+  - first:
+      213: 3507268849800040239
+    second: dog-atlas-v4_94
+  - first:
+      213: 680012160404596529
+    second: dog-atlas-v4_95
+  - first:
+      213: -1772534208949073761
+    second: dog-atlas-v4_96
+  - first:
+      213: -7522283806133683020
+    second: dog-atlas-v4_97
+  - first:
+      213: 5988491697633923398
+    second: dog-atlas-v4_98
+  - first:
+      213: 898849540873994869
+    second: dog-atlas-v4_99
+  - first:
+      213: 5488826216011675889
+    second: dog-atlas-v4_100
+  - first:
+      213: 8647658308656213198
+    second: dog-atlas-v4_101
+  - first:
+      213: -5548577685578176302
+    second: dog-atlas-v4_102
+  - first:
+      213: 2067339145108898959
+    second: dog-atlas-v4_103
+  - first:
+      213: 2143723880493447211
+    second: dog-atlas-v4_104
+  - first:
+      213: -1755485534465749613
+    second: dog-atlas-v4_105
+  - first:
+      213: -2010931569674434191
+    second: dog-atlas-v4_106
+  - first:
+      213: 5302959820795360049
+    second: dog-atlas-v4_107
+  - first:
+      213: -8623783551875767395
+    second: dog-atlas-v4_108
+  - first:
+      213: -1653233428855044963
+    second: dog-atlas-v4_109
+  - first:
+      213: 7415310526871802118
+    second: dog-atlas-v4_110
+  - first:
+      213: 448653910307467136
+    second: dog-atlas-v4_111
+  - first:
+      213: 7279860769425928549
+    second: dog-atlas-v4_112
+  - first:
+      213: 4663595169507237993
+    second: dog-atlas-v4_113
+  - first:
+      213: 2508537328881119920
+    second: dog-atlas-v4_114
+  - first:
+      213: 2120670864253309892
+    second: dog-atlas-v4_115
+  - first:
+      213: 7566136988894031657
+    second: dog-atlas-v4_116
+  - first:
+      213: 1890390020961922768
+    second: dog-atlas-v4_117
+  - first:
+      213: 310433088241530495
+    second: dog-atlas-v4_118
+  - first:
+      213: 1723336828698017705
+    second: dog-atlas-v4_119
+  - first:
+      213: 7314954150735994251
+    second: dog-atlas-v4_120
+  - first:
+      213: -8576507600281186767
+    second: dog-atlas-v4_121
+  - first:
+      213: -1924471903334207310
+    second: dog-atlas-v4_122
+  - first:
+      213: -4810771670006249797
+    second: dog-atlas-v4_123
+  - first:
+      213: -8401577080173755582
+    second: dog-atlas-v4_124
+  - first:
+      213: 3298921388700673850
+    second: dog-atlas-v4_125
+  - first:
+      213: 6411582276807086042
+    second: dog-atlas-v4_126
+  - first:
+      213: 4089141197290775394
+    second: dog-atlas-v4_127
+  - first:
+      213: 6161527968639841855
+    second: dog-atlas-v4_128
+  - first:
+      213: -8283377226370598940
+    second: dog-atlas-v4_129
+  - first:
+      213: 2944469846162278517
+    second: dog-atlas-v4_130
+  - first:
+      213: -4619357802067103194
+    second: dog-atlas-v4_131
+  - first:
+      213: -8162894104392088888
+    second: dog-atlas-v4_132
+  - first:
+      213: -8065887911774629068
+    second: dog-atlas-v4_133
+  - first:
+      213: 6108922191352213254
+    second: dog-atlas-v4_134
+  - first:
+      213: -3448944553341836050
+    second: dog-atlas-v4_135
+  - first:
+      213: -247532935588339434
+    second: dog-atlas-v4_136
+  - first:
+      213: 4954905830792930990
+    second: dog-atlas-v4_137
+  - first:
+      213: 6688477199633247349
+    second: dog-atlas-v4_138
+  - first:
+      213: -4289871815700279601
+    second: dog-atlas-v4_139
+  - first:
+      213: -4568887097004556443
+    second: dog-atlas-v4_140
+  - first:
+      213: -2818058483110269911
+    second: dog-atlas-v4_141
+  - first:
+      213: 569572155600087339
+    second: dog-atlas-v4_142
+  - first:
+      213: 3392636310861791997
+    second: dog-atlas-v4_143
+  - first:
+      213: 2630869872795647761
+    second: dog-atlas-v4_144
+  - first:
+      213: -930764815986144228
+    second: dog-atlas-v4_145
+  - first:
+      213: -5555382453135976365
+    second: dog-atlas-v4_146
+  - first:
+      213: -3375828683365502685
+    second: dog-atlas-v4_147
+  - first:
+      213: 1083267443981328658
+    second: dog-atlas-v4_148
+  - first:
+      213: 3241165829299714873
+    second: dog-atlas-v4_149
+  - first:
+      213: 3497322905970799515
+    second: dog-atlas-v4_150
+  - first:
+      213: -1994797048484019160
+    second: dog-atlas-v4_151
+  - first:
+      213: -3478466021413103362
+    second: dog-atlas-v4_152
+  - first:
+      213: 2065593196205154533
+    second: dog-atlas-v4_153
+  - first:
+      213: 8394928400945309321
+    second: dog-atlas-v4_154
+  - first:
+      213: -7801810080616374183
+    second: dog-atlas-v4_155
+  - first:
+      213: 6219842374677158858
+    second: dog-atlas-v4_156
+  - first:
+      213: 7162330439046089837
+    second: dog-atlas-v4_157
+  - first:
+      213: 2877024828062092929
+    second: dog-atlas-v4_158
+  - first:
+      213: -2573578067964584513
+    second: dog-atlas-v4_159
+  - first:
+      213: -5897622342524504198
+    second: dog-atlas-v4_160
+  - first:
+      213: 8585864004729481377
+    second: dog-atlas-v4_161
+  - first:
+      213: -6212813973259448853
+    second: dog-atlas-v4_162
+  - first:
+      213: -2739381708066954734
+    second: dog-atlas-v4_163
+  - first:
+      213: -6242540984865385374
+    second: dog-atlas-v4_164
+  - first:
+      213: 4123263976706030075
+    second: dog-atlas-v4_165
+  - first:
+      213: 2894035511177194782
+    second: dog-atlas-v4_166
+  - first:
+      213: 2987237818021290657
+    second: dog-atlas-v4_167
+  - first:
+      213: -3275768781973309515
+    second: dog-atlas-v4_168
+  - first:
+      213: -8714355464404715937
+    second: dog-atlas-v4_169
+  - first:
+      213: 1297523238400769918
+    second: dog-atlas-v4_170
+  - first:
+      213: 248032105205806723
+    second: dog-atlas-v4_171
+  - first:
+      213: -5315408715018351294
+    second: dog-atlas-v4_172
+  - first:
+      213: -4532378856857941196
+    second: dog-atlas-v4_173
+  - first:
+      213: -2952241637922157782
+    second: dog-atlas-v4_174
+  - first:
+      213: -7448525886474745377
+    second: dog-atlas-v4_175
+  - first:
+      213: -5585097106365417195
+    second: dog-atlas-v4_176
+  - first:
+      213: -3165324552354375483
+    second: dog-atlas-v4_177
+  - first:
+      213: -1353117762595748401
+    second: dog-atlas-v4_178
+  - first:
+      213: -6520762984498802815
+    second: dog-atlas-v4_179
+  - first:
+      213: 4634595120889631205
+    second: dog-atlas-v4_180
+  - first:
+      213: 9110549830692931574
+    second: dog-atlas-v4_181
+  - first:
+      213: 7600316731076436141
+    second: dog-atlas-v4_182
+  - first:
+      213: 8608131557353626494
+    second: dog-atlas-v4_183
+  - first:
+      213: 9074721937577175064
+    second: dog-atlas-v4_184
+  - first:
+      213: 5702310598454189976
+    second: dog-atlas-v4_185
+  - first:
+      213: -8285459997959641371
+    second: dog-atlas-v4_186
+  - first:
+      213: 9188005558999084437
+    second: dog-atlas-v4_187
+  - first:
+      213: -6962978253941907740
+    second: dog-atlas-v4_188
+  - first:
+      213: -1783844218291994732
+    second: dog-atlas-v4_189
+  - first:
+      213: 2837590076914676707
+    second: dog-atlas-v4_190
+  - first:
+      213: 4122643478369220699
+    second: dog-atlas-v4_191
+  - first:
+      213: 8915050730362956240
+    second: dog-atlas-v4_192
+  - first:
+      213: 6221673299043786736
+    second: dog-atlas-v4_193
+  - first:
+      213: -1755237408382064159
+    second: dog-atlas-v4_194
+  - first:
+      213: -6219881526261417158
+    second: dog-atlas-v4_195
+  - first:
+      213: -7709909354081919762
+    second: dog-atlas-v4_196
+  - first:
+      213: -1719855386160216109
+    second: dog-atlas-v4_197
+  - first:
+      213: -3937876834328350172
+    second: dog-atlas-v4_198
+  - first:
+      213: -8828882161610515268
+    second: dog-atlas-v4_199
+  - first:
+      213: -5107406942801432692
+    second: dog-atlas-v4_200
+  - first:
+      213: -9117609986825488462
+    second: dog-atlas-v4_201
+  - first:
+      213: 5265518297505269953
+    second: dog-atlas-v4_202
+  - first:
+      213: -5595070340787818512
+    second: dog-atlas-v4_203
+  - first:
+      213: 2541601481852774052
+    second: dog-atlas-v4_204
+  - first:
+      213: -4140418577565317532
+    second: dog-atlas-v4_205
+  - first:
+      213: -8599337197036064234
+    second: dog-atlas-v4_206
+  - first:
+      213: -3127714848753131645
+    second: dog-atlas-v4_207
+  - first:
+      213: 4222423369743463294
+    second: dog-atlas-v4_208
+  - first:
+      213: -2921673935837071796
+    second: dog-atlas-v4_209
+  - first:
+      213: 4276181447619482719
+    second: dog-atlas-v4_210
+  - first:
+      213: -8996921622942975488
+    second: dog-atlas-v4_211
+  - first:
+      213: 4455941431986380629
+    second: dog-atlas-v4_212
+  - first:
+      213: 5382868951357178120
+    second: dog-atlas-v4_213
+  - first:
+      213: 7469747172439958212
+    second: dog-atlas-v4_214
+  - first:
+      213: 877194590403357230
+    second: dog-atlas-v4_215
+  - first:
+      213: 7498532963314363837
+    second: dog-atlas-v4_216
+  - first:
+      213: -7245216646936730901
+    second: dog-atlas-v4_217
+  - first:
+      213: 6705021748294958989
+    second: dog-atlas-v4_218
+  - first:
+      213: -5171424397653663684
+    second: dog-atlas-v4_219
+  - first:
+      213: 1592173653994516046
+    second: dog-atlas-v4_220
+  - first:
+      213: -2610075860433970842
+    second: dog-atlas-v4_221
+  - first:
+      213: 2225495020129756569
+    second: dog-atlas-v4_222
+  - first:
+      213: 4789046753418977465
+    second: dog-atlas-v4_223
+  - first:
+      213: 2218778654469376369
+    second: dog-atlas-v4_224
+  - first:
+      213: -4418071726568169123
+    second: dog-atlas-v4_225
+  - first:
+      213: 4696119622734948373
+    second: dog-atlas-v4_226
+  - first:
+      213: -797579501336030162
+    second: dog-atlas-v4_227
+  - first:
+      213: 802833667822846294
+    second: dog-atlas-v4_228
+  - first:
+      213: -6310452332439569629
+    second: dog-atlas-v4_229
+  - first:
+      213: -5269175547137458298
+    second: dog-atlas-v4_230
+  - first:
+      213: -5731159537681881414
+    second: dog-atlas-v4_231
+  - first:
+      213: 8391958015143525768
+    second: dog-atlas-v4_232
+  - first:
+      213: 7674235727565396643
+    second: dog-atlas-v4_233
+  - first:
+      213: 2930237475825242764
+    second: dog-atlas-v4_234
+  - first:
+      213: -7398063989838759963
+    second: dog-atlas-v4_235
+  - first:
+      213: -2417570876691671186
+    second: dog-atlas-v4_236
+  - first:
+      213: 4987227328540395374
+    second: dog-atlas-v4_237
+  - first:
+      213: 2558422944865934685
+    second: dog-atlas-v4_238
+  - first:
+      213: 969473654905519108
+    second: dog-atlas-v4_239
+  - first:
+      213: 7072696941721513450
+    second: dog-atlas-v4_240
+  - first:
+      213: -2738616799107166768
+    second: dog-atlas-v4_241
+  - first:
+      213: 7052719075442317173
+    second: dog-atlas-v4_242
+  - first:
+      213: -3746960711761413967
+    second: dog-atlas-v4_243
+  - first:
+      213: 6430075490302983451
+    second: dog-atlas-v4_244
+  - first:
+      213: -547395265983326555
+    second: dog-atlas-v4_245
+  - first:
+      213: -1953275239017444080
+    second: dog-atlas-v4_246
+  - first:
+      213: 416780752270119528
+    second: dog-atlas-v4_247
+  - first:
+      213: -7881169790055673600
+    second: dog-atlas-v4_248
+  - first:
+      213: -8736695169701018727
+    second: dog-atlas-v4_249
+  - first:
+      213: -6188002171695745451
+    second: dog-atlas-v4_250
+  - first:
+      213: 2060918169796197762
+    second: dog-atlas-v4_251
+  - first:
+      213: 2972232399261687845
+    second: dog-atlas-v4_252
+  - first:
+      213: 5790057015761795717
+    second: dog-atlas-v4_253
+  - first:
+      213: -829647876632240069
+    second: dog-atlas-v4_254
+  - first:
+      213: -4441845517600485733
+    second: dog-atlas-v4_255
+  - first:
+      213: -5780680131843719822
+    second: dog-atlas-v4_256
+  - first:
+      213: -6989766858859473439
+    second: dog-atlas-v4_257
+  - first:
+      213: 5039055664801851327
+    second: dog-atlas-v4_258
+  - first:
+      213: 3101635925933023881
+    second: dog-atlas-v4_259
+  - first:
+      213: 7071987826100657526
+    second: dog-atlas-v4_260
+  - first:
+      213: 1004290367907575702
+    second: dog-atlas-v4_261
+  - first:
+      213: 6521185340720313372
+    second: dog-atlas-v4_262
+  - first:
+      213: -7409852729055521016
+    second: dog-atlas-v4_263
+  - first:
+      213: -2480149390679650834
+    second: dog-atlas-v4_264
+  - first:
+      213: 8395078795967045857
+    second: dog-atlas-v4_265
+  - first:
+      213: 869523921934367476
+    second: dog-atlas-v4_266
+  - first:
+      213: 8095381139740874649
+    second: dog-atlas-v4_267
+  - first:
+      213: -3923281034024985324
+    second: dog-atlas-v4_268
+  - first:
+      213: -8008864937157610630
+    second: dog-atlas-v4_269
+  - first:
+      213: -9055052334878080180
+    second: dog-atlas-v4_270
+  - first:
+      213: 1052152737942351525
+    second: dog-atlas-v4_271
+  - first:
+      213: 5955122901925162496
+    second: dog-atlas-v4_272
+  - first:
+      213: -3605659725859972497
+    second: dog-atlas-v4_273
+  - first:
+      213: -4181320810757402121
+    second: dog-atlas-v4_274
+  - first:
+      213: -3753388107940105570
+    second: dog-atlas-v4_275
+  - first:
+      213: 6078359437667476747
+    second: dog-atlas-v4_276
+  - first:
+      213: -8253614421436513874
+    second: dog-atlas-v4_277
+  - first:
+      213: -4997241610314961378
+    second: dog-atlas-v4_278
+  - first:
+      213: 4657680082355290100
+    second: dog-atlas-v4_279
+  - first:
+      213: 2594550898752724902
+    second: dog-atlas-v4_280
+  - first:
+      213: 2767602924000915382
+    second: dog-atlas-v4_281
+  - first:
+      213: -3691284185706646970
+    second: dog-atlas-v4_282
+  - first:
+      213: -1885841564078416808
+    second: dog-atlas-v4_283
+  - first:
+      213: 2153846993441286960
+    second: dog-atlas-v4_284
+  - first:
+      213: 2530908021004182898
+    second: dog-atlas-v4_285
+  - first:
+      213: 4766272694548384278
+    second: dog-atlas-v4_286
+  - first:
+      213: 4800457067663350849
+    second: dog-atlas-v4_287
+  - first:
+      213: 8044413625481503765
+    second: dog-atlas-v4_288
+  - first:
+      213: -5584746547164508756
+    second: dog-atlas-v4_289
+  - first:
+      213: 2876383108047582240
+    second: dog-atlas-v4_290
+  - first:
+      213: 7062946636379275401
+    second: dog-atlas-v4_291
+  - first:
+      213: 5366789595405874900
+    second: dog-atlas-v4_292
+  - first:
+      213: 6498233328558890353
+    second: dog-atlas-v4_293
+  - first:
+      213: 9157206305885700398
+    second: dog-atlas-v4_294
+  - first:
+      213: -2678185619995306931
+    second: dog-atlas-v4_295
+  - first:
+      213: 4249761371591693778
+    second: dog-atlas-v4_296
+  - first:
+      213: 3007352484847612675
+    second: dog-atlas-v4_297
+  - first:
+      213: -6202003099849820391
+    second: dog-atlas-v4_298
+  - first:
+      213: -4062522264694125199
+    second: dog-atlas-v4_299
+  - first:
+      213: -17547115424391386
+    second: dog-atlas-v4_300
+  - first:
+      213: 164285426144727882
+    second: dog-atlas-v4_301
+  - first:
+      213: -5350310545641422892
+    second: dog-atlas-v4_302
+  - first:
+      213: 5285811111073192901
+    second: dog-atlas-v4_303
+  - first:
+      213: 1789197227717629169
+    second: dog-atlas-v4_304
+  - first:
+      213: -7924542444574560143
+    second: dog-atlas-v4_305
+  - first:
+      213: -1894998540833102750
+    second: dog-atlas-v4_306
+  - first:
+      213: 1398563254932159180
+    second: dog-atlas-v4_307
+  - first:
+      213: 2741314635765166621
+    second: dog-atlas-v4_308
+  - first:
+      213: 1742763990475860250
+    second: dog-atlas-v4_309
+  - first:
+      213: 4665705985850870079
+    second: dog-atlas-v4_310
+  - first:
+      213: 3886110160518028296
+    second: dog-atlas-v4_311
+  - first:
+      213: 7866459595354431514
+    second: dog-atlas-v4_312
+  - first:
+      213: 3256841326183481082
+    second: dog-atlas-v4_313
+  - first:
+      213: 6013914910720188645
+    second: dog-atlas-v4_314
+  - first:
+      213: -6951701056432040530
+    second: dog-atlas-v4_315
+  - first:
+      213: 5921464933208365893
+    second: dog-atlas-v4_316
+  - first:
+      213: -4945752262617664732
+    second: dog-atlas-v4_317
+  - first:
+      213: 7245929900072682677
+    second: dog-atlas-v4_318
+  - first:
+      213: 5844902031574609951
+    second: dog-atlas-v4_319
+  - first:
+      213: -5653837795966959657
+    second: dog-atlas-v4_320
+  - first:
+      213: -111218809425573588
+    second: dog-atlas-v4_321
+  - first:
+      213: 6300303480666541064
+    second: dog-atlas-v4_322
+  - first:
+      213: 4806321819733693213
+    second: dog-atlas-v4_323
+  - first:
+      213: 3713729409323527000
+    second: dog-atlas-v4_324
+  - first:
+      213: 8933970352733026880
+    second: dog-atlas-v4_325
+  - first:
+      213: 5890162482307496632
+    second: dog-atlas-v4_326
+  - first:
+      213: 660808742887609066
+    second: dog-atlas-v4_327
+  - first:
+      213: 2394159578047927650
+    second: dog-atlas-v4_328
+  - first:
+      213: 6119557760932998831
+    second: dog-atlas-v4_329
+  - first:
+      213: -8203858138520714678
+    second: dog-atlas-v4_330
+  - first:
+      213: 5478809611535753201
+    second: dog-atlas-v4_331
+  - first:
+      213: -8224196242915056832
+    second: dog-atlas-v4_332
+  - first:
+      213: 5774331601477032008
+    second: dog-atlas-v4_333
+  - first:
+      213: 6130728658510636694
+    second: dog-atlas-v4_334
+  - first:
+      213: 8864707017375117948
+    second: dog-atlas-v4_335
+  - first:
+      213: -235393619869190739
+    second: dog-atlas-v4_336
+  - first:
+      213: 1763826175899491886
+    second: dog-atlas-v4_337
+  - first:
+      213: -62628245066065205
+    second: dog-atlas-v4_338
+  - first:
+      213: 5865688932597334720
+    second: dog-atlas-v4_339
+  - first:
+      213: 703582001590740228
+    second: dog-atlas-v4_340
+  - first:
+      213: -8139411637505482535
+    second: dog-atlas-v4_341
+  - first:
+      213: -2181427022155464888
+    second: dog-atlas-v4_342
+  - first:
+      213: 6047275092501915575
+    second: dog-atlas-v4_343
+  - first:
+      213: -6752833130000630888
+    second: dog-atlas-v4_344
+  - first:
+      213: -4858272820501194756
+    second: dog-atlas-v4_345
+  - first:
+      213: 8690262681889656115
+    second: dog-atlas-v4_346
+  - first:
+      213: -8937395293137105749
+    second: dog-atlas-v4_347
+  - first:
+      213: -1441117747380770514
+    second: dog-atlas-v4_348
+  - first:
+      213: -8943149069346986011
+    second: dog-atlas-v4_349
+  - first:
+      213: 2047751677576017454
+    second: dog-atlas-v4_350
+  - first:
+      213: -1869682426959224721
+    second: dog-atlas-v4_351
+  - first:
+      213: 3101976875909763926
+    second: dog-atlas-v4_352
+  - first:
+      213: 6456304944298830394
+    second: dog-atlas-v4_353
+  - first:
+      213: 6185158337609864689
+    second: dog-atlas-v4_354
+  - first:
+      213: -4825466252416190665
+    second: dog-atlas-v4_355
+  - first:
+      213: 6098366471546201113
+    second: dog-atlas-v4_356
+  - first:
+      213: 2035967352947791969
+    second: dog-atlas-v4_357
+  - first:
+      213: 9144819939845320331
+    second: dog-atlas-v4_358
+  - first:
+      213: 7182958063928211221
+    second: dog-atlas-v4_359
+  - first:
+      213: 3833063421763274431
+    second: dog-atlas-v4_360
+  - first:
+      213: 2672231007927065589
+    second: dog-atlas-v4_361
+  - first:
+      213: -1266294479045860408
+    second: dog-atlas-v4_362
+  - first:
+      213: -7124690922421532485
+    second: dog-atlas-v4_363
+  - first:
+      213: -841693432706616393
+    second: dog-atlas-v4_364
+  - first:
+      213: 147386991756452800
+    second: dog-atlas-v4_365
+  - first:
+      213: 5477079723761347837
+    second: dog-atlas-v4_366
+  - first:
+      213: 8758547259285068212
+    second: dog-atlas-v4_367
+  - first:
+      213: -4991087936920050366
+    second: dog-atlas-v4_368
+  - first:
+      213: 7485530767771073003
+    second: dog-atlas-v4_369
+  - first:
+      213: 2822891253868622729
+    second: dog-atlas-v4_370
+  - first:
+      213: -4786595939777505449
+    second: dog-atlas-v4_371
+  - first:
+      213: -5022909197442332699
+    second: dog-atlas-v4_372
+  - first:
+      213: -1902468469597798002
+    second: dog-atlas-v4_373
+  - first:
+      213: 2047516775118896745
+    second: dog-atlas-v4_374
+  - first:
+      213: 1118489009659216553
+    second: dog-atlas-v4_375
+  - first:
+      213: -2282773891995294709
+    second: dog-atlas-v4_376
+  - first:
+      213: -1570822541185545084
+    second: dog-atlas-v4_377
+  - first:
+      213: -2078905923516174679
+    second: dog-atlas-v4_378
+  - first:
+      213: 5839535900806805998
+    second: dog-atlas-v4_379
+  - first:
+      213: -4594486892344448123
+    second: dog-atlas-v4_380
+  - first:
+      213: 5659910401266433548
+    second: dog-atlas-v4_381
+  - first:
+      213: -8028479419616536895
+    second: dog-atlas-v4_382
+  - first:
+      213: -6774912940163235157
+    second: dog-atlas-v4_383
+  - first:
+      213: -4719060012277339893
+    second: dog-atlas-v4_384
+  - first:
+      213: -1151477439851027643
+    second: dog-atlas-v4_385
+  - first:
+      213: -6711578391415650756
+    second: dog-atlas-v4_386
+  - first:
+      213: -5509661500990679380
+    second: dog-atlas-v4_387
+  - first:
+      213: 5294321869016741277
+    second: dog-atlas-v4_388
+  - first:
+      213: 8615191133801761316
+    second: dog-atlas-v4_389
+  - first:
+      213: -1325657545578078076
+    second: dog-atlas-v4_390
+  - first:
+      213: -2661650788890559191
+    second: dog-atlas-v4_391
+  - first:
+      213: -3215740000497943560
+    second: dog-atlas-v4_392
+  - first:
+      213: 49792832285805653
+    second: dog-atlas-v4_393
+  - first:
+      213: -8804580380980636580
+    second: dog-atlas-v4_394
+  - first:
+      213: 2783059135529584488
+    second: dog-atlas-v4_395
+  - first:
+      213: 8925727241841389851
+    second: dog-atlas-v4_396
+  - first:
+      213: -5788871688521131239
+    second: dog-atlas-v4_397
+  - first:
+      213: -1486110427127431177
+    second: dog-atlas-v4_398
+  - first:
+      213: 6148949232304209950
+    second: dog-atlas-v4_399
+  - first:
+      213: -2376994078606558816
+    second: dog-atlas-v4_400
+  - first:
+      213: -6936508398843859959
+    second: dog-atlas-v4_401
+  - first:
+      213: -617726471273015866
+    second: dog-atlas-v4_402
+  - first:
+      213: 4269078943503029697
+    second: dog-atlas-v4_403
+  - first:
+      213: -6863128006264107111
+    second: dog-atlas-v4_404
+  - first:
+      213: 8538609552298508032
+    second: dog-atlas-v4_405
+  - first:
+      213: 3371753244624628071
+    second: dog-atlas-v4_406
+  - first:
+      213: -1990020846835502527
+    second: dog-atlas-v4_407
+  - first:
+      213: 1838673669038752523
+    second: dog-atlas-v4_408
+  - first:
+      213: 2356165593060511214
+    second: dog-atlas-v4_409
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 160
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 29
+    textureCompression: 2
+    compressionQuality: 100
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 29
+    textureCompression: 2
+    compressionQuality: 100
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: dog-idle-0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2240
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3c9af7e72b83d24505e49c14153e09b
+      internalID: 1080378108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-idle-1
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 2240
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 105ecd8bd65dab8e3510809f1d354929
+      internalID: -988718650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-idle-2
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 2240
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b187b1ec4851a894b6a1a1e98ca8f732
+      internalID: 2117929004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-idle-3
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 2240
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71ed1b7d2c9e00984f4072c37eb5d439
+      internalID: 1352891082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-idle-4
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 2240
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1861abed566a5bbbf51617a547885ab6
+      internalID: -266982433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-idle-5
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 2240
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a19fa9013cbbf24d3642228fd91209c2
+      internalID: 272726331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-happy-0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1920
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c71598139c527d529d9ba5f0e46c9b6
+      internalID: 473497004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-happy-1
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 1920
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a992f7b55eae012a5d2d2789214554f2
+      internalID: -1233331948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-happy-2
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 1920
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a20d9bd9e8a51f792b0b91a23a2dc1f
+      internalID: -1902421823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-happy-3
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 1920
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62d67f45cae88ca3717ba40db6742e53
+      internalID: -593278974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-happy-4
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 1920
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51178ea8ae594324ae778109eb5b8699
+      internalID: 1825232239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-happy-5
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 1920
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1bcb7d63b0994636ee9d869d042f6475
+      internalID: 757019280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-cry-0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1600
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6198756dca14f9f133652679f8d9446b
+      internalID: 40907242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-cry-1
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 1600
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7321b9b4b4e056fd0443052e2ab8ac1f
+      internalID: -1265658910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-cry-2
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 1600
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34e31ddde783cae51861fa5b0d6174f8
+      internalID: 1549664548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-cry-3
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 1600
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b471b5a50e7d35318ce1a05e7908005f
+      internalID: 1047076536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-cry-4
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 1600
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4908dbd680d7316845c3ef2c83222f0
+      internalID: 823799509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-cry-5
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 1600
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e564f006b5a38b62076d1b993614c73c
+      internalID: -851646826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-walk-0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1280
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32e2f5668872501436a4c0328bebca5c
+      internalID: -526698408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-walk-1
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 1280
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec09e690459ab36f9d5c7bfbd8f2eadd
+      internalID: 1567881994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-walk-2
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 1280
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 424e96f64509cd9a611bd0fc43254096
+      internalID: 1736015530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-walk-3
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 1280
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8cae77d55cdc311a5ab04865eca21f32
+      internalID: 850082290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-walk-4
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 1280
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1da0385021bc2a9a1d80b6b95cc598dc
+      internalID: 2112870063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-walk-5
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 1280
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c53f03d616ba684d088ce6bf54da4745
+      internalID: -1499673456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-walk-6
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 1280
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32ca115bbdf1998e57b2891a1d99ca7c
+      internalID: -497544300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-walk-7
+      rect:
+        serializedVersion: 2
+        x: 2240
+        y: 1280
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 090cb58bf48ddc0f3e68b5570a96cd09
+      internalID: 1379415184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-attack-0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 960
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e07d3f7ee540e96695395605c1f98999
+      internalID: 1001150401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-attack-1
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 960
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5bc8e44692dbfba9063115b9db48da9f
+      internalID: -1687871163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-attack-2
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 960
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c569e8dbeb6c0acb6da35f62b38ec4c
+      internalID: 1036761913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-attack-3
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 960
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 146c053811f15210eb82cd141cc92241
+      internalID: 952728747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-attack-4
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 960
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d76e2bd279572c77bbc34150fdc0ca0f
+      internalID: -2102199882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-attack-5
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 960
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 613d8bff7cbb5eff88892e311a610726
+      internalID: -1348065144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-jump-0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2644fffeb8a0851b52f603b1baeadd4f
+      internalID: 269120147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-jump-1
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 640
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24916f3afea444c4fa6d3929d2c5e6cc
+      internalID: -1018840661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-jump-2
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 640
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87b711e744f78bf890c750ba52ebffcf
+      internalID: 1619960260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-jump-3
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 640
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02f14221a786b09e38d49812ff318bd9
+      internalID: 283682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-jump-4
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 640
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78dfbc2faf15521c6b3ff07bc5259625
+      internalID: 519449219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-jump-5
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 640
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c1d2607959bbb068fb8bcf7f75bec48
+      internalID: 2088116095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-hit-0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 320
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 208eba65f2b7a63e3add1b7be7f8394b
+      internalID: -505349612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-hit-1
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 320
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6264212514dbb7270bd4572203e2916f
+      internalID: -824697337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-hit-2
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 320
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e94ff965cabbb8e987c6976fc173cc41
+      internalID: -902173682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-hit-3
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 320
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ce4da082d94d7cfa76fa93a6fed3473
+      internalID: 392708895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-hit-4
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 320
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97725c3b3093487028b6ec1a42157929
+      internalID: 1856569816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-hit-5
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 320
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c44ee15cf242dd42763751e58cec9844
+      internalID: -706849736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-hit-6
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 320
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4c13ee977038e64c16f33ca27150916
+      internalID: -1713982304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-hit-7
+      rect:
+        serializedVersion: 2
+        x: 2240
+        y: 320
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b27d782b8986cde55cf71c643cae368
+      internalID: -1696584054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-death-0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6fcd76ca9b94caed75c04ac9e3b27fb8
+      internalID: -369172638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-death-1
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 024d327951269da64fa08b96d1b89673
+      internalID: -431543524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-death-2
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 218994329ffe17070f9f6d1af6672f85
+      internalID: 1686968116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-death-3
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 0
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0784da4b3664b0dbb4b420d8518d7813
+      internalID: -2095486631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-death-4
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 0
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cdec10ea5b5e1782b0af659b3b295b44
+      internalID: -401813691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-death-5
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 0
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8310145218be2a44ab818934e524aeb4
+      internalID: 1859537005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-death-6
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 0
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53a6c7fdab487c633f364c20c253dfa4
+      internalID: 1772069216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dog-death-7
+      rect:
+        serializedVersion: 2
+        x: 2240
+        y: 0
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c010342c2200c2d4f9900b51f9512fa2
+      internalID: 969039354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 4aad30c023ea180409ea9db719d377e8
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      dog-attack-0: 1001150401
+      dog-attack-1: -1687871163
+      dog-attack-2: 1036761913
+      dog-attack-3: 952728747
+      dog-attack-4: -2102199882
+      dog-attack-5: -1348065144
+      dog-cry-0: 40907242
+      dog-cry-1: -1265658910
+      dog-cry-2: 1549664548
+      dog-cry-3: 1047076536
+      dog-cry-4: 823799509
+      dog-cry-5: -851646826
+      dog-death-0: -369172638
+      dog-death-1: -431543524
+      dog-death-2: 1686968116
+      dog-death-3: -2095486631
+      dog-death-4: -401813691
+      dog-death-5: 1859537005
+      dog-death-6: 1772069216
+      dog-death-7: 969039354
+      dog-happy-0: 473497004
+      dog-happy-1: -1233331948
+      dog-happy-2: -1902421823
+      dog-happy-3: -593278974
+      dog-happy-4: 1825232239
+      dog-happy-5: 757019280
+      dog-hit-0: -505349612
+      dog-hit-1: -824697337
+      dog-hit-2: -902173682
+      dog-hit-3: 392708895
+      dog-hit-4: 1856569816
+      dog-hit-5: -706849736
+      dog-hit-6: -1713982304
+      dog-hit-7: -1696584054
+      dog-idle-0: 1080378108
+      dog-idle-1: -988718650
+      dog-idle-2: 2117929004
+      dog-idle-3: 1352891082
+      dog-idle-4: -266982433
+      dog-idle-5: 272726331
+      dog-jump-0: 269120147
+      dog-jump-1: -1018840661
+      dog-jump-2: 1619960260
+      dog-jump-3: 283682
+      dog-jump-4: 519449219
+      dog-jump-5: 2088116095
+      dog-walk-0: -526698408
+      dog-walk-1: 1567881994
+      dog-walk-2: 1736015530
+      dog-walk-3: 850082290
+      dog-walk-4: 2112870063
+      dog-walk-5: -1499673456
+      dog-walk-6: -497544300
+      dog-walk-7: 1379415184
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 430490
+  packageName: Little Monsters - Character Pack 01
+  packageVersion: 1.0.0
+  assetPath: Assets/RubysGameStudio/Monster Atelier/Little Monsters/Character Pack 1/Source/dog/dog-atlas-v4.png
+  uploadId: 1053994

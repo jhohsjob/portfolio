@@ -27,5 +27,8 @@ public interface IGameServer : IDisposable
 #if DEBUG_MODE
     Task<DebugAddUserExpResponse> DebugUserAddExpAsync();
     Task<DebugAddGoldResponse> DebugAddGoldAsync();
+    Task<DebugAddGemResponse> DebugAddGemAsync();
+    Task<List<MercenaryPVO>> DebugUnlockAllMercenariesAsync();
+    Task<List<MercenaryPVO>> DebugAddShardAsync(int amount);
 #endif
 }

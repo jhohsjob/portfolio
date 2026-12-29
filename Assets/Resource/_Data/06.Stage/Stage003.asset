@@ -14,5 +14,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StageDefinition
   _id: 601003
   stageName: Stage 3
-  mapDefinition: {fileID: 11400000, guid: cb18cf884c4c0ff4885e1b24a5252233, type: 2}
   stageClearCondition: {fileID: 11400000, guid: 8187127c3d3b06849a4fd78ff9da72a0, type: 2}
+  map: {fileID: 8219949325511761634, guid: 3c17a5bcb070cdf44bd45d04d9d15f99, type: 3}
+  phases:
+  - waveCount: 5
+    spawnCount: 1
+    respawnTime: 3
+    spawnDefinition: {fileID: 11400000, guid: 587465282467b344fa188a9ce07c6a8a, type: 2}
+    bosses: []
+  - waveCount: 5
+    spawnCount: 2
+    respawnTime: 3
+    spawnDefinition: {fileID: 11400000, guid: 6c4016e2275a63b4487c1519caec2b4c, type: 2}
+    bosses: []
+  - waveCount: -1
+    spawnCount: 3
+    respawnTime: 3
+    spawnDefinition: {fileID: 11400000, guid: c06dd88fe14687846aaeea285dc8b0da, type: 2}
+    bosses: []

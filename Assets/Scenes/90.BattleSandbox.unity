@@ -537,8 +537,14 @@ MonoBehaviour:
   mercenary: {fileID: 11400000, guid: 2cfe2361bd797de4696ad37783ce7511, type: 2}
   mercenaryLevel: 1
   map: {fileID: 8219949325511761634, guid: d04ff550ffb85a6418f7ce07a337c42d, type: 3}
-  mapLevels:
-  - {fileID: 11400000, guid: a93b06373c90d0946ab742093dd75c8f, type: 2}
+  phases:
+  - waveCount: -1
+    spawnCount: 1
+    respawnTime: 4
+    spawnDefinition: {fileID: 11400000, guid: 2c66525a92ecc5344a884e43f3ac2115, type: 2}
+    bosses:
+    - boss: {fileID: 11400000, guid: 840ae88c444af644ba2d18539fabeffa, type: 2}
+      delay: 1
   killCount: 0
   elements:
   - {fileID: 11400000, guid: 5bdc879d1119e504d94203d496059812, type: 2}

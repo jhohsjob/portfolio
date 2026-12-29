@@ -1,0 +1,2303 @@
+fileFormatVersion: 2
+guid: f6109b76e7489ad47a56ea4aa89490ad
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8031421161668275985
+    second: elephant-atlas-v4_0
+  - first:
+      213: -5688233742952421974
+    second: elephant-atlas-v4_1
+  - first:
+      213: -492889855377816467
+    second: elephant-atlas-v4_2
+  - first:
+      213: 6976039818311425676
+    second: elephant-atlas-v4_3
+  - first:
+      213: 7935658736291201027
+    second: elephant-atlas-v4_4
+  - first:
+      213: 529574072686937671
+    second: elephant-atlas-v4_5
+  - first:
+      213: 7784971591158832949
+    second: elephant-atlas-v4_6
+  - first:
+      213: 1598898512142718132
+    second: elephant-atlas-v4_7
+  - first:
+      213: -6295775935732814779
+    second: elephant-atlas-v4_8
+  - first:
+      213: -8522076655813932048
+    second: elephant-atlas-v4_9
+  - first:
+      213: 8940563202065151215
+    second: elephant-atlas-v4_10
+  - first:
+      213: -895311589212989560
+    second: elephant-atlas-v4_11
+  - first:
+      213: 6594229421071286925
+    second: elephant-atlas-v4_12
+  - first:
+      213: 3251695351804492604
+    second: elephant-atlas-v4_13
+  - first:
+      213: 1073313899294210065
+    second: elephant-atlas-v4_14
+  - first:
+      213: 7634691142166388884
+    second: elephant-atlas-v4_15
+  - first:
+      213: 422368894660081227
+    second: elephant-atlas-v4_16
+  - first:
+      213: -4241330404118628228
+    second: elephant-atlas-v4_17
+  - first:
+      213: -2278580206825861373
+    second: elephant-atlas-v4_18
+  - first:
+      213: 9201161992756757670
+    second: elephant-atlas-v4_19
+  - first:
+      213: 5545325403324034114
+    second: elephant-atlas-v4_20
+  - first:
+      213: 7223408166432678598
+    second: elephant-atlas-v4_21
+  - first:
+      213: -47339712497648006
+    second: elephant-atlas-v4_22
+  - first:
+      213: -8889842224244062348
+    second: elephant-atlas-v4_23
+  - first:
+      213: 8494971310222685144
+    second: elephant-atlas-v4_24
+  - first:
+      213: -4976301936083102162
+    second: elephant-atlas-v4_25
+  - first:
+      213: -7591889372645080202
+    second: elephant-atlas-v4_26
+  - first:
+      213: -2952655148664438475
+    second: elephant-atlas-v4_27
+  - first:
+      213: 2007785976636024511
+    second: elephant-atlas-v4_28
+  - first:
+      213: 4404217764818875633
+    second: elephant-atlas-v4_29
+  - first:
+      213: -2132821569022010182
+    second: elephant-atlas-v4_30
+  - first:
+      213: -3308659903772675784
+    second: elephant-atlas-v4_31
+  - first:
+      213: -8159467717715590460
+    second: elephant-atlas-v4_32
+  - first:
+      213: 3402093327956059142
+    second: elephant-atlas-v4_33
+  - first:
+      213: 7320973696308468296
+    second: elephant-atlas-v4_34
+  - first:
+      213: 7218946062727019695
+    second: elephant-atlas-v4_35
+  - first:
+      213: 1214252686941923846
+    second: elephant-atlas-v4_36
+  - first:
+      213: -7628139383713732189
+    second: elephant-atlas-v4_37
+  - first:
+      213: -5512218422577256887
+    second: elephant-atlas-v4_38
+  - first:
+      213: -8915376468941159716
+    second: elephant-atlas-v4_39
+  - first:
+      213: 6436209691775860054
+    second: elephant-atlas-v4_40
+  - first:
+      213: -8682022143465695125
+    second: elephant-atlas-v4_41
+  - first:
+      213: -4517927367556273381
+    second: elephant-atlas-v4_42
+  - first:
+      213: -7574532820717981282
+    second: elephant-atlas-v4_43
+  - first:
+      213: -2572330872549063899
+    second: elephant-atlas-v4_44
+  - first:
+      213: 8003796296815478783
+    second: elephant-atlas-v4_45
+  - first:
+      213: 4295149493238427235
+    second: elephant-atlas-v4_46
+  - first:
+      213: -3906350519371654323
+    second: elephant-atlas-v4_47
+  - first:
+      213: -582773963601843964
+    second: elephant-atlas-v4_48
+  - first:
+      213: 4784572029169176120
+    second: elephant-atlas-v4_49
+  - first:
+      213: 8910649732481878359
+    second: elephant-atlas-v4_50
+  - first:
+      213: 2729587048536370456
+    second: elephant-atlas-v4_51
+  - first:
+      213: -1145918552616136953
+    second: elephant-atlas-v4_52
+  - first:
+      213: 4379942515969971431
+    second: elephant-atlas-v4_53
+  - first:
+      213: 3163814293092340676
+    second: elephant-atlas-v4_54
+  - first:
+      213: -3982694764158968146
+    second: elephant-atlas-v4_55
+  - first:
+      213: 1794627072248326896
+    second: elephant-atlas-v4_56
+  - first:
+      213: 7602372456776382102
+    second: elephant-atlas-v4_57
+  - first:
+      213: 3037494075204342635
+    second: elephant-atlas-v4_58
+  - first:
+      213: -4307590554893735324
+    second: elephant-atlas-v4_59
+  - first:
+      213: 2378448448784961165
+    second: elephant-atlas-v4_60
+  - first:
+      213: 148166255160972100
+    second: elephant-atlas-v4_61
+  - first:
+      213: -522206854625286767
+    second: elephant-atlas-v4_62
+  - first:
+      213: -8946386720512085941
+    second: elephant-atlas-v4_63
+  - first:
+      213: -3124591481865278062
+    second: elephant-atlas-v4_64
+  - first:
+      213: -7488618815372973425
+    second: elephant-atlas-v4_65
+  - first:
+      213: 285037153983491852
+    second: elephant-atlas-v4_66
+  - first:
+      213: -6158382627493213108
+    second: elephant-atlas-v4_67
+  - first:
+      213: -6936173332235513465
+    second: elephant-atlas-v4_68
+  - first:
+      213: -7658205689555566849
+    second: elephant-atlas-v4_69
+  - first:
+      213: -7422322365149440128
+    second: elephant-atlas-v4_70
+  - first:
+      213: 4352770877473277210
+    second: elephant-atlas-v4_71
+  - first:
+      213: 2794505722760543944
+    second: elephant-atlas-v4_72
+  - first:
+      213: -2129697236694240653
+    second: elephant-atlas-v4_73
+  - first:
+      213: 7387884684555363114
+    second: elephant-atlas-v4_74
+  - first:
+      213: -3696908541913660208
+    second: elephant-atlas-v4_75
+  - first:
+      213: 6052934906149965473
+    second: elephant-atlas-v4_76
+  - first:
+      213: -712244553123394501
+    second: elephant-atlas-v4_77
+  - first:
+      213: 5304348604128431185
+    second: elephant-atlas-v4_78
+  - first:
+      213: 1103882678103347502
+    second: elephant-atlas-v4_79
+  - first:
+      213: -3931270876822227796
+    second: elephant-atlas-v4_80
+  - first:
+      213: -7678615200136845195
+    second: elephant-atlas-v4_81
+  - first:
+      213: -1032720039016608906
+    second: elephant-atlas-v4_82
+  - first:
+      213: 7903737220861295569
+    second: elephant-atlas-v4_83
+  - first:
+      213: -1277501624645905032
+    second: elephant-atlas-v4_84
+  - first:
+      213: -7269632491200382932
+    second: elephant-atlas-v4_85
+  - first:
+      213: -2505819677314422166
+    second: elephant-atlas-v4_86
+  - first:
+      213: -2448853766405086685
+    second: elephant-atlas-v4_87
+  - first:
+      213: -682814579175775155
+    second: elephant-atlas-v4_88
+  - first:
+      213: -8867953697176682383
+    second: elephant-atlas-v4_89
+  - first:
+      213: 8772739659045847303
+    second: elephant-atlas-v4_90
+  - first:
+      213: -6551903079727734870
+    second: elephant-atlas-v4_91
+  - first:
+      213: 5217230690065461446
+    second: elephant-atlas-v4_92
+  - first:
+      213: 6725099598516205508
+    second: elephant-atlas-v4_93
+  - first:
+      213: 8481032651097009069
+    second: elephant-atlas-v4_94
+  - first:
+      213: 7220301296232016158
+    second: elephant-atlas-v4_95
+  - first:
+      213: -5014508613019371699
+    second: elephant-atlas-v4_96
+  - first:
+      213: 2295458505952196606
+    second: elephant-atlas-v4_97
+  - first:
+      213: -3778793672134014413
+    second: elephant-atlas-v4_98
+  - first:
+      213: 361557111614991176
+    second: elephant-atlas-v4_99
+  - first:
+      213: -6444883483172285569
+    second: elephant-atlas-v4_100
+  - first:
+      213: 3735121020542952538
+    second: elephant-atlas-v4_101
+  - first:
+      213: -6789681668903923835
+    second: elephant-atlas-v4_102
+  - first:
+      213: -545239817896853659
+    second: elephant-atlas-v4_103
+  - first:
+      213: 2089221124384687428
+    second: elephant-atlas-v4_104
+  - first:
+      213: -6771948697781867987
+    second: elephant-atlas-v4_105
+  - first:
+      213: 2982365109925699427
+    second: elephant-atlas-v4_106
+  - first:
+      213: 3960437909540819714
+    second: elephant-atlas-v4_107
+  - first:
+      213: 7037092955443086895
+    second: elephant-atlas-v4_108
+  - first:
+      213: 349627761011368519
+    second: elephant-atlas-v4_109
+  - first:
+      213: -4786368283391364
+    second: elephant-atlas-v4_110
+  - first:
+      213: 6347118917350424553
+    second: elephant-atlas-v4_111
+  - first:
+      213: 3230051624699424747
+    second: elephant-atlas-v4_112
+  - first:
+      213: 7941216037205246450
+    second: elephant-atlas-v4_113
+  - first:
+      213: 8860574030613762121
+    second: elephant-atlas-v4_114
+  - first:
+      213: -3687758740228973774
+    second: elephant-atlas-v4_115
+  - first:
+      213: -2616747581509084430
+    second: elephant-atlas-v4_116
+  - first:
+      213: -1261370482998360526
+    second: elephant-atlas-v4_117
+  - first:
+      213: 1591011676732165253
+    second: elephant-atlas-v4_118
+  - first:
+      213: -5082988219832618907
+    second: elephant-atlas-v4_119
+  - first:
+      213: -4509575327422050334
+    second: elephant-atlas-v4_120
+  - first:
+      213: -1945331819286946577
+    second: elephant-atlas-v4_121
+  - first:
+      213: 485176812333099517
+    second: elephant-atlas-v4_122
+  - first:
+      213: -5226695036723945685
+    second: elephant-atlas-v4_123
+  - first:
+      213: -5441161639687236320
+    second: elephant-atlas-v4_124
+  - first:
+      213: 6856916261535625269
+    second: elephant-atlas-v4_125
+  - first:
+      213: -2234735149916542849
+    second: elephant-atlas-v4_126
+  - first:
+      213: 3547116054749210897
+    second: elephant-atlas-v4_127
+  - first:
+      213: 6925152488600182104
+    second: elephant-atlas-v4_128
+  - first:
+      213: 4054396849627975095
+    second: elephant-atlas-v4_129
+  - first:
+      213: 1452501582278747831
+    second: elephant-atlas-v4_130
+  - first:
+      213: 1437185928400152841
+    second: elephant-atlas-v4_131
+  - first:
+      213: 6322653707359612619
+    second: elephant-atlas-v4_132
+  - first:
+      213: -8931571230759988545
+    second: elephant-atlas-v4_133
+  - first:
+      213: -8779771395062243977
+    second: elephant-atlas-v4_134
+  - first:
+      213: 6370588712484911146
+    second: elephant-atlas-v4_135
+  - first:
+      213: -8742302187947823639
+    second: elephant-atlas-v4_136
+  - first:
+      213: 4674913321034912288
+    second: elephant-atlas-v4_137
+  - first:
+      213: 6719335666179452118
+    second: elephant-atlas-v4_138
+  - first:
+      213: -5333040093086705574
+    second: elephant-atlas-v4_139
+  - first:
+      213: 707492193428726237
+    second: elephant-atlas-v4_140
+  - first:
+      213: -4462779631801111270
+    second: elephant-atlas-v4_141
+  - first:
+      213: -8232754587949929343
+    second: elephant-atlas-v4_142
+  - first:
+      213: -4000352484242515029
+    second: elephant-atlas-v4_143
+  - first:
+      213: -1389806973397883635
+    second: elephant-atlas-v4_144
+  - first:
+      213: 7833060132601099678
+    second: elephant-atlas-v4_145
+  - first:
+      213: 4809621249001739942
+    second: elephant-atlas-v4_146
+  - first:
+      213: 420244624983934939
+    second: elephant-atlas-v4_147
+  - first:
+      213: -2015880825805849095
+    second: elephant-atlas-v4_148
+  - first:
+      213: -1900626971607340339
+    second: elephant-atlas-v4_149
+  - first:
+      213: -1842507795299715252
+    second: elephant-atlas-v4_150
+  - first:
+      213: 4204941316054760102
+    second: elephant-atlas-v4_151
+  - first:
+      213: -3440002963180628049
+    second: elephant-atlas-v4_152
+  - first:
+      213: -4622566547811628372
+    second: elephant-atlas-v4_153
+  - first:
+      213: -4354002763342147841
+    second: elephant-atlas-v4_154
+  - first:
+      213: 677040567959594252
+    second: elephant-atlas-v4_155
+  - first:
+      213: -8238911017223608726
+    second: elephant-atlas-v4_156
+  - first:
+      213: 7827625058597049510
+    second: elephant-atlas-v4_157
+  - first:
+      213: -6233908082436939164
+    second: elephant-atlas-v4_158
+  - first:
+      213: 6513246883005399724
+    second: elephant-atlas-v4_159
+  - first:
+      213: -39425420376946686
+    second: elephant-atlas-v4_160
+  - first:
+      213: -2612788865985358141
+    second: elephant-atlas-v4_161
+  - first:
+      213: -5147372533689375189
+    second: elephant-atlas-v4_162
+  - first:
+      213: -2380697846392471180
+    second: elephant-atlas-v4_163
+  - first:
+      213: -9036302736910671933
+    second: elephant-atlas-v4_164
+  - first:
+      213: -7818853453427986693
+    second: elephant-atlas-v4_165
+  - first:
+      213: -9177201559023237508
+    second: elephant-atlas-v4_166
+  - first:
+      213: -3242827641331912494
+    second: elephant-atlas-v4_167
+  - first:
+      213: 3842757009950425628
+    second: elephant-atlas-v4_168
+  - first:
+      213: -8504031045221839535
+    second: elephant-atlas-v4_169
+  - first:
+      213: -226326679174533157
+    second: elephant-atlas-v4_170
+  - first:
+      213: -6009128570674010064
+    second: elephant-atlas-v4_171
+  - first:
+      213: -6593459710763947045
+    second: elephant-atlas-v4_172
+  - first:
+      213: -7383677619197607768
+    second: elephant-atlas-v4_173
+  - first:
+      213: 8669183495207395344
+    second: elephant-atlas-v4_174
+  - first:
+      213: -8298043019444992363
+    second: elephant-atlas-v4_175
+  - first:
+      213: -2611729474383080385
+    second: elephant-atlas-v4_176
+  - first:
+      213: -5975825667221830612
+    second: elephant-atlas-v4_177
+  - first:
+      213: -4856771846466546950
+    second: elephant-atlas-v4_178
+  - first:
+      213: 4819932449386792541
+    second: elephant-atlas-v4_179
+  - first:
+      213: 2191146300284850974
+    second: elephant-atlas-v4_180
+  - first:
+      213: 8396575465036917668
+    second: elephant-atlas-v4_181
+  - first:
+      213: 6688718093183954022
+    second: elephant-atlas-v4_182
+  - first:
+      213: 4439336497674437987
+    second: elephant-atlas-v4_183
+  - first:
+      213: -737514313222394676
+    second: elephant-atlas-v4_184
+  - first:
+      213: 312237523484587242
+    second: elephant-atlas-v4_185
+  - first:
+      213: -4906089367853178240
+    second: elephant-atlas-v4_186
+  - first:
+      213: -2533484819046076997
+    second: elephant-atlas-v4_187
+  - first:
+      213: -898577958462308118
+    second: elephant-atlas-v4_188
+  - first:
+      213: 4069645010321192434
+    second: elephant-atlas-v4_189
+  - first:
+      213: 121311596330788284
+    second: elephant-atlas-v4_190
+  - first:
+      213: 4677098189219360980
+    second: elephant-atlas-v4_191
+  - first:
+      213: 3340548530983862619
+    second: elephant-atlas-v4_192
+  - first:
+      213: -2189574767515684617
+    second: elephant-atlas-v4_193
+  - first:
+      213: 8688217398020750655
+    second: elephant-atlas-v4_194
+  - first:
+      213: 5806516014677322377
+    second: elephant-atlas-v4_195
+  - first:
+      213: -1337948943967033675
+    second: elephant-atlas-v4_196
+  - first:
+      213: 6981714111690276671
+    second: elephant-atlas-v4_197
+  - first:
+      213: -4751261718269928326
+    second: elephant-atlas-v4_198
+  - first:
+      213: 3404942869267484602
+    second: elephant-atlas-v4_199
+  - first:
+      213: -3764619833745553774
+    second: elephant-atlas-v4_200
+  - first:
+      213: -8504880819842010318
+    second: elephant-atlas-v4_201
+  - first:
+      213: 7533475557747111469
+    second: elephant-atlas-v4_202
+  - first:
+      213: 7260755056202760008
+    second: elephant-atlas-v4_203
+  - first:
+      213: -6548768176670529595
+    second: elephant-atlas-v4_204
+  - first:
+      213: 4660816569492623966
+    second: elephant-atlas-v4_205
+  - first:
+      213: 239943902537864693
+    second: elephant-atlas-v4_206
+  - first:
+      213: 1347362184627674357
+    second: elephant-atlas-v4_207
+  - first:
+      213: -2233808453658409024
+    second: elephant-atlas-v4_208
+  - first:
+      213: -1776259975690277627
+    second: elephant-atlas-v4_209
+  - first:
+      213: -4084715647043539058
+    second: elephant-atlas-v4_210
+  - first:
+      213: -4169908360675634327
+    second: elephant-atlas-v4_211
+  - first:
+      213: -2927233608687477374
+    second: elephant-atlas-v4_212
+  - first:
+      213: 8096220584487094289
+    second: elephant-atlas-v4_213
+  - first:
+      213: -3889730415236807945
+    second: elephant-atlas-v4_214
+  - first:
+      213: 4038422880793055533
+    second: elephant-atlas-v4_215
+  - first:
+      213: 2659232649233958435
+    second: elephant-atlas-v4_216
+  - first:
+      213: -4979261682618030552
+    second: elephant-atlas-v4_217
+  - first:
+      213: -4185702848101073926
+    second: elephant-atlas-v4_218
+  - first:
+      213: 9045373694773009537
+    second: elephant-atlas-v4_219
+  - first:
+      213: 3609035467812450895
+    second: elephant-atlas-v4_220
+  - first:
+      213: -6928044714815152017
+    second: elephant-atlas-v4_221
+  - first:
+      213: 6673389164788301342
+    second: elephant-atlas-v4_222
+  - first:
+      213: -7788076678885241932
+    second: elephant-atlas-v4_223
+  - first:
+      213: 4907212831890679485
+    second: elephant-atlas-v4_224
+  - first:
+      213: -2196441715324583894
+    second: elephant-atlas-v4_225
+  - first:
+      213: 3773354782824979103
+    second: elephant-atlas-v4_226
+  - first:
+      213: 2023233189358113209
+    second: elephant-atlas-v4_227
+  - first:
+      213: -1814556998402147305
+    second: elephant-atlas-v4_228
+  - first:
+      213: -1001886076957519528
+    second: elephant-atlas-v4_229
+  - first:
+      213: -220415447741710366
+    second: elephant-atlas-v4_230
+  - first:
+      213: 624639395752342702
+    second: elephant-atlas-v4_231
+  - first:
+      213: 2396667887565334745
+    second: elephant-atlas-v4_232
+  - first:
+      213: 8755732241048989568
+    second: elephant-atlas-v4_233
+  - first:
+      213: 7795604744353450821
+    second: elephant-atlas-v4_234
+  - first:
+      213: 1709696192432150544
+    second: elephant-atlas-v4_235
+  - first:
+      213: -3237556102224671283
+    second: elephant-atlas-v4_236
+  - first:
+      213: -8892430902508171732
+    second: elephant-atlas-v4_237
+  - first:
+      213: -5535418843800769803
+    second: elephant-atlas-v4_238
+  - first:
+      213: -9173959651692333930
+    second: elephant-atlas-v4_239
+  - first:
+      213: -8375217855656104580
+    second: elephant-atlas-v4_240
+  - first:
+      213: 767794204218833532
+    second: elephant-atlas-v4_241
+  - first:
+      213: -7178782972513158960
+    second: elephant-atlas-v4_242
+  - first:
+      213: -8141180647420805249
+    second: elephant-atlas-v4_243
+  - first:
+      213: -3740163857406799629
+    second: elephant-atlas-v4_244
+  - first:
+      213: -3373513161263139083
+    second: elephant-atlas-v4_245
+  - first:
+      213: -3642954326255612311
+    second: elephant-atlas-v4_246
+  - first:
+      213: 648449719248409709
+    second: elephant-atlas-v4_247
+  - first:
+      213: -5640650327903605396
+    second: elephant-atlas-v4_248
+  - first:
+      213: -2294461437334534
+    second: elephant-atlas-v4_249
+  - first:
+      213: -1864035599240797389
+    second: elephant-atlas-v4_250
+  - first:
+      213: 3724235204651405368
+    second: elephant-atlas-v4_251
+  - first:
+      213: 4489127497394380226
+    second: elephant-atlas-v4_252
+  - first:
+      213: -2868078206475892629
+    second: elephant-atlas-v4_253
+  - first:
+      213: 7258383562756874724
+    second: elephant-atlas-v4_254
+  - first:
+      213: -6145469772803341305
+    second: elephant-atlas-v4_255
+  - first:
+      213: 4898356498752420566
+    second: elephant-atlas-v4_256
+  - first:
+      213: 1268782350529827187
+    second: elephant-atlas-v4_257
+  - first:
+      213: 741496993076251225
+    second: elephant-atlas-v4_258
+  - first:
+      213: -5162520469131864499
+    second: elephant-atlas-v4_259
+  - first:
+      213: 9070791966461959240
+    second: elephant-atlas-v4_260
+  - first:
+      213: -5726897849775335408
+    second: elephant-atlas-v4_261
+  - first:
+      213: 913914303614944223
+    second: elephant-atlas-v4_262
+  - first:
+      213: -6292712324797234603
+    second: elephant-atlas-v4_263
+  - first:
+      213: 6382251224304272126
+    second: elephant-atlas-v4_264
+  - first:
+      213: -1497717796218744122
+    second: elephant-atlas-v4_265
+  - first:
+      213: -7126149566220935256
+    second: elephant-atlas-v4_266
+  - first:
+      213: 6493902130310092119
+    second: elephant-atlas-v4_267
+  - first:
+      213: -5187491794928547506
+    second: elephant-atlas-v4_268
+  - first:
+      213: 1765364176675232903
+    second: elephant-atlas-v4_269
+  - first:
+      213: 4260106542336409913
+    second: elephant-atlas-v4_270
+  - first:
+      213: 7484630047201078947
+    second: elephant-atlas-v4_271
+  - first:
+      213: 2585910802803373867
+    second: elephant-atlas-v4_272
+  - first:
+      213: -2188129122274978641
+    second: elephant-atlas-v4_273
+  - first:
+      213: -1157639398983976151
+    second: elephant-atlas-v4_274
+  - first:
+      213: 3704689528776789194
+    second: elephant-atlas-v4_275
+  - first:
+      213: -7022358640246005384
+    second: elephant-atlas-v4_276
+  - first:
+      213: 6040004490234639314
+    second: elephant-atlas-v4_277
+  - first:
+      213: 1667257614243644116
+    second: elephant-atlas-v4_278
+  - first:
+      213: 571590815675864736
+    second: elephant-atlas-v4_279
+  - first:
+      213: 6598100404468749347
+    second: elephant-atlas-v4_280
+  - first:
+      213: 6723046983624092011
+    second: elephant-atlas-v4_281
+  - first:
+      213: 8123641045316871759
+    second: elephant-atlas-v4_282
+  - first:
+      213: -3910228004358854082
+    second: elephant-atlas-v4_283
+  - first:
+      213: -3347172160130549923
+    second: elephant-atlas-v4_284
+  - first:
+      213: 2131038423079651784
+    second: elephant-atlas-v4_285
+  - first:
+      213: 7428410321782497973
+    second: elephant-atlas-v4_286
+  - first:
+      213: 8546282255128275539
+    second: elephant-atlas-v4_287
+  - first:
+      213: 6943399141789729617
+    second: elephant-atlas-v4_288
+  - first:
+      213: -257609442493146582
+    second: elephant-atlas-v4_289
+  - first:
+      213: -7923110009816247984
+    second: elephant-atlas-v4_290
+  - first:
+      213: -3888182782002365898
+    second: elephant-atlas-v4_291
+  - first:
+      213: -2079901335678444788
+    second: elephant-atlas-v4_292
+  - first:
+      213: -6260044199867870331
+    second: elephant-atlas-v4_293
+  - first:
+      213: 7335858958057360545
+    second: elephant-atlas-v4_294
+  - first:
+      213: 7469609750213643506
+    second: elephant-atlas-v4_295
+  - first:
+      213: -8769166303006857312
+    second: elephant-atlas-v4_296
+  - first:
+      213: 6803439551566617758
+    second: elephant-atlas-v4_297
+  - first:
+      213: 2442077186496053480
+    second: elephant-atlas-v4_298
+  - first:
+      213: 9156553987030031345
+    second: elephant-atlas-v4_299
+  - first:
+      213: -4717508831950192711
+    second: elephant-atlas-v4_300
+  - first:
+      213: 4796209811030687033
+    second: elephant-atlas-v4_301
+  - first:
+      213: -7596339883581777538
+    second: elephant-atlas-v4_302
+  - first:
+      213: -2705107944725624862
+    second: elephant-atlas-v4_303
+  - first:
+      213: 3224208012329767254
+    second: elephant-atlas-v4_304
+  - first:
+      213: 5794306336318821982
+    second: elephant-atlas-v4_305
+  - first:
+      213: -6531451579902614648
+    second: elephant-atlas-v4_306
+  - first:
+      213: -1971848824010042624
+    second: elephant-atlas-v4_307
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 160
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 29
+    textureCompression: 2
+    compressionQuality: 100
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 29
+    textureCompression: 2
+    compressionQuality: 100
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: elephant-idle-0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2240
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51130ca62e791b97c2f8b9246d7d8cf9
+      internalID: 1737026153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-idle-1
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 2240
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33726edd459fb94e25e0bbf06f49379b
+      internalID: 1300913223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-idle-2
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 2240
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 306a3d7c382e930c859ef421d7348ea0
+      internalID: 1595550817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-idle-3
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 2240
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95f0d1cbe27b14ba80f1808014448ffe
+      internalID: -1339509318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-idle-4
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 2240
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 893e42c3cd10df23656372ecf01cf496
+      internalID: -116319403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-idle-5
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 2240
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 099cbb002d7289771abd0882478e4d64
+      internalID: -1986809333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-happy-0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1920
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bfa9df9171dceb67549f5b36ede4debd
+      internalID: -1006533961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-happy-1
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 1920
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 014a756e05c9b9633a7986bcdd69974e
+      internalID: 193803674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-happy-2
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 1920
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ddff58bb6347bc3a04db0a552227e387
+      internalID: -1382914043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-happy-3
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 1920
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 413913fad677b79586b0eb1eb10ad5bb
+      internalID: -768607998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-happy-4
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 1920
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e228a6f91f6bfe991e33969efe8aada
+      internalID: -1592473096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-happy-5
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 1920
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf361c65cf81c610ced2ae8ee2355d94
+      internalID: 1166260641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-cry-0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1600
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88eeec754df4d5820aaf2e8d8e17e1dc
+      internalID: 1983460692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-cry-1
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 1600
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 420b7c4caef5b13bbe0559193a48cbb8
+      internalID: -2018262710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-cry-2
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 1600
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b5ddd1d93e2e1db1935244b6cdbecbb
+      internalID: -1580773287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-cry-3
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 1600
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9aa66e381aa484e3896f9746a7468d9d
+      internalID: 1621031670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-cry-4
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 1600
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: edcf7dab11b18af71aa8beed89618fdd
+      internalID: -159375526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-cry-5
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 1600
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 775224a41fecf84066913e8976feec2d
+      internalID: 1611436067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-walk-0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1280
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25c4c92e20510e28d322d149ff97cc49
+      internalID: 1830029774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-walk-1
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 1280
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72302f102376a5400f0466c04903fbcc
+      internalID: 1607983637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-walk-2
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 1280
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 372625f096181b535cb49e75604f370e
+      internalID: 1980673537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-walk-3
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 1280
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13e75b884bcd6a4c788100740a348823
+      internalID: 869813674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-walk-4
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 1280
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8459fd3533221b6427c47db226f2cec7
+      internalID: 1327914155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-walk-5
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 1280
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: caa2e0814e238016fed3e85028e17868
+      internalID: 1944723369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-walk-6
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 1280
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ea21837c5f85a4af3e72d966345b845
+      internalID: 873848521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-walk-7
+      rect:
+        serializedVersion: 2
+        x: 2240
+        y: 1280
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2eef8f1090829cf949f319a4ebaebd0d
+      internalID: 908157401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-attack-0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 960
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 340dbf4ae0b829c3d8bcdd386e5aa45e
+      internalID: 61804830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-attack-1
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 960
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e18d2ffad63975b3ce9708c1fd4baae
+      internalID: -1078010599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-attack-2
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 960
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 770936df71ddb60a761b49b13c1b6a0f
+      internalID: 544612172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-attack-3
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 960
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4af71271ed6606e27263ff063994f6f6
+      internalID: 832097778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-attack-4
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 960
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53712f70c10a36ed3016612dc749f120
+      internalID: -564209602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-attack-5
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 960
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b8288f752d7b745f5e66ef73bd8e107
+      internalID: -1577789342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-jump-0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6848c3df20a044bc2286fb2d6bfd0af6
+      internalID: -441542704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-jump-1
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 640
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 657734520b92e2591e37671d5b7188e0
+      internalID: -2035386434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-jump-2
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 640
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5f690e488a244c0b078e6f7440deba6
+      internalID: 917530263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-jump-3
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 640
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4cfb13fdfada39c7d376af66fd2a221
+      internalID: 1220323393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-jump-4
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 640
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae564c534611e046bb3a848d413dcbca
+      internalID: 750754917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-jump-5
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 640
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a372c24175354c6fe6059dc3f0974a71
+      internalID: 1489970892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-hit-0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 320
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6726f787e8a0543566685d71c159edcb
+      internalID: 1754662338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-hit-1
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 320
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 525f1b92a028f74fd7cca041c2dcdcf5
+      internalID: -969997754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-hit-2
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 320
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7280beb1e7a02ce00a4c36c6fbdfc2ac
+      internalID: 1999152850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-hit-3
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 320
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8582205b4032bd1e014573419851825c
+      internalID: 1101996069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-hit-4
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 320
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac7ac4bdded89db58802ab270813c93d
+      internalID: 703332847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-hit-5
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 320
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c6f85e3909103e68e5924bf9f71e969
+      internalID: 1542676612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-hit-6
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 320
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea8c6db2ed5f013a564db649cc68b739
+      internalID: 1481231077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-hit-7
+      rect:
+        serializedVersion: 2
+        x: 2240
+        y: 320
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e501f0590bdee22d0843e704664d6158
+      internalID: 436774144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-death-0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e066d540be7664797bdfe2d3924079da
+      internalID: -1862654689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-death-1
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 887fad23c6c195f91668368093ad425e
+      internalID: 2120615784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-death-2
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be537330211da1db6a8ae0b7ad16490a
+      internalID: -2051894231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-death-3
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 0
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19742aee70be9878243941f3ae8a6092
+      internalID: -1093709318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-death-4
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 0
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47d39620f89d3d5ed04f9fc694f80396
+      internalID: -2110376141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-death-5
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 0
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 419b476e70b2cfaf89371f7811b9f8bb
+      internalID: -450330974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-death-6
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 0
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca24118fa2ce6d1cda7b13f1d64dfb57
+      internalID: 537124474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elephant-death-7
+      rect:
+        serializedVersion: 2
+        x: 2240
+        y: 0
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67f31f0b1889ab857bbcab693c7bfa6b
+      internalID: 1515429047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 48cab941159adfc42baec0125c04e806
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      elephant-attack-0: 61804830
+      elephant-attack-1: -1078010599
+      elephant-attack-2: 544612172
+      elephant-attack-3: 832097778
+      elephant-attack-4: -564209602
+      elephant-attack-5: -1577789342
+      elephant-cry-0: 1983460692
+      elephant-cry-1: -2018262710
+      elephant-cry-2: -1580773287
+      elephant-cry-3: 1621031670
+      elephant-cry-4: -159375526
+      elephant-cry-5: 1611436067
+      elephant-death-0: -1862654689
+      elephant-death-1: 2120615784
+      elephant-death-2: -2051894231
+      elephant-death-3: -1093709318
+      elephant-death-4: -2110376141
+      elephant-death-5: -450330974
+      elephant-death-6: 537124474
+      elephant-death-7: 1515429047
+      elephant-happy-0: -1006533961
+      elephant-happy-1: 193803674
+      elephant-happy-2: -1382914043
+      elephant-happy-3: -768607998
+      elephant-happy-4: -1592473096
+      elephant-happy-5: 1166260641
+      elephant-hit-0: 1754662338
+      elephant-hit-1: -969997754
+      elephant-hit-2: 1999152850
+      elephant-hit-3: 1101996069
+      elephant-hit-4: 703332847
+      elephant-hit-5: 1542676612
+      elephant-hit-6: 1481231077
+      elephant-hit-7: 436774144
+      elephant-idle-0: 1737026153
+      elephant-idle-1: 1300913223
+      elephant-idle-2: 1595550817
+      elephant-idle-3: -1339509318
+      elephant-idle-4: -116319403
+      elephant-idle-5: -1986809333
+      elephant-jump-0: -441542704
+      elephant-jump-1: -2035386434
+      elephant-jump-2: 917530263
+      elephant-jump-3: 1220323393
+      elephant-jump-4: 750754917
+      elephant-jump-5: 1489970892
+      elephant-walk-0: 1830029774
+      elephant-walk-1: 1607983637
+      elephant-walk-2: 1980673537
+      elephant-walk-3: 869813674
+      elephant-walk-4: 1327914155
+      elephant-walk-5: 1944723369
+      elephant-walk-6: 873848521
+      elephant-walk-7: 908157401
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 430490
+  packageName: Little Monsters - Character Pack 01
+  packageVersion: 1.0.0
+  assetPath: Assets/RubysGameStudio/Monster Atelier/Little Monsters/Character Pack 1/Source/elephant/elephant-atlas-v4.png
+  uploadId: 1053994

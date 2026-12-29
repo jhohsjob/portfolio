@@ -46,8 +46,20 @@ public static class BattleSandboxSceneCreator
         var sandbox = new GameObject("BattleSandbox").AddComponent<BattleSandbox>();
         sandbox.battleScene = Object.FindAnyObjectByType<BattleScene>();
         sandbox.mercenary = FindAll<MercenaryDefinition>().Where(x => x.skillTreeDefinition != null).OrderBy(x => x.Id).FirstOrDefault();
-        sandbox.map = FindAll<MapDefinition>().OrderBy(x => x.name).Select(x => x.map).FirstOrDefault(x => x != null);
-        sandbox.mapLevels = FindAll<MapLevelDefinition>().Where(x => x.name == "Test").ToList();
+        sandbox.map = FindAll<StageDefinition>().OrderBy(x => x.name).Select(x => x.map).FirstOrDefault(x => x != null);
+        sandbox.phases = new List<MapPhase>
+        {
+            new MapPhase
+            {
+                spawnDefinition = FindAll<SpawnDefinition>().FirstOrDefault(x => x.name == "Test"),
+                bosses = FindAll<MonsterDefinition>()
+                    .Where(x => x.grade == MonsterGrade.Boss)
+                    .OrderBy(x => x.Id)
+                    .Take(1)
+                    .Select(x => new BossSpawnEntry { boss = x, delay = 1f })
+                    .ToList(),
+            },
+        };
         sandbox.elements = FindAll<ElementDefinition>().OrderBy(x => x.Id).ToList();
         sandbox.synergies = FindAll<ElementSynergyDefinition>().OrderBy(x => x.Id).ToList();
 

@@ -36,8 +36,6 @@ public class ActorWorld : MonoBehaviour
 
     public IActorSpawner actorSpawner => _actorSpawner;
 
-    private MapLevel _mapLevel;
-
     private readonly List<PendingBoss> _pendingBosses = new();
 
     public void Init(Deps deps)
@@ -62,6 +60,13 @@ public class ActorWorld : MonoBehaviour
         _mapLevelManager.Init(deps.battleState, deps.stage);
 
         transform.position = new Vector3(-1000f, -1000f, -1000f);
+
+#if DEBUG_MODE
+        EventHelper.AddEventListener(EventName.DebugKillAll, OnDebugKillAll);
+        EventHelper.AddEventListener(EventName.DebugSpawnBoss, OnDebugSpawnBoss);
+        EventHelper.AddEventListener(EventName.DebugBossHalfHp, OnDebugBossHalfHp);
+        EventHelper.AddEventListener(EventName.DebugNextMapLevel, OnDebugNextMapLevel);
+#endif
     }
 
     /// <summary> BattleContext가 만들어진 뒤 BattleSession이 호출한다. 몬스터 스킬이 전투 환경을 쓴다. </summary>
@@ -89,7 +94,7 @@ public class ActorWorld : MonoBehaviour
     private void Bind()
     {
         _mapLevelManager.OnSpawn += HandleSpawn;
-        _mapLevelManager.OnLevelChanged += HandleLevelChanged;
+        _mapLevelManager.OnPhaseChanged += HandlePhaseChanged;
     }
 
     public Transform GetNearestEnemy(Vector3 origin, Vector3 forward, float searchRadius, float searchAngle)
@@ -127,47 +132,56 @@ public class ActorWorld : MonoBehaviour
         for (int i = 0; i < count; i++)
         {
             var enemy = _enemySpawner.Spawn(HandleEnemyReturn);
-            enemy?.SetElementMark(_dropItemSpawner.GetDominantElement(_mapLevel.level, enemy.roleId));
+            enemy?.SetElementMark(_dropItemSpawner.GetDominantElement(enemy.spawnDefinition, enemy.roleId));
         }
     }
 
-    private void HandleLevelChanged(MapLevel level)
+    private void HandlePhaseChanged(MapPhase phase)
     {
-        _mapLevel = level;
-
-        _enemySpawner.SetSpawnList(level);
-        _dropItemSpawner.SetSpawnList(level);
-        Preload(level);
-        ScheduleBosses(level);
+        _enemySpawner.SetSpawnList(phase.spawnDefinition);
+        Preload(phase);
+        ScheduleBosses(phase);
     }
 
-    private void Preload(MapLevel mapLevel)
+    private void Preload(MapPhase phase)
     {
-        foreach (var spawnInfo in mapLevel.spawnInfos)
+        if (phase.spawnDefinition != null)
         {
-            var monster = _deps.monsterCatalog.GetMonsterById(spawnInfo.roleId);
-            _actorSpawner.InitPool(monster);
-
-            foreach (var dropItemRoleId in spawnInfo.dropItemRoleIds)
+            foreach (var entry in phase.spawnDefinition.enemyEntries)
             {
-                var dropItem = _deps.dropItemCatalog.GetDropItemById(dropItemRoleId);
-                _actorSpawner.InitPool(dropItem);
+                if (entry.monster == null)
+                {
+                    continue;
+                }
+
+                _actorSpawner.InitPool(_deps.monsterCatalog.GetMonsterById(entry.id));
+
+                foreach (var drop in entry.dropItemEntries)
+                {
+                    _actorSpawner.InitPool(_deps.dropItemCatalog.GetDropItemById(drop.id));
+                }
             }
         }
 
-        foreach (var boss in mapLevel.bossSpawns)
+        foreach (var entry in phase.bosses)
         {
-            _actorSpawner.InitPool(_deps.monsterCatalog.GetMonsterById(boss.roleId));
+            if (entry?.boss != null)
+            {
+                _actorSpawner.InitPool(_deps.monsterCatalog.GetMonsterById(entry.boss.Id));
+            }
         }
     }
 
     #region Boss
 
-    private void ScheduleBosses(MapLevel level)
+    private void ScheduleBosses(MapPhase phase)
     {
-        foreach (var boss in level.bossSpawns)
+        foreach (var entry in phase.bosses)
         {
-            _pendingBosses.Add(new PendingBoss { roleId = boss.roleId, timer = boss.delay });
+            if (entry?.boss != null)
+            {
+                _pendingBosses.Add(new PendingBoss { roleId = entry.boss.Id, timer = entry.delay });
+            }
         }
     }
 
@@ -209,7 +223,7 @@ public class ActorWorld : MonoBehaviour
             return;
         }
 
-        _dropItemSpawner.Spawn(_mapLevel.level, enemy, HandleDropItemReturn);
+        _dropItemSpawner.Spawn(enemy, HandleDropItemReturn);
 
         _enemySpawner.Return(enemy);
     }
@@ -225,4 +239,65 @@ public class ActorWorld : MonoBehaviour
             _dropItemSpawner.Return(element);
         }
     }
+
+#if DEBUG_MODE
+    public int debugEnemyCount => _enemySpawner.enemies.Count;
+    public string debugPhase => _mapLevelManager.debugPhase;
+
+    private void OnDestroy()
+    {
+        EventHelper.RemoveEventListener(EventName.DebugKillAll, OnDebugKillAll);
+        EventHelper.RemoveEventListener(EventName.DebugSpawnBoss, OnDebugSpawnBoss);
+        EventHelper.RemoveEventListener(EventName.DebugBossHalfHp, OnDebugBossHalfHp);
+        EventHelper.RemoveEventListener(EventName.DebugNextMapLevel, OnDebugNextMapLevel);
+    }
+
+    private void OnDebugKillAll(object sender, object data)
+    {
+        if (_deps.battleState.IsRunning() == false) return;
+
+        // 죽으면 원본 목록에서 빠지므로 복사본을 순회한다
+        foreach (var enemy in new List<Enemy>(_enemySpawner.enemies))
+        {
+            enemy.BeHit(float.MaxValue);
+        }
+    }
+
+    private void OnDebugSpawnBoss(object sender, object data)
+    {
+        if (_deps.battleState.IsRunning() == false) return;
+
+        foreach (var monster in _deps.monsterCatalog.list)
+        {
+            if (monster.grade != MonsterGrade.Boss) continue;
+
+            _actorSpawner.InitPool(monster);
+            var boss = _enemySpawner.Spawn(monster.Id, HandleEnemyReturn);
+            if (boss != null)
+            {
+                EventHelper.Send(EventName.BossSpawned, this, boss);
+            }
+            return;
+        }
+    }
+
+    private void OnDebugBossHalfHp(object sender, object data)
+    {
+        if (_deps.battleState.IsRunning() == false) return;
+
+        foreach (var enemy in _enemySpawner.enemies)
+        {
+            if (enemy.grade != MonsterGrade.Boss) continue;
+
+            var hp = enemy.GetHpData();
+            float damage = hp.remainHp - hp.maxHp * 0.49f;
+            if (damage > 0f) enemy.BeHit(damage);
+        }
+    }
+
+    private void OnDebugNextMapLevel(object sender, object data)
+    {
+        if (_deps.battleState.IsRunning()) _mapLevelManager.DebugNextLevel();
+    }
+#endif
 }

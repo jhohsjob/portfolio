@@ -14,9 +14,14 @@ public class UIDebug : MonoBehaviour
     private Rect _windowRect;
     private bool _positioned;
     private bool _consoleOpen;
+    private bool _confirmReset;
 
     public event Action onClickAddUserExp;
     public event Action onClickAddGold;
+    public event Action onClickAddGem;
+    public event Action onClickUnlockAll;
+    public event Action onClickAddShard;
+    public event Action onClickResetSave;
 
     private void Awake()
     {
@@ -48,6 +53,7 @@ public class UIDebug : MonoBehaviour
         if (GUILayout.Button(_consoleOpen ? "Close" : "Open", GUILayout.Height(ButtonHeight)))
         {
             _consoleOpen = !_consoleOpen;
+            _confirmReset = false;
             _windowRect.height = 0f;    // 내용에 맞춰 높이를 다시 계산
         }
 
@@ -61,6 +67,31 @@ public class UIDebug : MonoBehaviour
             if (GUILayout.Button("Add Gold", GUILayout.Height(ButtonHeight)))
             {
                 onClickAddGold?.Invoke();
+            }
+
+            if (GUILayout.Button("Add Gem", GUILayout.Height(ButtonHeight)))
+            {
+                onClickAddGem?.Invoke();
+            }
+
+            if (GUILayout.Button("Unlock All Mercs", GUILayout.Height(ButtonHeight)))
+            {
+                onClickUnlockAll?.Invoke();
+            }
+
+            if (GUILayout.Button("Add Shard x10", GUILayout.Height(ButtonHeight)))
+            {
+                onClickAddShard?.Invoke();
+            }
+
+            // 실수로 지우지 않도록 두 번 눌러야 초기화한다
+            if (GUILayout.Button(_confirmReset ? "Confirm Reset?" : "Reset Save", GUILayout.Height(ButtonHeight)))
+            {
+                if (_confirmReset)
+                {
+                    onClickResetSave?.Invoke();
+                }
+                _confirmReset = !_confirmReset;
             }
         }
 

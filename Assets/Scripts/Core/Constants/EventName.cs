@@ -16,4 +16,11 @@ public static class EventName
 
     public static readonly string ElementSkillPreview = "ElementSkillPreview";
     public static readonly string BossSpawned = "BossSpawned";
+
+#if DEBUG_MODE
+    public static readonly string DebugKillAll = "DebugKillAll";
+    public static readonly string DebugSpawnBoss = "DebugSpawnBoss";
+    public static readonly string DebugBossHalfHp = "DebugBossHalfHp";
+    public static readonly string DebugNextMapLevel = "DebugNextMapLevel";
+#endif
 }

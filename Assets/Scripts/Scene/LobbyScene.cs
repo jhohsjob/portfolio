@@ -75,7 +75,9 @@ public class LobbyScene : MonoBehaviour
         _uiDebug = new GameObject("UIDebug").AddComponent<UIDebug>();
         _uiDebug.Initialize(new UIDebugPresenter.Deps
         {
-            user = _deps.user
+            user = _deps.user,
+            mercenaryService = _deps.mercenaryService,
+            sceneService = _deps.sceneService,
         });
 #endif
     }

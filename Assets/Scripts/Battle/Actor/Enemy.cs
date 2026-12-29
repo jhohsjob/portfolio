@@ -13,6 +13,12 @@ public class Enemy : Actor<Monster>
     public Vector3 diePos => _diePos;
 
     private float _damage = 1f;
+
+    /// <summary> 스폰 당시의 드롭 테이블. 페이즈가 바뀌어도 유지된다 </summary>
+    public SpawnDefinition spawnDefinition { get; private set; }
+
+    public void SetSpawnDefinition(SpawnDefinition definition) => spawnDefinition = definition;
+
     private float _nextHitTime;
 
     public override bool receiveTriggerStay => true;

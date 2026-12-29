@@ -132,6 +132,30 @@ public class MockGameServer : IGameServer, IMockServerSetup
     {
         return _userHandler.DebugAddGoldAsync();
     }
+
+    public Task<DebugAddGemResponse> DebugAddGemAsync()
+    {
+        return _userHandler.DebugAddGemAsync();
+    }
+
+    public async Task<List<MercenaryPVO>> DebugUnlockAllMercenariesAsync()
+    {
+        // GetMercenariesAsync는 복사본이라 순회 중에 저장해도 안전하다
+        foreach (var pvo in await _mercenaryService.GetMercenariesAsync())
+        {
+            if (pvo.isOwned == false) await _mercenaryService.AcquireAsync(pvo.id);
+        }
+        return await _mercenaryService.GetMercenariesAsync();
+    }
+
+    public async Task<List<MercenaryPVO>> DebugAddShardAsync(int amount)
+    {
+        foreach (var pvo in await _mercenaryService.GetMercenariesAsync())
+        {
+            if (pvo.isOwned) await _mercenaryService.AddShard(pvo.id, amount);
+        }
+        return await _mercenaryService.GetMercenariesAsync();
+    }
 #endif
 
     #endregion

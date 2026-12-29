@@ -170,4 +170,18 @@ public class MercenaryService : IDisposable
 
         return response.result;
     }
+
+#if DEBUG_MODE
+    public async Task DebugUnlockAll() => ApplyAll(await _gameServer.DebugUnlockAllMercenariesAsync());
+
+    public async Task DebugAddShard(int amount) => ApplyAll(await _gameServer.DebugAddShardAsync(amount));
+
+    private void ApplyAll(List<MercenaryPVO> pvos)
+    {
+        foreach (var pvo in pvos)
+        {
+            _catalog.ApplyPVO(pvo);
+        }
+    }
+#endif
 }

@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 
@@ -8,19 +7,19 @@ public class MapLevelManager : MonoBehaviour
 {
     private IBattleState _battleState;
 
-    private Dictionary<int, MapLevel> _mapLevels = new Dictionary<int, MapLevel>();
-
-    private MapLevel _currentMapLevel = null;
+    private IReadOnlyList<MapPhase> _phases;
+    private int _phaseIndex;
+    private MapPhase _currentPhase;
     private float _spawnTime = 0f;
 
     private float _spawnTimer = 0f;
-    private int _expCount = 0;
+    private int _waveCount = 0;
 
     private Transform _mapOriginal;
     public Transform mapOriginal => _mapOriginal;
 
     public event Action<int> OnSpawn;
-    public event Action<MapLevel> OnLevelChanged;
+    public event Action<MapPhase> OnPhaseChanged;
 
     void Update()
     {
@@ -32,14 +31,9 @@ public class MapLevelManager : MonoBehaviour
             {
                 _spawnTimer = 0f;
 
-                //for (int i = 0; i < _currentMapLevel.spawnCount; i++)
-                //{
-                //    _enemyManager.Spawn();
-                //}
+                OnSpawn?.Invoke(_currentPhase.spawnCount);
 
-                OnSpawn?.Invoke(_currentMapLevel.spawnCount);
-
-                CheckNextLevel();
+                CheckNextPhase();
             }
         }
     }
@@ -49,45 +43,49 @@ public class MapLevelManager : MonoBehaviour
     {
         _battleState = battleState;
 
-        MapDefinition map = stage.mapDefinition;
+        _phases = stage.phases;
+        _mapOriginal = stage.map;
 
-        var datas = map.levelDefinitions;
-        for (int i = 0; i < datas.Count; i++)
+        if (_phases == null || _phases.Count == 0)
         {
-            var nextData = i < datas.Count - 1 ? datas[i + 1] : null;
-            _mapLevels.Add(datas[i].level, new MapLevel(datas[i], nextData));
-        }
-
-        _mapOriginal = map.map;
-
-        SetCurrentMap(_mapLevels.First().Value);
-    }
-
-    private void CheckNextLevel()
-    {
-        _expCount++;
-
-        if (_currentMapLevel.levelupCount == -1)
-        {
+            Debug.LogError($"[MapLevelManager] '{stage.name}' 스테이지에 페이즈가 없습니다.");
+            _battleState = null;
             return;
         }
 
-        if (_expCount >= _currentMapLevel.levelupCount)
-        {
-            if (_mapLevels.TryGetValue(_currentMapLevel.nextLevel, out var next))
-            {
-                SetCurrentMap(next);
+        SetPhase(0);
+    }
 
-                // EventHelper.Send(EventName.MapLevelUp, this, _currentMapLevel);
-            }
+    private void CheckNextPhase()
+    {
+        _waveCount++;
+
+        bool hasNext = _phaseIndex + 1 < _phases.Count;
+        if (hasNext && _currentPhase.waveCount > 0 && _waveCount >= _currentPhase.waveCount)
+        {
+            SetPhase(_phaseIndex + 1);
         }
     }
 
-    private void SetCurrentMap(MapLevel mapLevel)
+    private void SetPhase(int index)
     {
-        _currentMapLevel = mapLevel;
-        _spawnTime = _currentMapLevel.respawnTime;
+        _phaseIndex = index;
+        _currentPhase = _phases[index];
+        _waveCount = 0;
+        _spawnTime = _currentPhase.respawnTime;
 
-        OnLevelChanged?.Invoke(mapLevel);
+        OnPhaseChanged?.Invoke(_currentPhase);
     }
+
+#if DEBUG_MODE
+    public string debugPhase => _phases == null ? "-" : $"{_phaseIndex + 1} / {_phases.Count}";
+
+    public void DebugNextLevel()
+    {
+        if (_phases != null && _phaseIndex + 1 < _phases.Count)
+        {
+            SetPhase(_phaseIndex + 1);
+        }
+    }
+#endif
 }

@@ -1,0 +1,2306 @@
+fileFormatVersion: 2
+guid: b2f1cc2fc4d5b414ba8a88bf11e54dc4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5001727804457443896
+    second: cat-atlas-v4_0
+  - first:
+      213: 3517347088549163111
+    second: cat-atlas-v4_1
+  - first:
+      213: 3227834058423941429
+    second: cat-atlas-v4_2
+  - first:
+      213: -5422039951090795511
+    second: cat-atlas-v4_3
+  - first:
+      213: 3708609627484816028
+    second: cat-atlas-v4_4
+  - first:
+      213: 8030499724141186428
+    second: cat-atlas-v4_5
+  - first:
+      213: -276193116518068352
+    second: cat-atlas-v4_6
+  - first:
+      213: -2828419674498689506
+    second: cat-atlas-v4_7
+  - first:
+      213: 7094617738633998144
+    second: cat-atlas-v4_8
+  - first:
+      213: 6552343247409373539
+    second: cat-atlas-v4_9
+  - first:
+      213: -3560613386142153038
+    second: cat-atlas-v4_10
+  - first:
+      213: 6826841276148101171
+    second: cat-atlas-v4_11
+  - first:
+      213: -4018963040100553439
+    second: cat-atlas-v4_12
+  - first:
+      213: 9061119119839539904
+    second: cat-atlas-v4_13
+  - first:
+      213: -1686251893268581663
+    second: cat-atlas-v4_14
+  - first:
+      213: -6961847005330050985
+    second: cat-atlas-v4_15
+  - first:
+      213: 4365210825072072280
+    second: cat-atlas-v4_16
+  - first:
+      213: 7736607365102419841
+    second: cat-atlas-v4_17
+  - first:
+      213: -6415271929225199162
+    second: cat-atlas-v4_18
+  - first:
+      213: 4305895603742912134
+    second: cat-atlas-v4_19
+  - first:
+      213: -224914691658631314
+    second: cat-atlas-v4_20
+  - first:
+      213: -7635225247072410324
+    second: cat-atlas-v4_21
+  - first:
+      213: -2934583984383879923
+    second: cat-atlas-v4_22
+  - first:
+      213: 6998463604236803479
+    second: cat-atlas-v4_23
+  - first:
+      213: -8532473516043254028
+    second: cat-atlas-v4_24
+  - first:
+      213: 6729346245731454017
+    second: cat-atlas-v4_25
+  - first:
+      213: -4250103245201601028
+    second: cat-atlas-v4_26
+  - first:
+      213: -7156908631075201358
+    second: cat-atlas-v4_27
+  - first:
+      213: -1090503427297536328
+    second: cat-atlas-v4_28
+  - first:
+      213: -9217310785020111290
+    second: cat-atlas-v4_29
+  - first:
+      213: 2643712536434793139
+    second: cat-atlas-v4_30
+  - first:
+      213: -4787354542271872758
+    second: cat-atlas-v4_31
+  - first:
+      213: 6875548547807027988
+    second: cat-atlas-v4_32
+  - first:
+      213: -7662715916384562978
+    second: cat-atlas-v4_33
+  - first:
+      213: 8060824533087893521
+    second: cat-atlas-v4_34
+  - first:
+      213: -6534161337922788461
+    second: cat-atlas-v4_35
+  - first:
+      213: 1365065576103463367
+    second: cat-atlas-v4_36
+  - first:
+      213: -848611312604272208
+    second: cat-atlas-v4_37
+  - first:
+      213: -4934041229039263488
+    second: cat-atlas-v4_38
+  - first:
+      213: -286259195255896415
+    second: cat-atlas-v4_39
+  - first:
+      213: 7688009411832679887
+    second: cat-atlas-v4_40
+  - first:
+      213: 6161429327943850680
+    second: cat-atlas-v4_41
+  - first:
+      213: -6843170121316802480
+    second: cat-atlas-v4_42
+  - first:
+      213: -3891765895265870044
+    second: cat-atlas-v4_43
+  - first:
+      213: 3881322439674594431
+    second: cat-atlas-v4_44
+  - first:
+      213: -4521140640277091387
+    second: cat-atlas-v4_45
+  - first:
+      213: 4994488378104196712
+    second: cat-atlas-v4_46
+  - first:
+      213: 8956549038407351516
+    second: cat-atlas-v4_47
+  - first:
+      213: -2243917718443027452
+    second: cat-atlas-v4_48
+  - first:
+      213: 5224111135712384949
+    second: cat-atlas-v4_49
+  - first:
+      213: 1769593228162193375
+    second: cat-atlas-v4_50
+  - first:
+      213: -5333093134172695754
+    second: cat-atlas-v4_51
+  - first:
+      213: 5979531972643729667
+    second: cat-atlas-v4_52
+  - first:
+      213: -5414578330602157272
+    second: cat-atlas-v4_53
+  - first:
+      213: -6083721778043796315
+    second: cat-atlas-v4_54
+  - first:
+      213: 7466302955363121841
+    second: cat-atlas-v4_55
+  - first:
+      213: -6665359930738649820
+    second: cat-atlas-v4_56
+  - first:
+      213: 2189847787701191729
+    second: cat-atlas-v4_57
+  - first:
+      213: 1373590015328502706
+    second: cat-atlas-v4_58
+  - first:
+      213: -1313222926723164952
+    second: cat-atlas-v4_59
+  - first:
+      213: -4966191774399161489
+    second: cat-atlas-v4_60
+  - first:
+      213: -8146181350888676007
+    second: cat-atlas-v4_61
+  - first:
+      213: -8904045271081144071
+    second: cat-atlas-v4_62
+  - first:
+      213: -8276839016352520127
+    second: cat-atlas-v4_63
+  - first:
+      213: -5614961359735159431
+    second: cat-atlas-v4_64
+  - first:
+      213: 8089944854663788747
+    second: cat-atlas-v4_65
+  - first:
+      213: 5226155307817970012
+    second: cat-atlas-v4_66
+  - first:
+      213: 6781126831724677503
+    second: cat-atlas-v4_67
+  - first:
+      213: -4941910405725390011
+    second: cat-atlas-v4_68
+  - first:
+      213: -4371302755160166984
+    second: cat-atlas-v4_69
+  - first:
+      213: 8605144622825935618
+    second: cat-atlas-v4_70
+  - first:
+      213: 665650972460349739
+    second: cat-atlas-v4_71
+  - first:
+      213: -7778764472365588968
+    second: cat-atlas-v4_72
+  - first:
+      213: -912457173597657448
+    second: cat-atlas-v4_73
+  - first:
+      213: -1004021330507416137
+    second: cat-atlas-v4_74
+  - first:
+      213: 7210980155611201916
+    second: cat-atlas-v4_75
+  - first:
+      213: -1192855538726689396
+    second: cat-atlas-v4_76
+  - first:
+      213: -8640205941120106567
+    second: cat-atlas-v4_77
+  - first:
+      213: 1975162979956360709
+    second: cat-atlas-v4_78
+  - first:
+      213: -5797728426951830749
+    second: cat-atlas-v4_79
+  - first:
+      213: -8416885811889952172
+    second: cat-atlas-v4_80
+  - first:
+      213: -804372502219927387
+    second: cat-atlas-v4_81
+  - first:
+      213: 3990428333641218814
+    second: cat-atlas-v4_82
+  - first:
+      213: -1629453923440425303
+    second: cat-atlas-v4_83
+  - first:
+      213: 2173288240166618461
+    second: cat-atlas-v4_84
+  - first:
+      213: 7998332245772243711
+    second: cat-atlas-v4_85
+  - first:
+      213: 7981967584383200134
+    second: cat-atlas-v4_86
+  - first:
+      213: -8379886566979026196
+    second: cat-atlas-v4_87
+  - first:
+      213: 7880944571646191818
+    second: cat-atlas-v4_88
+  - first:
+      213: 2743065221017806244
+    second: cat-atlas-v4_89
+  - first:
+      213: -2980640891275905128
+    second: cat-atlas-v4_90
+  - first:
+      213: -990077589660520401
+    second: cat-atlas-v4_91
+  - first:
+      213: -6249053523892268825
+    second: cat-atlas-v4_92
+  - first:
+      213: 167779234849055002
+    second: cat-atlas-v4_93
+  - first:
+      213: -7186967743649059734
+    second: cat-atlas-v4_94
+  - first:
+      213: 2040550369036075174
+    second: cat-atlas-v4_95
+  - first:
+      213: 7171668335226936884
+    second: cat-atlas-v4_96
+  - first:
+      213: 8395782129976065633
+    second: cat-atlas-v4_97
+  - first:
+      213: -3294763862243602676
+    second: cat-atlas-v4_98
+  - first:
+      213: -5942792223512426312
+    second: cat-atlas-v4_99
+  - first:
+      213: 4252938184593842637
+    second: cat-atlas-v4_100
+  - first:
+      213: 5269884759515067139
+    second: cat-atlas-v4_101
+  - first:
+      213: -6145479321838617684
+    second: cat-atlas-v4_102
+  - first:
+      213: -6915435318603742526
+    second: cat-atlas-v4_103
+  - first:
+      213: -2681912126838277025
+    second: cat-atlas-v4_104
+  - first:
+      213: -5051360498756041405
+    second: cat-atlas-v4_105
+  - first:
+      213: 8128126601663447343
+    second: cat-atlas-v4_106
+  - first:
+      213: 3554808594132077318
+    second: cat-atlas-v4_107
+  - first:
+      213: 5106826327226894429
+    second: cat-atlas-v4_108
+  - first:
+      213: 3578709955848487444
+    second: cat-atlas-v4_109
+  - first:
+      213: -4076046668775851848
+    second: cat-atlas-v4_110
+  - first:
+      213: -1023576435532495101
+    second: cat-atlas-v4_111
+  - first:
+      213: 5311366735049892484
+    second: cat-atlas-v4_112
+  - first:
+      213: 6700911906886258677
+    second: cat-atlas-v4_113
+  - first:
+      213: -3532668878295417283
+    second: cat-atlas-v4_114
+  - first:
+      213: 1871983346285571948
+    second: cat-atlas-v4_115
+  - first:
+      213: 5561896033579255807
+    second: cat-atlas-v4_116
+  - first:
+      213: 3085127233096540080
+    second: cat-atlas-v4_117
+  - first:
+      213: -2024529876789214410
+    second: cat-atlas-v4_118
+  - first:
+      213: 1139577522987256003
+    second: cat-atlas-v4_119
+  - first:
+      213: 7385706114546626892
+    second: cat-atlas-v4_120
+  - first:
+      213: -357606337338973373
+    second: cat-atlas-v4_121
+  - first:
+      213: -3645001354259385246
+    second: cat-atlas-v4_122
+  - first:
+      213: -739020376249047669
+    second: cat-atlas-v4_123
+  - first:
+      213: 1064012587156904817
+    second: cat-atlas-v4_124
+  - first:
+      213: 2391221943316051753
+    second: cat-atlas-v4_125
+  - first:
+      213: 7053932212498160368
+    second: cat-atlas-v4_126
+  - first:
+      213: -2868234934370388308
+    second: cat-atlas-v4_127
+  - first:
+      213: -4333636867960285002
+    second: cat-atlas-v4_128
+  - first:
+      213: 397444008556402209
+    second: cat-atlas-v4_129
+  - first:
+      213: 911774109188522569
+    second: cat-atlas-v4_130
+  - first:
+      213: 8340893629954787002
+    second: cat-atlas-v4_131
+  - first:
+      213: -7715906542632014281
+    second: cat-atlas-v4_132
+  - first:
+      213: -8872241156923572823
+    second: cat-atlas-v4_133
+  - first:
+      213: -7472455912944316797
+    second: cat-atlas-v4_134
+  - first:
+      213: -1864330624106539488
+    second: cat-atlas-v4_135
+  - first:
+      213: -1753344478773170182
+    second: cat-atlas-v4_136
+  - first:
+      213: -5937741933152802654
+    second: cat-atlas-v4_137
+  - first:
+      213: -4505135806536303400
+    second: cat-atlas-v4_138
+  - first:
+      213: -1741646082022400274
+    second: cat-atlas-v4_139
+  - first:
+      213: -9210847416372121743
+    second: cat-atlas-v4_140
+  - first:
+      213: 3303437637862907081
+    second: cat-atlas-v4_141
+  - first:
+      213: -9067355118279718639
+    second: cat-atlas-v4_142
+  - first:
+      213: -1533785938117559112
+    second: cat-atlas-v4_143
+  - first:
+      213: 1352527096449314721
+    second: cat-atlas-v4_144
+  - first:
+      213: -4075450301021577524
+    second: cat-atlas-v4_145
+  - first:
+      213: 1809974075927119892
+    second: cat-atlas-v4_146
+  - first:
+      213: 3974603234148256932
+    second: cat-atlas-v4_147
+  - first:
+      213: 8608318188055776306
+    second: cat-atlas-v4_148
+  - first:
+      213: -3495363263104709876
+    second: cat-atlas-v4_149
+  - first:
+      213: 5048104531725516880
+    second: cat-atlas-v4_150
+  - first:
+      213: 2659831339097941926
+    second: cat-atlas-v4_151
+  - first:
+      213: 5331018454404992561
+    second: cat-atlas-v4_152
+  - first:
+      213: -749047601806943858
+    second: cat-atlas-v4_153
+  - first:
+      213: -4038262127957676597
+    second: cat-atlas-v4_154
+  - first:
+      213: -960745521871703296
+    second: cat-atlas-v4_155
+  - first:
+      213: -936917617027533160
+    second: cat-atlas-v4_156
+  - first:
+      213: -4166728866059267372
+    second: cat-atlas-v4_157
+  - first:
+      213: -1627161442249207292
+    second: cat-atlas-v4_158
+  - first:
+      213: 982162735962944259
+    second: cat-atlas-v4_159
+  - first:
+      213: 8990068736041782795
+    second: cat-atlas-v4_160
+  - first:
+      213: -7211118518077342902
+    second: cat-atlas-v4_161
+  - first:
+      213: 4396343701012075048
+    second: cat-atlas-v4_162
+  - first:
+      213: -7075467927102064929
+    second: cat-atlas-v4_163
+  - first:
+      213: -6756829613628633734
+    second: cat-atlas-v4_164
+  - first:
+      213: -2096871474623446756
+    second: cat-atlas-v4_165
+  - first:
+      213: -4372803711623821202
+    second: cat-atlas-v4_166
+  - first:
+      213: -254542387905534500
+    second: cat-atlas-v4_167
+  - first:
+      213: -7196541472740607542
+    second: cat-atlas-v4_168
+  - first:
+      213: -332017135592653897
+    second: cat-atlas-v4_169
+  - first:
+      213: 7337376238335418051
+    second: cat-atlas-v4_170
+  - first:
+      213: -1752783028968907757
+    second: cat-atlas-v4_171
+  - first:
+      213: -3108771874329881495
+    second: cat-atlas-v4_172
+  - first:
+      213: -6976767484843273128
+    second: cat-atlas-v4_173
+  - first:
+      213: 1769822843158476445
+    second: cat-atlas-v4_174
+  - first:
+      213: -4960567758494624210
+    second: cat-atlas-v4_175
+  - first:
+      213: 6226672482716878359
+    second: cat-atlas-v4_176
+  - first:
+      213: -263051202872246102
+    second: cat-atlas-v4_177
+  - first:
+      213: 1536324965183230839
+    second: cat-atlas-v4_178
+  - first:
+      213: -5679870307735331784
+    second: cat-atlas-v4_179
+  - first:
+      213: 4878175287742132250
+    second: cat-atlas-v4_180
+  - first:
+      213: -2280192132572080993
+    second: cat-atlas-v4_181
+  - first:
+      213: -2563546263115429079
+    second: cat-atlas-v4_182
+  - first:
+      213: -1360840514848458879
+    second: cat-atlas-v4_183
+  - first:
+      213: -210794873207973573
+    second: cat-atlas-v4_184
+  - first:
+      213: -4251002262154539366
+    second: cat-atlas-v4_185
+  - first:
+      213: 9165094645629289419
+    second: cat-atlas-v4_186
+  - first:
+      213: 4570691455179095262
+    second: cat-atlas-v4_187
+  - first:
+      213: -8875073352554392177
+    second: cat-atlas-v4_188
+  - first:
+      213: -7208596661589329199
+    second: cat-atlas-v4_189
+  - first:
+      213: -3516019998308119016
+    second: cat-atlas-v4_190
+  - first:
+      213: -903469851528909610
+    second: cat-atlas-v4_191
+  - first:
+      213: 7109858156857591291
+    second: cat-atlas-v4_192
+  - first:
+      213: 1386552022305310452
+    second: cat-atlas-v4_193
+  - first:
+      213: -8987713224997586846
+    second: cat-atlas-v4_194
+  - first:
+      213: 4258768099094108378
+    second: cat-atlas-v4_195
+  - first:
+      213: -393665219342227696
+    second: cat-atlas-v4_196
+  - first:
+      213: 6451897486360722709
+    second: cat-atlas-v4_197
+  - first:
+      213: -6030902236994864480
+    second: cat-atlas-v4_198
+  - first:
+      213: -8202330583644561291
+    second: cat-atlas-v4_199
+  - first:
+      213: 1138493326800769194
+    second: cat-atlas-v4_200
+  - first:
+      213: 8513658983301177527
+    second: cat-atlas-v4_201
+  - first:
+      213: -8819476275291869371
+    second: cat-atlas-v4_202
+  - first:
+      213: 8560015736304614767
+    second: cat-atlas-v4_203
+  - first:
+      213: -1831572685395172255
+    second: cat-atlas-v4_204
+  - first:
+      213: 5213641974983213312
+    second: cat-atlas-v4_205
+  - first:
+      213: 832577405950246050
+    second: cat-atlas-v4_206
+  - first:
+      213: -3998117974997626293
+    second: cat-atlas-v4_207
+  - first:
+      213: -7278089227050929499
+    second: cat-atlas-v4_208
+  - first:
+      213: 5920931722020242015
+    second: cat-atlas-v4_209
+  - first:
+      213: 8244101943060794896
+    second: cat-atlas-v4_210
+  - first:
+      213: -5327700759867922458
+    second: cat-atlas-v4_211
+  - first:
+      213: 1943907482461901595
+    second: cat-atlas-v4_212
+  - first:
+      213: 7115994508574487175
+    second: cat-atlas-v4_213
+  - first:
+      213: 8704986890228914007
+    second: cat-atlas-v4_214
+  - first:
+      213: 6911475642782040187
+    second: cat-atlas-v4_215
+  - first:
+      213: 6208345910147519715
+    second: cat-atlas-v4_216
+  - first:
+      213: 5264352996776979476
+    second: cat-atlas-v4_217
+  - first:
+      213: 6310629318056174893
+    second: cat-atlas-v4_218
+  - first:
+      213: 2521862091453028262
+    second: cat-atlas-v4_219
+  - first:
+      213: -5381515078737516398
+    second: cat-atlas-v4_220
+  - first:
+      213: -1407730287473322687
+    second: cat-atlas-v4_221
+  - first:
+      213: -7191381912506186948
+    second: cat-atlas-v4_222
+  - first:
+      213: 7152632205756352421
+    second: cat-atlas-v4_223
+  - first:
+      213: -6352655123587922136
+    second: cat-atlas-v4_224
+  - first:
+      213: 7423823166893780352
+    second: cat-atlas-v4_225
+  - first:
+      213: -2714387535195043260
+    second: cat-atlas-v4_226
+  - first:
+      213: -4094508659577718217
+    second: cat-atlas-v4_227
+  - first:
+      213: -7181734049654773279
+    second: cat-atlas-v4_228
+  - first:
+      213: 2129415543466193800
+    second: cat-atlas-v4_229
+  - first:
+      213: 6467204976963588245
+    second: cat-atlas-v4_230
+  - first:
+      213: -144085419388095457
+    second: cat-atlas-v4_231
+  - first:
+      213: 8387953485197699685
+    second: cat-atlas-v4_232
+  - first:
+      213: -7105474763149057573
+    second: cat-atlas-v4_233
+  - first:
+      213: -6994450018005610674
+    second: cat-atlas-v4_234
+  - first:
+      213: 7657290366666562079
+    second: cat-atlas-v4_235
+  - first:
+      213: -4243842786606172791
+    second: cat-atlas-v4_236
+  - first:
+      213: -440982338347546824
+    second: cat-atlas-v4_237
+  - first:
+      213: 6431214203276539487
+    second: cat-atlas-v4_238
+  - first:
+      213: 6150821139795319121
+    second: cat-atlas-v4_239
+  - first:
+      213: -6004348400284962143
+    second: cat-atlas-v4_240
+  - first:
+      213: 4890968498558449097
+    second: cat-atlas-v4_241
+  - first:
+      213: 3874130641381316240
+    second: cat-atlas-v4_242
+  - first:
+      213: -9021202840115630689
+    second: cat-atlas-v4_243
+  - first:
+      213: -7552310283961069019
+    second: cat-atlas-v4_244
+  - first:
+      213: -2945592756488088676
+    second: cat-atlas-v4_245
+  - first:
+      213: 2733205041862642400
+    second: cat-atlas-v4_246
+  - first:
+      213: 42612381683603597
+    second: cat-atlas-v4_247
+  - first:
+      213: -1303487284780004374
+    second: cat-atlas-v4_248
+  - first:
+      213: -2524866005076792617
+    second: cat-atlas-v4_249
+  - first:
+      213: 6743120710180510447
+    second: cat-atlas-v4_250
+  - first:
+      213: 7584170221047040555
+    second: cat-atlas-v4_251
+  - first:
+      213: 8826783500647093219
+    second: cat-atlas-v4_252
+  - first:
+      213: 3322863689296782248
+    second: cat-atlas-v4_253
+  - first:
+      213: 894545564808279839
+    second: cat-atlas-v4_254
+  - first:
+      213: -6556512699795889689
+    second: cat-atlas-v4_255
+  - first:
+      213: -5517084544314052751
+    second: cat-atlas-v4_256
+  - first:
+      213: 213618257549450024
+    second: cat-atlas-v4_257
+  - first:
+      213: -5554469908738394820
+    second: cat-atlas-v4_258
+  - first:
+      213: 7321882331410432641
+    second: cat-atlas-v4_259
+  - first:
+      213: -2599953260288954120
+    second: cat-atlas-v4_260
+  - first:
+      213: 4199165520290382178
+    second: cat-atlas-v4_261
+  - first:
+      213: 4931352466671715284
+    second: cat-atlas-v4_262
+  - first:
+      213: -2966610138425615090
+    second: cat-atlas-v4_263
+  - first:
+      213: -5181726895413900196
+    second: cat-atlas-v4_264
+  - first:
+      213: -3432680833821256954
+    second: cat-atlas-v4_265
+  - first:
+      213: 3999397702971044042
+    second: cat-atlas-v4_266
+  - first:
+      213: -2507176988417366976
+    second: cat-atlas-v4_267
+  - first:
+      213: 4353281246592760376
+    second: cat-atlas-v4_268
+  - first:
+      213: 6895017988552298559
+    second: cat-atlas-v4_269
+  - first:
+      213: -496943411078033208
+    second: cat-atlas-v4_270
+  - first:
+      213: -8373979603175897271
+    second: cat-atlas-v4_271
+  - first:
+      213: 1757205161140988351
+    second: cat-atlas-v4_272
+  - first:
+      213: 7960217306943607172
+    second: cat-atlas-v4_273
+  - first:
+      213: 4047797533191480704
+    second: cat-atlas-v4_274
+  - first:
+      213: -1696149631393701501
+    second: cat-atlas-v4_275
+  - first:
+      213: 1772602091498314419
+    second: cat-atlas-v4_276
+  - first:
+      213: -2702114068924023970
+    second: cat-atlas-v4_277
+  - first:
+      213: -3357948440364782593
+    second: cat-atlas-v4_278
+  - first:
+      213: 1948639293172789085
+    second: cat-atlas-v4_279
+  - first:
+      213: 890953587188040627
+    second: cat-atlas-v4_280
+  - first:
+      213: -9052417657560378653
+    second: cat-atlas-v4_281
+  - first:
+      213: -6071055845266327528
+    second: cat-atlas-v4_282
+  - first:
+      213: -6012555034996345769
+    second: cat-atlas-v4_283
+  - first:
+      213: -3528196093119029443
+    second: cat-atlas-v4_284
+  - first:
+      213: 942085050734008083
+    second: cat-atlas-v4_285
+  - first:
+      213: 3877861635037387406
+    second: cat-atlas-v4_286
+  - first:
+      213: 5531538204987320585
+    second: cat-atlas-v4_287
+  - first:
+      213: -1417170744027193457
+    second: cat-atlas-v4_288
+  - first:
+      213: 4684579366255110413
+    second: cat-atlas-v4_289
+  - first:
+      213: -7695186537415237737
+    second: cat-atlas-v4_290
+  - first:
+      213: -3263936314327667449
+    second: cat-atlas-v4_291
+  - first:
+      213: -4402189274025290666
+    second: cat-atlas-v4_292
+  - first:
+      213: -2888488256915092912
+    second: cat-atlas-v4_293
+  - first:
+      213: 6695244338141384050
+    second: cat-atlas-v4_294
+  - first:
+      213: 4588883024465800773
+    second: cat-atlas-v4_295
+  - first:
+      213: 6331022376255051943
+    second: cat-atlas-v4_296
+  - first:
+      213: 6543601050205278304
+    second: cat-atlas-v4_297
+  - first:
+      213: -650433216432711187
+    second: cat-atlas-v4_298
+  - first:
+      213: -3788468042415490716
+    second: cat-atlas-v4_299
+  - first:
+      213: 3105137278197179833
+    second: cat-atlas-v4_300
+  - first:
+      213: -2362438805097683632
+    second: cat-atlas-v4_301
+  - first:
+      213: -5355800294998309772
+    second: cat-atlas-v4_302
+  - first:
+      213: -4878393333640442622
+    second: cat-atlas-v4_303
+  - first:
+      213: 5111671529295853866
+    second: cat-atlas-v4_304
+  - first:
+      213: 4902702080933738132
+    second: cat-atlas-v4_305
+  - first:
+      213: 8279835648135931476
+    second: cat-atlas-v4_306
+  - first:
+      213: -276463935611017470
+    second: cat-atlas-v4_307
+  - first:
+      213: -50698844501107519
+    second: cat-atlas-v4_308
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 160
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 29
+    textureCompression: 2
+    compressionQuality: 100
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 29
+    textureCompression: 2
+    compressionQuality: 100
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: cat-idle-0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2240
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8068730b32582348af6a2e0a6fe9bf0
+      internalID: 554535811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-idle-1
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 2240
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05bac84ce11a8e6aaae19c1bf4479676
+      internalID: -1749494749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-idle-2
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 2240
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c060017e0284fab94e8c700bca102d4
+      internalID: -1832999436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-idle-3
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 2240
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30e82dbe30b2751452801351563d01c9
+      internalID: -1150896808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-idle-4
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 2240
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30d19b27dbf66c54247b897db4976d62
+      internalID: 626786459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-idle-5
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 2240
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9fabfadd78a7ab7b047a938d124f58d8
+      internalID: -530665709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-happy-0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1920
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 272e781340d984736ba40b9c2fddf2de
+      internalID: 1071690802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-happy-1
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 1920
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bcc45599877f1f7cf2d535deb92df553
+      internalID: -1391796209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-happy-2
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 1920
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2ba4d07ed34172dc1a5c8c23a7073a1
+      internalID: 2115060194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-happy-3
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 1920
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e87c226109874dc3e1bf73760fe72605
+      internalID: -299196864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-happy-4
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 1920
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee12d3e154a2b329130a7002b396ca93
+      internalID: -1210225931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-happy-5
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 1920
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69ee6e297cb366966bf72f5189cab446
+      internalID: 979260687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-cry-0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1600
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec4bec33a4fcea269ecc037d3b5f9da2
+      internalID: 1064518034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-cry-1
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 1600
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37d679f4b1c49dd57c19c219af599aac
+      internalID: 442962725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-cry-2
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 1600
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f13a041c0dfd82092c10ad23f62958c4
+      internalID: 522115214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-cry-3
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 1600
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ae5a9076e946573bc4f0beab331a5a7
+      internalID: -1124704070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-cry-4
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 1600
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a7207912a94c62bbf836401f3912fe6
+      internalID: -1697516870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-cry-5
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 1600
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 030656daee816b2de3ee947f83df54b7
+      internalID: 813289184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-walk-0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1280
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1764fa8f0575f12d5761902420c8cfc2
+      internalID: 86390094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-walk-1
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 1280
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b64742efb3b3e041564208e29401b67
+      internalID: 1074527011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-walk-2
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 1280
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e70f60233d53de3cfe375d890997559
+      internalID: 1425212782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-walk-3
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 1280
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d33a37c7df1c6cbb19037f74362c95d7
+      internalID: 1458971426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-walk-4
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 1280
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a5993a063e29e3d0196190848e67e7e
+      internalID: 35290683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-walk-5
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 1280
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9cb4fdbed18b3df5ebd2ff2283b101f
+      internalID: -573970018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-walk-6
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 1280
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2304c06e160c2e47547204216e08f68
+      internalID: -489805080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-walk-7
+      rect:
+        serializedVersion: 2
+        x: 2240
+        y: 1280
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28d9b195a4d9486625d1e4273bd3738d
+      internalID: -683497111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-attack-0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 960
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e6f05b89e7c27622bd04c7bd4e45c4b
+      internalID: 1985596831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-attack-1
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 960
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cdfceef388b6efe3fcc06b81f5c1672d
+      internalID: 1996073216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-attack-2
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 960
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c49a4dcb1902bbbef3ea3b593b313cf
+      internalID: -442157542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-attack-3
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 960
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1fa4f2bd4f26260c9789361170ad9e22
+      internalID: -1093050917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-attack-4
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 960
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 06951ba5a84be50e1ba3ea996c77058c
+      internalID: -2047261199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-attack-5
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 960
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7ca82733a48e7f4cebab417df749d29
+      internalID: 1908339200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-jump-0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ef8023c3e450ed25a361dea398eb9a0
+      internalID: -1694843195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-jump-1
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 640
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34b875d918aea5227f6b05f532819b69
+      internalID: 1559348390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-jump-2
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 640
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea4cdbda844deb10dfd5885c10c685b4
+      internalID: 1274939454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-jump-3
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 640
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67d407892c985f724048a3dd588a5ab1
+      internalID: 226908141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-jump-4
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 640
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5137c4dbd398d64e30a3a4c59bd5a93
+      internalID: 530182948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-jump-5
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 640
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e01b439a891970d94f03bfb36ff24c93
+      internalID: 424636108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-hit-0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 320
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0511a4f23eca08b4f5a83d90684f383
+      internalID: -1261906839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-hit-1
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 320
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 488eca04c1501dc5f40b45b40fe17711
+      internalID: -1170485397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-hit-2
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 320
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f96daad7744e8c8ec30b5a50bf63385
+      internalID: 1684629595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-hit-3
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 320
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d01dbf36894af5498d5878e53a06a485
+      internalID: 1035144514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-hit-4
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 320
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a8d70ed60c2b8c00623e958068505a2
+      internalID: -1326318935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-hit-5
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 320
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 620394ea8a00089118cf2baf7eb5894e
+      internalID: 632568484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-hit-6
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 320
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d79c5356a8a4d6fd865baa618a31fca
+      internalID: -1476985636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-hit-7
+      rect:
+        serializedVersion: 2
+        x: 2240
+        y: 320
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb50d900a8fadd74df2e4786f6d4c7af
+      internalID: -420747149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-death-0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa783f61021185486f92979536ec099e
+      internalID: -1035431106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-death-1
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f078add033b1bfa81114b44cc0accdc
+      internalID: 714824331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-death-2
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f29164e4e809a3f169f58b58e6d773a
+      internalID: 30177825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-death-3
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 0
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7819a411670f67fe8fd06d38a06346e6
+      internalID: -698437641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-death-4
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 0
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3cd36d046ef5799ba497bbb76ac60608
+      internalID: 768868285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-death-5
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 0
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d13416a9e0d0343be26fa7eb408d728a
+      internalID: -709179291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-death-6
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 0
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7f7c1dcd4c90a992d8d4d628f9689f5
+      internalID: 1112883925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat-death-7
+      rect:
+        serializedVersion: 2
+        x: 2240
+        y: 0
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c77f603a44ef6bfdfe9992852b7cd0b2
+      internalID: 198894313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 6d8fa1d0e4e3b7447a976aa21bc34cb1
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      cat-attack-0: 1985596831
+      cat-attack-1: 1996073216
+      cat-attack-2: -442157542
+      cat-attack-3: -1093050917
+      cat-attack-4: -2047261199
+      cat-attack-5: 1908339200
+      cat-cry-0: 1064518034
+      cat-cry-1: 442962725
+      cat-cry-2: 522115214
+      cat-cry-3: -1124704070
+      cat-cry-4: -1697516870
+      cat-cry-5: 813289184
+      cat-death-0: -1035431106
+      cat-death-1: 714824331
+      cat-death-2: 30177825
+      cat-death-3: -698437641
+      cat-death-4: 768868285
+      cat-death-5: -709179291
+      cat-death-6: 1112883925
+      cat-death-7: 198894313
+      cat-happy-0: 1071690802
+      cat-happy-1: -1391796209
+      cat-happy-2: 2115060194
+      cat-happy-3: -299196864
+      cat-happy-4: -1210225931
+      cat-happy-5: 979260687
+      cat-hit-0: -1261906839
+      cat-hit-1: -1170485397
+      cat-hit-2: 1684629595
+      cat-hit-3: 1035144514
+      cat-hit-4: -1326318935
+      cat-hit-5: 632568484
+      cat-hit-6: -1476985636
+      cat-hit-7: -420747149
+      cat-idle-0: 554535811
+      cat-idle-1: -1749494749
+      cat-idle-2: -1832999436
+      cat-idle-3: -1150896808
+      cat-idle-4: 626786459
+      cat-idle-5: -530665709
+      cat-jump-0: -1694843195
+      cat-jump-1: 1559348390
+      cat-jump-2: 1274939454
+      cat-jump-3: 226908141
+      cat-jump-4: 530182948
+      cat-jump-5: 424636108
+      cat-walk-0: 86390094
+      cat-walk-1: 1074527011
+      cat-walk-2: 1425212782
+      cat-walk-3: 1458971426
+      cat-walk-4: 35290683
+      cat-walk-5: -573970018
+      cat-walk-6: -489805080
+      cat-walk-7: -683497111
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 430490
+  packageName: Little Monsters - Character Pack 01
+  packageVersion: 1.0.0
+  assetPath: Assets/RubysGameStudio/Monster Atelier/Little Monsters/Character Pack 1/Source/cat/cat-atlas-v4.png
+  uploadId: 1053994
