@@ -40,6 +40,11 @@ public class UIBattle : MonoBehaviour
     [SerializeField]
     private Button _btnLobby;
 
+    [SerializeField]
+    private Button _btnAuto;
+    [SerializeField]
+    private TextMeshProUGUI _txtAuto;
+
     public UIBattleTop topView => _uitop;
     public UIBossHpBar bossHpBarView => _bossHpBar;
     public UIJoystick joystickView => _uiJoystick;
@@ -48,6 +53,7 @@ public class UIBattle : MonoBehaviour
     public HpBarController hpBarController => _hpBarController;
 
     public event Action onClickLobby;
+    public event Action onClickAuto;
 
     private void Awake()
     {
@@ -55,6 +61,21 @@ public class UIBattle : MonoBehaviour
         {
             onClickLobby?.Invoke();
         });
+
+        if (_btnAuto != null)
+        {
+            _btnAuto.onClick.AddListener(() => onClickAuto?.Invoke());
+        }
+
+        SetAuto(false);
+    }
+
+    public void SetAuto(bool isAuto)
+    {
+        if (_txtAuto != null)
+        {
+            _txtAuto.text = isAuto ? "AUTO ON" : "AUTO OFF";
+        }
     }
 
     public async UniTaskVoid StartDirectionAsync()

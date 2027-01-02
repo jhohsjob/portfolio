@@ -22,3 +22,8 @@ MonoBehaviour:
     respawnTime: 4
     spawnDefinition: {fileID: 11400000, guid: 587465282467b344fa188a9ce07c6a8a, type: 2}
     bosses: []
+  - waveCount: 5
+    spawnCount: 1
+    respawnTime: 4
+    spawnDefinition: {fileID: 11400000, guid: 587465282467b344fa188a9ce07c6a8a, type: 2}
+    bosses: []

@@ -98,6 +98,7 @@ public class BattleScene : MonoBehaviour
             elementSkillSet = _context.mercenary.elementSkillSet,
             onElementUpgrade = _player.HandleElementUpgradeAction,
             onElementSkill = _player.HandleElementSkillAction,
+            onToggleAuto = _player.ToggleAutoBattle,
         });
         _uiBattlePresenter.Initialize();
     }
@@ -114,6 +115,7 @@ public class BattleScene : MonoBehaviour
         var mercenary = _context.mercenary;
         _player.Init(mercenary);
         _player.dash.SetBounds(_map.GetBounds);
+        _player.SetAutoBounds(_map.GetBounds);
         if (_player.moveBehaviour is DirectionMove direction)
         {
             direction.Setup(_player.inputSource, _map.GetBounds);

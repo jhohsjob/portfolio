@@ -99,6 +99,29 @@ public class DropItemSpawner : MonoBehaviour
         _dropItemActorList.Remove(dropItem);
     }
 
+    public Transform GetNearestDrop(Vector3 origin, float radius)
+    {
+        Transform nearest = null;
+        float minDist = radius * radius;
+
+        foreach (var drop in _dropItemActorList)
+        {
+            if (drop == null)
+            {
+                continue;
+            }
+
+            float dist = (drop.transform.position - origin).sqrMagnitude;
+            if (dist <= minDist)
+            {
+                minDist = dist;
+                nearest = drop.transform;
+            }
+        }
+
+        return nearest;
+    }
+
     /// <summary> 몬스터의 드롭 중 가장 비중이 큰 속성. minRatio 미만이면 None </summary>
     public ElementType GetDominantElement(SpawnDefinition definition, int monsterRoleId, float minRatio = 0.4f)
     {

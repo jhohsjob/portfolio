@@ -1,7 +1,7 @@
 using UnityEngine;
 
 
-[CreateAssetMenu(menuName = "GameDefinition/KillEnemiesCondition")]
+[CreateAssetMenu(menuName = "GameDefinition/Stage/ClearCondition/KillEnemiesCondition")]
 public class KillEnemiesCondition : StageClearCondition
 {
     public int killCount;

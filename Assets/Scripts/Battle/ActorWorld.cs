@@ -107,6 +107,11 @@ public class ActorWorld : MonoBehaviour
         _enemySpawner.GetEnemiesInRadius(origin, radius, result);
     }
 
+    public Transform GetNearestDrop(Vector3 origin, float radius)
+    {
+        return _dropItemSpawner.GetNearestDrop(origin, radius);
+    }
+
     public int GetNextActorID(int roleId)
     {
         return _actorSpawner.GetNextID(roleId);

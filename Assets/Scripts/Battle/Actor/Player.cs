@@ -15,6 +15,7 @@ public class Player : Actor<Mercenary>
 
 
     private const float InvincibleTime = 0.5f;
+    private const float AutoAimRadius = 8f;
 
     private Deps _deps;
 
@@ -29,6 +30,9 @@ public class Player : Actor<Mercenary>
     public DashAbility dash => _dash;
     private DashTrailSpawner _dashTrail;
     private SkillController _skill;
+
+    private AutoBattlePilot _pilot;
+    private AutoElementPolicy _autoElements;
 
     private IInputSource _inputSource;
     public IInputSource inputSource => _inputSource;
@@ -71,9 +75,104 @@ public class Player : Actor<Mercenary>
         }
 
         _inputSource?.UpdateInput();
+        UpdateAutoPilot();
+        SyncMoveState();
         _skill?.Update(Time.deltaTime);
 
         base.Update();
+
+        // 이동이 총구를 돌린 뒤에 덮어쓴다
+        UpdateAutoAim();
+    }
+
+    public bool ToggleAutoBattle()
+    {
+        if (_inputSource is not PlayerInputSource input)
+        {
+            return false;
+        }
+
+        input.SetAuto(!input.isAuto);
+        return input.isAuto;
+    }
+
+    public void SetAutoBounds(Func<Bounds> getMapBounds)
+    {
+        _pilot?.SetBounds(getMapBounds);
+    }
+
+    private void UpdateAutoPilot()
+    {
+        if (_pilot == null || _inputSource is not PlayerInputSource { isAuto: true } input)
+        {
+            return;
+        }
+
+        if (CanAct() == false)
+        {
+            _pilot.Reset();
+            input.SetAutoMoveDirection(Vector2.zero);
+
+            // 전투가 끝난 뒤에도 계속 걷지 않도록 멈춘다
+            if (input.hasManualInput == false && _state.current == ActorState.Move)
+            {
+                _state.SetState(ActorState.Idle);
+                SetMoving(false);
+            }
+            return;
+        }
+
+        if (_state.HasState(ActorState.Dash))
+        {
+            return;
+        }
+
+        _autoElements.Tick(transform.position, _hpState.GetCurrentData().fillAmount, _mercenary.elementSkillSet);
+
+        input.SetAutoMoveDirection(_pilot.Evaluate(transform.position, extents));
+
+        // 수동 조작 중에는 대시도 직접 판단하게 둔다
+        if (_pilot.wantsDash && input.hasManualInput == false && isInvincible == false)
+        {
+            _dash.TryDash();
+        }
+    }
+
+    private void SyncMoveState()
+    {
+        if (_deps == null || CanAct() == false || _state.HasState(ActorState.Dash))
+        {
+            return;
+        }
+
+        var next = _inputSource.MoveDirection == Vector2.zero ? ActorState.Idle : ActorState.Move;
+        // 대시가 끝나며 Idle이 된 경우에도 걷기 애니메이션을 끈다
+        if (next == ActorState.Idle)
+        {
+            SetMoving(false);
+        }
+
+        if (_state.current != next)
+        {
+            _state.SetState(next);
+        }
+    }
+
+    private void UpdateAutoAim()
+    {
+        if (_deps == null || CanAct() == false || _inputSource is not PlayerInputSource { isAuto: true })
+        {
+            return;
+        }
+
+        var target = _deps.env.GetNearestEnemy(transform.position, Vector3.right, AutoAimRadius, 360f);
+        if (target == null)
+        {
+            return;
+        }
+
+        Vector2 aim = target.position - transform.position;
+        SetLookDirection(Quaternion.Euler(0f, 0f, Mathf.Atan2(aim.y, aim.x) * Mathf.Rad2Deg));
     }
 
     public void InitDependencies(Deps deps)
@@ -120,6 +219,9 @@ public class Player : Actor<Mercenary>
             canAct = CanAct,
         });
         _elements.Init();
+
+        _pilot = new AutoBattlePilot(_deps.env);
+        _autoElements = new AutoElementPolicy(_deps.env, _elements);
     }
 
     public override void Enter(int id, int sortingOrder, Action<ActorBase> onDied)

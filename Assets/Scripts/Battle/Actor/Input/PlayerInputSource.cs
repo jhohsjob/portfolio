@@ -3,8 +3,14 @@
 
 public class PlayerInputSource : IInputSource
 {
-    private Vector2 _moveDirection;
-    public Vector2 MoveDirection => _moveDirection;
+    private Vector2 _manualDirection;
+    private Vector2 _autoDirection;
+
+    public bool isAuto { get; private set; }
+    public bool hasManualInput => _manualDirection != Vector2.zero;
+
+    // 수동 입력이 있으면 항상 우선한다
+    public Vector2 MoveDirection => _manualDirection != Vector2.zero || isAuto == false ? _manualDirection : _autoDirection;
 
     private Vector2 _lookDirection = Vector2.right;
     public Vector2 LookDirection => _lookDirection;
@@ -16,11 +22,28 @@ public class PlayerInputSource : IInputSource
 
     public void SetMoveDirection(Vector2 input)
     {
-        _moveDirection = input;
+        _manualDirection = input;
+        RefreshLookDirection();
+    }
 
-        if (_moveDirection != Vector2.zero)
+    public void SetAuto(bool auto)
+    {
+        isAuto = auto;
+        _autoDirection = Vector2.zero;
+    }
+
+    public void SetAutoMoveDirection(Vector2 input)
+    {
+        _autoDirection = input;
+        RefreshLookDirection();
+    }
+
+    // LookDirection은 대시 방향으로 쓰이므로 이동 방향을 따른다
+    private void RefreshLookDirection()
+    {
+        if (MoveDirection != Vector2.zero)
         {
-            _lookDirection = _moveDirection.normalized;
+            _lookDirection = MoveDirection.normalized;
         }
     }
 

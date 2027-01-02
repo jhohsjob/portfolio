@@ -18,6 +18,7 @@ public class UIBattlePresenter : IDisposable
         public ElementSkillSet elementSkillSet;
         public Action<ElementType> onElementUpgrade;
         public Action onElementSkill;
+        public Func<bool> onToggleAuto;
     }
 
 
@@ -71,6 +72,7 @@ public class UIBattlePresenter : IDisposable
     private void Bind()
     {
         _view.onClickLobby += OnClickLobby;
+        _view.onClickAuto += OnClickAuto;
         _view.joystickView.onJoystickMove += _deps.onJoystickAction;
 
         EventHelper.AddEventListener(EventName.BattleStatus, OnBattleStatus);
@@ -79,6 +81,7 @@ public class UIBattlePresenter : IDisposable
     private void Unbind()
     {
         _view.onClickLobby -= OnClickLobby;
+        _view.onClickAuto -= OnClickAuto;
         _view.joystickView.onJoystickMove -= _deps.onJoystickAction;
 
         EventHelper.RemoveEventListener(EventName.BattleStatus, OnBattleStatus);
@@ -95,6 +98,11 @@ public class UIBattlePresenter : IDisposable
     private void OnClickLobby()
     {
         _deps.sceneLoader.LoadLobbyScene();
+    }
+
+    private void OnClickAuto()
+    {
+        _view.SetAuto(_deps.onToggleAuto());
     }
 
     private void OnBattleStatus(object sender, object data)

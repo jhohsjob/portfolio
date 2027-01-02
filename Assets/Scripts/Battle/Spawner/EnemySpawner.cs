@@ -142,7 +142,7 @@ public class EnemySpawner : MonoBehaviour
 
         foreach (var actor in _enemyList)
         {
-            if (actor == null || actor.state.HasState(ActorState.Die))
+            if (actor == null || actor.state.HasState(ActorState.Die) || IsOnScreen(actor.transform.position) == false)
             {
                 continue;
             }
@@ -169,6 +169,12 @@ public class EnemySpawner : MonoBehaviour
         }
 
         return nearest;
+    }
+
+    // 적의 중심이 카메라 화면 안에 있는지
+    private static bool IsOnScreen(Vector3 position)
+    {
+        return GeometryUtility.TestPlanesAABB(CameraFrustum.planes, new Bounds(position, Vector3.one * 0.1f));
     }
 
     public void GetEnemiesInRadius(Vector3 origin, float radius, List<Enemy> result)

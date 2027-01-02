@@ -21,21 +21,36 @@ public class MapLevelManager : MonoBehaviour
     public event Action<int> OnSpawn;
     public event Action<MapPhase> OnPhaseChanged;
 
+    private int _totalWave; // 페이즈가 바뀌어도 초기화하지 않음
+    private int _finalWave;
+
     void Update()
     {
-        if (_battleState != null && _battleState.IsRunning())
+        if (_battleState == null || _battleState.IsRunning() == false)
         {
-            _spawnTimer += Time.deltaTime;
-
-            if (_spawnTimer >= _spawnTime)
-            {
-                _spawnTimer = 0f;
-
-                OnSpawn?.Invoke(_currentPhase.spawnCount);
-
-                CheckNextPhase();
-            }
+            return;
         }
+
+        _spawnTimer += Time.deltaTime;
+        if (_spawnTimer < _spawnTime)
+        {
+            return;
+        }
+
+        _spawnTimer = 0f;
+
+        // 소환 전에 "이제 N번째 웨이브 차례"라고 알림
+        EventHelper.Send(EventName.WaveStarting, this, new WaveInfo(_totalWave + 1, _finalWave));
+
+        // 여기서 클리어됐다면 소환하지 않음
+        if (_battleState.IsRunning() == false)
+        {
+            return;
+        }
+
+        _totalWave++;
+        OnSpawn?.Invoke(_currentPhase.spawnCount);
+        CheckNextPhase();
     }
 
     public void Init(IBattleState battleState, Stage stage)
@@ -52,6 +67,7 @@ public class MapLevelManager : MonoBehaviour
             _battleState = null;
             return;
         }
+        _finalWave = GetFinalWave();
 
         SetPhase(0);
     }
@@ -75,6 +91,17 @@ public class MapLevelManager : MonoBehaviour
         _spawnTime = _currentPhase.respawnTime;
 
         OnPhaseChanged?.Invoke(_currentPhase);
+    }
+    
+    private int GetFinalWave()
+    {
+        int total = 0;
+        foreach (var phase in _phases)
+        {
+            if (phase.waveCount <= 0) return 0; // 무한 페이즈
+            total += phase.waveCount;
+        }
+        return total;
     }
 
 #if DEBUG_MODE

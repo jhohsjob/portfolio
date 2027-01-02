@@ -17,6 +17,8 @@ public static class EventName
     public static readonly string ElementSkillPreview = "ElementSkillPreview";
     public static readonly string BossSpawned = "BossSpawned";
 
+    public static readonly string WaveStarting = "WaveStarting";
+
 #if DEBUG_MODE
     public static readonly string DebugKillAll = "DebugKillAll";
     public static readonly string DebugSpawnBoss = "DebugSpawnBoss";

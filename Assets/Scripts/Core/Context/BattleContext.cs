@@ -9,6 +9,7 @@ public interface IBattleEnvironment
     Projectile GetProjectile(int id);
     Transform GetNearestEnemy(Vector3 origin, Vector3 forward, float radius, float angle);
     void GetEnemiesInRadius(Vector3 origin, float radius, List<Enemy> result);
+    Transform GetNearestDrop(Vector3 origin, float radius);
 }
 
 public sealed class BattleContext : IBattleEnvironment
@@ -41,6 +42,7 @@ public sealed class BattleContext : IBattleEnvironment
     public Transform GetNearestEnemy(Vector3 o, Vector3 f, float r, float a) => _deps.world.GetNearestEnemy(o, f, r, a);
     public void GetEnemiesInRadius(Vector3 o, float r, List<Enemy> result) => _deps.world.GetEnemiesInRadius(o, r, result);   // BattleContext
 
+    public Transform GetNearestDrop(Vector3 o, float r) => _deps.world.GetNearestDrop(o, r);
     public int GetNextActorID(int roleId) => _deps.world.GetNextActorID(roleId);
     public int GetNextOrderInLayer(RoleType type) => _deps.world.GetNextOrderInLayer(type);
     public Transform GetMapOriginal() => _deps.world.GetMapOriginal();
